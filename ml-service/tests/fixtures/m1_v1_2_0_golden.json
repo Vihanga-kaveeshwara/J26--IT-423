@@ -1,0 +1,1318 @@
+{
+ "_note": "Golden outputs of candidate 1.2.0 (aligned feature semantics), regenerated deliberately. v1 fixture is preserved separately.",
+ "model_version": "1.2.0",
+ "predictions": {
+  "2025-01": {
+   "target_month": "2025-01",
+   "forecast_origin_month": "2024-01",
+   "data_cutoff_used": "2024-01-01",
+   "horizon_months": 12,
+   "point_forecast_mn_kg": 19.501,
+   "interval_50": {
+    "lower_mn_kg": 17.5342,
+    "upper_mn_kg": 20.0636,
+    "width_mn_kg": 2.5294,
+    "nominal_coverage_pct": 50
+   },
+   "interval_80": {
+    "lower_mn_kg": 16.2507,
+    "upper_mn_kg": 21.359,
+    "width_mn_kg": 5.1083,
+    "nominal_coverage_pct": 80
+   },
+   "component_forecasts": {
+    "seasonal_mean_3yr_mn_kg": 19.7733,
+    "ets_mn_kg": 19.1066,
+    "xgboost_mn_kg": 19.6232
+   },
+   "ensemble_weights": {
+    "seasonal_mean_3yr": 0.3333333333333333,
+    "ets": 0.3333333333333333,
+    "xgboost": 0.3333333333333333
+   },
+   "xgboost_inputs": {
+    "feature_names": [
+     "target_lag_1",
+     "target_lag_12",
+     "target_rolling_std_6",
+     "target_change_1",
+     "target_pct_change_1",
+     "target_month",
+     "target_month_sin",
+     "target_month_cos"
+    ],
+    "raw_feature_values": [
+     19.982001,
+     18.549436,
+     1.5772059793377233,
+     -0.9803040000000003,
+     -0.049059350962899075,
+     1.0,
+     0.49999999999999994,
+     0.8660254037844387
+    ],
+    "transformed_feature_names": [
+     "target_lag_1",
+     "target_lag_12",
+     "target_rolling_std_6",
+     "target_change_1",
+     "target_pct_change_1",
+     "target_month",
+     "target_month_sin",
+     "target_month_cos",
+     "missing_target_lag_1",
+     "missing_target_lag_12",
+     "missing_target_rolling_std_6",
+     "missing_target_change_1",
+     "missing_target_pct_change_1"
+    ],
+    "transformed_feature_values": [
+     19.982001,
+     18.549436,
+     1.5772059793377233,
+     -0.9803040000000003,
+     -0.049059350962899075,
+     1.0,
+     0.49999999999999994,
+     0.8660254037844387,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "preprocessing_version": "median-imputer-add-indicator/2"
+   }
+  },
+  "2025-02": {
+   "target_month": "2025-02",
+   "forecast_origin_month": "2024-02",
+   "data_cutoff_used": "2024-02-01",
+   "horizon_months": 12,
+   "point_forecast_mn_kg": 18.3242,
+   "interval_50": {
+    "lower_mn_kg": 16.3573,
+    "upper_mn_kg": 18.8868,
+    "width_mn_kg": 2.5294,
+    "nominal_coverage_pct": 50
+   },
+   "interval_80": {
+    "lower_mn_kg": 15.0738,
+    "upper_mn_kg": 20.1821,
+    "width_mn_kg": 5.1083,
+    "nominal_coverage_pct": 80
+   },
+   "component_forecasts": {
+    "seasonal_mean_3yr_mn_kg": 17.9226,
+    "ets_mn_kg": 17.4947,
+    "xgboost_mn_kg": 19.5553
+   },
+   "ensemble_weights": {
+    "seasonal_mean_3yr": 0.3333333333333333,
+    "ets": 0.3333333333333333,
+    "xgboost": 0.3333333333333333
+   },
+   "xgboost_inputs": {
+    "feature_names": [
+     "target_lag_1",
+     "target_lag_12",
+     "target_rolling_std_6",
+     "target_change_1",
+     "target_pct_change_1",
+     "target_month",
+     "target_month_sin",
+     "target_month_cos"
+    ],
+    "raw_feature_values": [
+     19.001697,
+     14.378809,
+     1.8155749769308527,
+     -1.3893559999999994,
+     -0.07311746945549123,
+     2.0,
+     0.8660254037844386,
+     0.5000000000000001
+    ],
+    "transformed_feature_names": [
+     "target_lag_1",
+     "target_lag_12",
+     "target_rolling_std_6",
+     "target_change_1",
+     "target_pct_change_1",
+     "target_month",
+     "target_month_sin",
+     "target_month_cos",
+     "missing_target_lag_1",
+     "missing_target_lag_12",
+     "missing_target_rolling_std_6",
+     "missing_target_change_1",
+     "missing_target_pct_change_1"
+    ],
+    "transformed_feature_values": [
+     19.001697,
+     14.378809,
+     1.8155749769308527,
+     -1.3893559999999994,
+     -0.07311746945549123,
+     2.0,
+     0.8660254037844386,
+     0.5000000000000001,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "preprocessing_version": "median-imputer-add-indicator/2"
+   }
+  },
+  "2025-03": {
+   "target_month": "2025-03",
+   "forecast_origin_month": "2024-03",
+   "data_cutoff_used": "2024-03-01",
+   "horizon_months": 12,
+   "point_forecast_mn_kg": 20.0383,
+   "interval_50": {
+    "lower_mn_kg": 18.0714,
+    "upper_mn_kg": 20.6008,
+    "width_mn_kg": 2.5294,
+    "nominal_coverage_pct": 50
+   },
+   "interval_80": {
+    "lower_mn_kg": 16.7879,
+    "upper_mn_kg": 21.8962,
+    "width_mn_kg": 5.1083,
+    "nominal_coverage_pct": 80
+   },
+   "component_forecasts": {
+    "seasonal_mean_3yr_mn_kg": 20.0591,
+    "ets_mn_kg": 19.1149,
+    "xgboost_mn_kg": 20.9408
+   },
+   "ensemble_weights": {
+    "seasonal_mean_3yr": 0.3333333333333333,
+    "ets": 0.3333333333333333,
+    "xgboost": 0.3333333333333333
+   },
+   "xgboost_inputs": {
+    "feature_names": [
+     "target_lag_1",
+     "target_lag_12",
+     "target_rolling_std_6",
+     "target_change_1",
+     "target_pct_change_1",
+     "target_month",
+     "target_month_sin",
+     "target_month_cos"
+    ],
+    "raw_feature_values": [
+     17.612341,
+     18.313446,
+     2.3068708334830035,
+     1.5033530000000006,
+     0.08535793169119316,
+     3.0,
+     1.0,
+     6.123233995736766e-17
+    ],
+    "transformed_feature_names": [
+     "target_lag_1",
+     "target_lag_12",
+     "target_rolling_std_6",
+     "target_change_1",
+     "target_pct_change_1",
+     "target_month",
+     "target_month_sin",
+     "target_month_cos",
+     "missing_target_lag_1",
+     "missing_target_lag_12",
+     "missing_target_rolling_std_6",
+     "missing_target_change_1",
+     "missing_target_pct_change_1"
+    ],
+    "transformed_feature_values": [
+     17.612341,
+     18.313446,
+     2.3068708334830035,
+     1.5033530000000006,
+     0.08535793169119316,
+     3.0,
+     1.0,
+     6.123233995736766e-17,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "preprocessing_version": "median-imputer-add-indicator/2"
+   }
+  },
+  "2025-04": {
+   "target_month": "2025-04",
+   "forecast_origin_month": "2024-04",
+   "data_cutoff_used": "2024-04-01",
+   "horizon_months": 12,
+   "point_forecast_mn_kg": 16.5504,
+   "interval_50": {
+    "lower_mn_kg": 14.5835,
+    "upper_mn_kg": 17.113,
+    "width_mn_kg": 2.5294,
+    "nominal_coverage_pct": 50
+   },
+   "interval_80": {
+    "lower_mn_kg": 13.3,
+    "upper_mn_kg": 18.4083,
+    "width_mn_kg": 5.1083,
+    "nominal_coverage_pct": 80
+   },
+   "component_forecasts": {
+    "seasonal_mean_3yr_mn_kg": 16.1165,
+    "ets_mn_kg": 16.5931,
+    "xgboost_mn_kg": 16.9415
+   },
+   "ensemble_weights": {
+    "seasonal_mean_3yr": 0.3333333333333333,
+    "ets": 0.3333333333333333,
+    "xgboost": 0.3333333333333333
+   },
+   "xgboost_inputs": {
+    "feature_names": [
+     "target_lag_1",
+     "target_lag_12",
+     "target_rolling_std_6",
+     "target_change_1",
+     "target_pct_change_1",
+     "target_month",
+     "target_month_sin",
+     "target_month_cos"
+    ],
+    "raw_feature_values": [
+     19.115694,
+     14.632415,
+     2.196696130934272,
+     -3.752033000000001,
+     -0.19628023968159358,
+     4.0,
+     0.8660254037844387,
+     -0.4999999999999998
+    ],
+    "transformed_feature_names": [
+     "target_lag_1",
+     "target_lag_12",
+     "target_rolling_std_6",
+     "target_change_1",
+     "target_pct_change_1",
+     "target_month",
+     "target_month_sin",
+     "target_month_cos",
+     "missing_target_lag_1",
+     "missing_target_lag_12",
+     "missing_target_rolling_std_6",
+     "missing_target_change_1",
+     "missing_target_pct_change_1"
+    ],
+    "transformed_feature_values": [
+     19.115694,
+     14.632415,
+     2.196696130934272,
+     -3.752033000000001,
+     -0.19628023968159358,
+     4.0,
+     0.8660254037844387,
+     -0.4999999999999998,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "preprocessing_version": "median-imputer-add-indicator/2"
+   }
+  },
+  "2025-05": {
+   "target_month": "2025-05",
+   "forecast_origin_month": "2024-05",
+   "data_cutoff_used": "2024-05-01",
+   "horizon_months": 12,
+   "point_forecast_mn_kg": 19.2555,
+   "interval_50": {
+    "lower_mn_kg": 17.2887,
+    "upper_mn_kg": 19.8181,
+    "width_mn_kg": 2.5294,
+    "nominal_coverage_pct": 50
+   },
+   "interval_80": {
+    "lower_mn_kg": 16.0052,
+    "upper_mn_kg": 21.1134,
+    "width_mn_kg": 5.1083,
+    "nominal_coverage_pct": 80
+   },
+   "component_forecasts": {
+    "seasonal_mean_3yr_mn_kg": 19.2686,
+    "ets_mn_kg": 18.9239,
+    "xgboost_mn_kg": 19.5739
+   },
+   "ensemble_weights": {
+    "seasonal_mean_3yr": 0.3333333333333333,
+    "ets": 0.3333333333333333,
+    "xgboost": 0.3333333333333333
+   },
+   "xgboost_inputs": {
+    "feature_names": [
+     "target_lag_1",
+     "target_lag_12",
+     "target_rolling_std_6",
+     "target_change_1",
+     "target_pct_change_1",
+     "target_month",
+     "target_month_sin",
+     "target_month_cos"
+    ],
+    "raw_feature_values": [
+     15.363661,
+     17.523765,
+     1.8365941053833768,
+     5.366349,
+     0.34928842806411825,
+     5.0,
+     0.49999999999999994,
+     -0.8660254037844387
+    ],
+    "transformed_feature_names": [
+     "target_lag_1",
+     "target_lag_12",
+     "target_rolling_std_6",
+     "target_change_1",
+     "target_pct_change_1",
+     "target_month",
+     "target_month_sin",
+     "target_month_cos",
+     "missing_target_lag_1",
+     "missing_target_lag_12",
+     "missing_target_rolling_std_6",
+     "missing_target_change_1",
+     "missing_target_pct_change_1"
+    ],
+    "transformed_feature_values": [
+     15.363661,
+     17.523765,
+     1.8365941053833768,
+     5.366349,
+     0.34928842806411825,
+     5.0,
+     0.49999999999999994,
+     -0.8660254037844387,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "preprocessing_version": "median-imputer-add-indicator/2"
+   }
+  },
+  "2025-06": {
+   "target_month": "2025-06",
+   "forecast_origin_month": "2024-06",
+   "data_cutoff_used": "2024-06-01",
+   "horizon_months": 12,
+   "point_forecast_mn_kg": 20.6232,
+   "interval_50": {
+    "lower_mn_kg": 18.6564,
+    "upper_mn_kg": 21.1858,
+    "width_mn_kg": 2.5294,
+    "nominal_coverage_pct": 50
+   },
+   "interval_80": {
+    "lower_mn_kg": 17.3729,
+    "upper_mn_kg": 22.4811,
+    "width_mn_kg": 5.1083,
+    "nominal_coverage_pct": 80
+   },
+   "component_forecasts": {
+    "seasonal_mean_3yr_mn_kg": 20.8123,
+    "ets_mn_kg": 20.1617,
+    "xgboost_mn_kg": 20.8956
+   },
+   "ensemble_weights": {
+    "seasonal_mean_3yr": 0.3333333333333333,
+    "ets": 0.3333333333333333,
+    "xgboost": 0.3333333333333333
+   },
+   "xgboost_inputs": {
+    "feature_names": [
+     "target_lag_1",
+     "target_lag_12",
+     "target_rolling_std_6",
+     "target_change_1",
+     "target_pct_change_1",
+     "target_month",
+     "target_month_sin",
+     "target_month_cos"
+    ],
+    "raw_feature_values": [
+     20.73001,
+     20.387392,
+     1.9139748571082118,
+     -0.34571599999999947,
+     -0.01667707830338719,
+     6.0,
+     1.2246467991473532e-16,
+     -1.0
+    ],
+    "transformed_feature_names": [
+     "target_lag_1",
+     "target_lag_12",
+     "target_rolling_std_6",
+     "target_change_1",
+     "target_pct_change_1",
+     "target_month",
+     "target_month_sin",
+     "target_month_cos",
+     "missing_target_lag_1",
+     "missing_target_lag_12",
+     "missing_target_rolling_std_6",
+     "missing_target_change_1",
+     "missing_target_pct_change_1"
+    ],
+    "transformed_feature_values": [
+     20.73001,
+     20.387392,
+     1.9139748571082118,
+     -0.34571599999999947,
+     -0.01667707830338719,
+     6.0,
+     1.2246467991473532e-16,
+     -1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "preprocessing_version": "median-imputer-add-indicator/2"
+   }
+  },
+  "2025-07": {
+   "target_month": "2025-07",
+   "forecast_origin_month": "2024-07",
+   "data_cutoff_used": "2024-07-01",
+   "horizon_months": 12,
+   "point_forecast_mn_kg": 21.0458,
+   "interval_50": {
+    "lower_mn_kg": 19.079,
+    "upper_mn_kg": 21.6084,
+    "width_mn_kg": 2.5294,
+    "nominal_coverage_pct": 50
+   },
+   "interval_80": {
+    "lower_mn_kg": 17.7955,
+    "upper_mn_kg": 22.9037,
+    "width_mn_kg": 5.1083,
+    "nominal_coverage_pct": 80
+   },
+   "component_forecasts": {
+    "seasonal_mean_3yr_mn_kg": 20.8075,
+    "ets_mn_kg": 21.2414,
+    "xgboost_mn_kg": 21.0885
+   },
+   "ensemble_weights": {
+    "seasonal_mean_3yr": 0.3333333333333333,
+    "ets": 0.3333333333333333,
+    "xgboost": 0.3333333333333333
+   },
+   "xgboost_inputs": {
+    "feature_names": [
+     "target_lag_1",
+     "target_lag_12",
+     "target_rolling_std_6",
+     "target_change_1",
+     "target_pct_change_1",
+     "target_month",
+     "target_month_sin",
+     "target_month_cos"
+    ],
+    "raw_feature_values": [
+     20.384294,
+     20.366751,
+     1.9766516946197086,
+     1.377834,
+     0.06759292227633687,
+     7.0,
+     -0.4999999999999997,
+     -0.8660254037844388
+    ],
+    "transformed_feature_names": [
+     "target_lag_1",
+     "target_lag_12",
+     "target_rolling_std_6",
+     "target_change_1",
+     "target_pct_change_1",
+     "target_month",
+     "target_month_sin",
+     "target_month_cos",
+     "missing_target_lag_1",
+     "missing_target_lag_12",
+     "missing_target_rolling_std_6",
+     "missing_target_change_1",
+     "missing_target_pct_change_1"
+    ],
+    "transformed_feature_values": [
+     20.384294,
+     20.366751,
+     1.9766516946197086,
+     1.377834,
+     0.06759292227633687,
+     7.0,
+     -0.4999999999999997,
+     -0.8660254037844388,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "preprocessing_version": "median-imputer-add-indicator/2"
+   }
+  },
+  "2025-08": {
+   "target_month": "2025-08",
+   "forecast_origin_month": "2024-08",
+   "data_cutoff_used": "2024-08-01",
+   "horizon_months": 12,
+   "point_forecast_mn_kg": 20.2834,
+   "interval_50": {
+    "lower_mn_kg": 18.3166,
+    "upper_mn_kg": 20.846,
+    "width_mn_kg": 2.5294,
+    "nominal_coverage_pct": 50
+   },
+   "interval_80": {
+    "lower_mn_kg": 17.0331,
+    "upper_mn_kg": 22.1414,
+    "width_mn_kg": 5.1083,
+    "nominal_coverage_pct": 80
+   },
+   "component_forecasts": {
+    "seasonal_mean_3yr_mn_kg": 19.9481,
+    "ets_mn_kg": 21.067,
+    "xgboost_mn_kg": 19.8353
+   },
+   "ensemble_weights": {
+    "seasonal_mean_3yr": 0.3333333333333333,
+    "ets": 0.3333333333333333,
+    "xgboost": 0.3333333333333333
+   },
+   "xgboost_inputs": {
+    "feature_names": [
+     "target_lag_1",
+     "target_lag_12",
+     "target_rolling_std_6",
+     "target_change_1",
+     "target_pct_change_1",
+     "target_month",
+     "target_month_sin",
+     "target_month_cos"
+    ],
+    "raw_feature_values": [
+     21.762128,
+     20.661968,
+     2.3470955464585304,
+     -0.9415839999999989,
+     -0.043267092262300764,
+     8.0,
+     -0.8660254037844385,
+     -0.5000000000000004
+    ],
+    "transformed_feature_names": [
+     "target_lag_1",
+     "target_lag_12",
+     "target_rolling_std_6",
+     "target_change_1",
+     "target_pct_change_1",
+     "target_month",
+     "target_month_sin",
+     "target_month_cos",
+     "missing_target_lag_1",
+     "missing_target_lag_12",
+     "missing_target_rolling_std_6",
+     "missing_target_change_1",
+     "missing_target_pct_change_1"
+    ],
+    "transformed_feature_values": [
+     21.762128,
+     20.661968,
+     2.3470955464585304,
+     -0.9415839999999989,
+     -0.043267092262300764,
+     8.0,
+     -0.8660254037844385,
+     -0.5000000000000004,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "preprocessing_version": "median-imputer-add-indicator/2"
+   }
+  },
+  "2025-09": {
+   "target_month": "2025-09",
+   "forecast_origin_month": "2024-09",
+   "data_cutoff_used": "2024-09-01",
+   "horizon_months": 12,
+   "point_forecast_mn_kg": 20.8737,
+   "interval_50": {
+    "lower_mn_kg": 18.9069,
+    "upper_mn_kg": 21.4363,
+    "width_mn_kg": 2.5294,
+    "nominal_coverage_pct": 50
+   },
+   "interval_80": {
+    "lower_mn_kg": 17.6234,
+    "upper_mn_kg": 22.7317,
+    "width_mn_kg": 5.1083,
+    "nominal_coverage_pct": 80
+   },
+   "component_forecasts": {
+    "seasonal_mean_3yr_mn_kg": 20.1482,
+    "ets_mn_kg": 20.0978,
+    "xgboost_mn_kg": 22.3751
+   },
+   "ensemble_weights": {
+    "seasonal_mean_3yr": 0.3333333333333333,
+    "ets": 0.3333333333333333,
+    "xgboost": 0.3333333333333333
+   },
+   "xgboost_inputs": {
+    "feature_names": [
+     "target_lag_1",
+     "target_lag_12",
+     "target_rolling_std_6",
+     "target_change_1",
+     "target_pct_change_1",
+     "target_month",
+     "target_month_sin",
+     "target_month_cos"
+    ],
+    "raw_feature_values": [
+     20.820544,
+     22.243045,
+     2.288332391815177,
+     -1.1715030000000013,
+     -0.056266685442993285,
+     9.0,
+     -1.0,
+     -1.8369701987210297e-16
+    ],
+    "transformed_feature_names": [
+     "target_lag_1",
+     "target_lag_12",
+     "target_rolling_std_6",
+     "target_change_1",
+     "target_pct_change_1",
+     "target_month",
+     "target_month_sin",
+     "target_month_cos",
+     "missing_target_lag_1",
+     "missing_target_lag_12",
+     "missing_target_rolling_std_6",
+     "missing_target_change_1",
+     "missing_target_pct_change_1"
+    ],
+    "transformed_feature_values": [
+     20.820544,
+     22.243045,
+     2.288332391815177,
+     -1.1715030000000013,
+     -0.056266685442993285,
+     9.0,
+     -1.0,
+     -1.8369701987210297e-16,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "preprocessing_version": "median-imputer-add-indicator/2"
+   }
+  },
+  "2025-10": {
+   "target_month": "2025-10",
+   "forecast_origin_month": "2024-10",
+   "data_cutoff_used": "2024-10-01",
+   "horizon_months": 12,
+   "point_forecast_mn_kg": 20.5217,
+   "interval_50": {
+    "lower_mn_kg": 18.5549,
+    "upper_mn_kg": 21.0843,
+    "width_mn_kg": 2.5294,
+    "nominal_coverage_pct": 50
+   },
+   "interval_80": {
+    "lower_mn_kg": 17.2714,
+    "upper_mn_kg": 22.3797,
+    "width_mn_kg": 5.1083,
+    "nominal_coverage_pct": 80
+   },
+   "component_forecasts": {
+    "seasonal_mean_3yr_mn_kg": 20.0121,
+    "ets_mn_kg": 19.101,
+    "xgboost_mn_kg": 22.4521
+   },
+   "ensemble_weights": {
+    "seasonal_mean_3yr": 0.3333333333333333,
+    "ets": 0.3333333333333333,
+    "xgboost": 0.3333333333333333
+   },
+   "xgboost_inputs": {
+    "feature_names": [
+     "target_lag_1",
+     "target_lag_12",
+     "target_rolling_std_6",
+     "target_change_1",
+     "target_pct_change_1",
+     "target_month",
+     "target_month_sin",
+     "target_month_cos"
+    ],
+    "raw_feature_values": [
+     19.649041,
+     24.064938,
+     2.271576857083085,
+     -1.6539080000000013,
+     -0.08417245401442244,
+     10.0,
+     -0.8660254037844386,
+     0.5000000000000001
+    ],
+    "transformed_feature_names": [
+     "target_lag_1",
+     "target_lag_12",
+     "target_rolling_std_6",
+     "target_change_1",
+     "target_pct_change_1",
+     "target_month",
+     "target_month_sin",
+     "target_month_cos",
+     "missing_target_lag_1",
+     "missing_target_lag_12",
+     "missing_target_rolling_std_6",
+     "missing_target_change_1",
+     "missing_target_pct_change_1"
+    ],
+    "transformed_feature_values": [
+     19.649041,
+     24.064938,
+     2.271576857083085,
+     -1.6539080000000013,
+     -0.08417245401442244,
+     10.0,
+     -0.8660254037844386,
+     0.5000000000000001,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "preprocessing_version": "median-imputer-add-indicator/2"
+   }
+  },
+  "2025-11": {
+   "target_month": "2025-11",
+   "forecast_origin_month": "2024-11",
+   "data_cutoff_used": "2024-11-01",
+   "horizon_months": 12,
+   "point_forecast_mn_kg": 19.2932,
+   "interval_50": {
+    "lower_mn_kg": 17.3264,
+    "upper_mn_kg": 19.8558,
+    "width_mn_kg": 2.5294,
+    "nominal_coverage_pct": 50
+   },
+   "interval_80": {
+    "lower_mn_kg": 16.0429,
+    "upper_mn_kg": 21.1512,
+    "width_mn_kg": 5.1083,
+    "nominal_coverage_pct": 80
+   },
+   "component_forecasts": {
+    "seasonal_mean_3yr_mn_kg": 19.4402,
+    "ets_mn_kg": 18.5805,
+    "xgboost_mn_kg": 19.859
+   },
+   "ensemble_weights": {
+    "seasonal_mean_3yr": 0.3333333333333333,
+    "ets": 0.3333333333333333,
+    "xgboost": 0.3333333333333333
+   },
+   "xgboost_inputs": {
+    "feature_names": [
+     "target_lag_1",
+     "target_lag_12",
+     "target_rolling_std_6",
+     "target_change_1",
+     "target_pct_change_1",
+     "target_month",
+     "target_month_sin",
+     "target_month_cos"
+    ],
+    "raw_feature_values": [
+     17.995133,
+     20.356001,
+     1.2885548010446437,
+     0.5293440000000018,
+     0.029415953747049375,
+     11.0,
+     -0.5000000000000004,
+     0.8660254037844384
+    ],
+    "transformed_feature_names": [
+     "target_lag_1",
+     "target_lag_12",
+     "target_rolling_std_6",
+     "target_change_1",
+     "target_pct_change_1",
+     "target_month",
+     "target_month_sin",
+     "target_month_cos",
+     "missing_target_lag_1",
+     "missing_target_lag_12",
+     "missing_target_rolling_std_6",
+     "missing_target_change_1",
+     "missing_target_pct_change_1"
+    ],
+    "transformed_feature_values": [
+     17.995133,
+     20.356001,
+     1.2885548010446437,
+     0.5293440000000018,
+     0.029415953747049375,
+     11.0,
+     -0.5000000000000004,
+     0.8660254037844384,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "preprocessing_version": "median-imputer-add-indicator/2"
+   }
+  },
+  "2025-12": {
+   "target_month": "2025-12",
+   "forecast_origin_month": "2024-12",
+   "data_cutoff_used": "2024-12-01",
+   "horizon_months": 12,
+   "point_forecast_mn_kg": 20.0462,
+   "interval_50": {
+    "lower_mn_kg": 18.0794,
+    "upper_mn_kg": 20.6088,
+    "width_mn_kg": 2.5294,
+    "nominal_coverage_pct": 50
+   },
+   "interval_80": {
+    "lower_mn_kg": 16.7959,
+    "upper_mn_kg": 21.9042,
+    "width_mn_kg": 5.1083,
+    "nominal_coverage_pct": 80
+   },
+   "component_forecasts": {
+    "seasonal_mean_3yr_mn_kg": 20.3118,
+    "ets_mn_kg": 19.1858,
+    "xgboost_mn_kg": 20.641
+   },
+   "ensemble_weights": {
+    "seasonal_mean_3yr": 0.3333333333333333,
+    "ets": 0.3333333333333333,
+    "xgboost": 0.3333333333333333
+   },
+   "xgboost_inputs": {
+    "feature_names": [
+     "target_lag_1",
+     "target_lag_12",
+     "target_rolling_std_6",
+     "target_change_1",
+     "target_pct_change_1",
+     "target_month",
+     "target_month_sin",
+     "target_month_cos"
+    ],
+    "raw_feature_values": [
+     18.524477,
+     19.982001,
+     1.4227701940374518,
+     0.938209999999998,
+     0.050647043908445995,
+     12.0,
+     -2.4492935982947064e-16,
+     1.0
+    ],
+    "transformed_feature_names": [
+     "target_lag_1",
+     "target_lag_12",
+     "target_rolling_std_6",
+     "target_change_1",
+     "target_pct_change_1",
+     "target_month",
+     "target_month_sin",
+     "target_month_cos",
+     "missing_target_lag_1",
+     "missing_target_lag_12",
+     "missing_target_rolling_std_6",
+     "missing_target_change_1",
+     "missing_target_pct_change_1"
+    ],
+    "transformed_feature_values": [
+     18.524477,
+     19.982001,
+     1.4227701940374518,
+     0.938209999999998,
+     0.050647043908445995,
+     12.0,
+     -2.4492935982947064e-16,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "preprocessing_version": "median-imputer-add-indicator/2"
+   }
+  },
+  "2024-01": {
+   "target_month": "2024-01",
+   "forecast_origin_month": "2023-01",
+   "data_cutoff_used": "2023-01-01",
+   "horizon_months": 12,
+   "point_forecast_mn_kg": 19.4629,
+   "interval_50": {
+    "lower_mn_kg": 17.496,
+    "upper_mn_kg": 20.0254,
+    "width_mn_kg": 2.5294,
+    "nominal_coverage_pct": 50
+   },
+   "interval_80": {
+    "lower_mn_kg": 16.2125,
+    "upper_mn_kg": 21.3208,
+    "width_mn_kg": 5.1083,
+    "nominal_coverage_pct": 80
+   },
+   "component_forecasts": {
+    "seasonal_mean_3yr_mn_kg": 20.555,
+    "ets_mn_kg": 18.6037,
+    "xgboost_mn_kg": 19.2299
+   },
+   "ensemble_weights": {
+    "seasonal_mean_3yr": 0.3333333333333333,
+    "ets": 0.3333333333333333,
+    "xgboost": 0.3333333333333333
+   },
+   "xgboost_inputs": {
+    "feature_names": [
+     "target_lag_1",
+     "target_lag_12",
+     "target_rolling_std_6",
+     "target_change_1",
+     "target_pct_change_1",
+     "target_month",
+     "target_month_sin",
+     "target_month_cos"
+    ],
+    "raw_feature_values": [
+     21.490743,
+     21.768877,
+     null,
+     -2.9413069999999983,
+     -0.13686390461232534,
+     1.0,
+     0.49999999999999994,
+     0.8660254037844387
+    ],
+    "transformed_feature_names": [
+     "target_lag_1",
+     "target_lag_12",
+     "target_rolling_std_6",
+     "target_change_1",
+     "target_pct_change_1",
+     "target_month",
+     "target_month_sin",
+     "target_month_cos",
+     "missing_target_lag_1",
+     "missing_target_lag_12",
+     "missing_target_rolling_std_6",
+     "missing_target_change_1",
+     "missing_target_pct_change_1"
+    ],
+    "transformed_feature_values": [
+     21.490743,
+     21.768877,
+     1.9881467404438737,
+     -2.9413069999999983,
+     -0.13686390461232534,
+     1.0,
+     0.49999999999999994,
+     0.8660254037844387,
+     0.0,
+     0.0,
+     1.0,
+     0.0,
+     0.0
+    ],
+    "preprocessing_version": "median-imputer-add-indicator/2"
+   }
+  },
+  "2024-06": {
+   "target_month": "2024-06",
+   "forecast_origin_month": "2023-06",
+   "data_cutoff_used": "2023-06-01",
+   "horizon_months": 12,
+   "point_forecast_mn_kg": 20.6774,
+   "interval_50": {
+    "lower_mn_kg": 18.7106,
+    "upper_mn_kg": 21.24,
+    "width_mn_kg": 2.5294,
+    "nominal_coverage_pct": 50
+   },
+   "interval_80": {
+    "lower_mn_kg": 17.4271,
+    "upper_mn_kg": 22.5353,
+    "width_mn_kg": 5.1083,
+    "nominal_coverage_pct": 80
+   },
+   "component_forecasts": {
+    "seasonal_mean_3yr_mn_kg": 22.256,
+    "ets_mn_kg": 18.9294,
+    "xgboost_mn_kg": 20.8468
+   },
+   "ensemble_weights": {
+    "seasonal_mean_3yr": 0.3333333333333333,
+    "ets": 0.3333333333333333,
+    "xgboost": 0.3333333333333333
+   },
+   "xgboost_inputs": {
+    "feature_names": [
+     "target_lag_1",
+     "target_lag_12",
+     "target_rolling_std_6",
+     "target_change_1",
+     "target_pct_change_1",
+     "target_month",
+     "target_month_sin",
+     "target_month_cos"
+    ],
+    "raw_feature_values": [
+     17.523765,
+     21.665166,
+     2.6702963867016454,
+     2.8636269999999975,
+     0.1634139124782829,
+     6.0,
+     1.2246467991473532e-16,
+     -1.0
+    ],
+    "transformed_feature_names": [
+     "target_lag_1",
+     "target_lag_12",
+     "target_rolling_std_6",
+     "target_change_1",
+     "target_pct_change_1",
+     "target_month",
+     "target_month_sin",
+     "target_month_cos",
+     "missing_target_lag_1",
+     "missing_target_lag_12",
+     "missing_target_rolling_std_6",
+     "missing_target_change_1",
+     "missing_target_pct_change_1"
+    ],
+    "transformed_feature_values": [
+     17.523765,
+     21.665166,
+     2.6702963867016454,
+     2.8636269999999975,
+     0.1634139124782829,
+     6.0,
+     1.2246467991473532e-16,
+     -1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "preprocessing_version": "median-imputer-add-indicator/2"
+   }
+  },
+  "2024-11": {
+   "target_month": "2024-11",
+   "forecast_origin_month": "2023-11",
+   "data_cutoff_used": "2023-11-01",
+   "horizon_months": 12,
+   "point_forecast_mn_kg": 21.1616,
+   "interval_50": {
+    "lower_mn_kg": 19.1948,
+    "upper_mn_kg": 21.7242,
+    "width_mn_kg": 2.5294,
+    "nominal_coverage_pct": 50
+   },
+   "interval_80": {
+    "lower_mn_kg": 17.9113,
+    "upper_mn_kg": 23.0196,
+    "width_mn_kg": 5.1083,
+    "nominal_coverage_pct": 80
+   },
+   "component_forecasts": {
+    "seasonal_mean_3yr_mn_kg": 21.6867,
+    "ets_mn_kg": 20.4898,
+    "xgboost_mn_kg": 21.3083
+   },
+   "ensemble_weights": {
+    "seasonal_mean_3yr": 0.3333333333333333,
+    "ets": 0.3333333333333333,
+    "xgboost": 0.3333333333333333
+   },
+   "xgboost_inputs": {
+    "feature_names": [
+     "target_lag_1",
+     "target_lag_12",
+     "target_rolling_std_6",
+     "target_change_1",
+     "target_pct_change_1",
+     "target_month",
+     "target_month_sin",
+     "target_month_cos"
+    ],
+    "raw_feature_values": [
+     24.064938,
+     null,
+     2.1826354742742926,
+     -3.7089370000000024,
+     -0.15412202599483124,
+     11.0,
+     -0.5000000000000004,
+     0.8660254037844384
+    ],
+    "transformed_feature_names": [
+     "target_lag_1",
+     "target_lag_12",
+     "target_rolling_std_6",
+     "target_change_1",
+     "target_pct_change_1",
+     "target_month",
+     "target_month_sin",
+     "target_month_cos",
+     "missing_target_lag_1",
+     "missing_target_lag_12",
+     "missing_target_rolling_std_6",
+     "missing_target_change_1",
+     "missing_target_pct_change_1"
+    ],
+    "transformed_feature_values": [
+     24.064938,
+     24.579200999999998,
+     2.1826354742742926,
+     -3.7089370000000024,
+     -0.15412202599483124,
+     11.0,
+     -0.5000000000000004,
+     0.8660254037844384,
+     0.0,
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "preprocessing_version": "median-imputer-add-indicator/2"
+   }
+  },
+  "2024-12": {
+   "target_month": "2024-12",
+   "forecast_origin_month": "2023-12",
+   "data_cutoff_used": "2023-12-01",
+   "horizon_months": 12,
+   "point_forecast_mn_kg": 20.7104,
+   "interval_50": {
+    "lower_mn_kg": 18.7436,
+    "upper_mn_kg": 21.273,
+    "width_mn_kg": 2.5294,
+    "nominal_coverage_pct": 50
+   },
+   "interval_80": {
+    "lower_mn_kg": 17.4601,
+    "upper_mn_kg": 22.5683,
+    "width_mn_kg": 5.1083,
+    "nominal_coverage_pct": 80
+   },
+   "component_forecasts": {
+    "seasonal_mean_3yr_mn_kg": 21.3162,
+    "ets_mn_kg": 20.4348,
+    "xgboost_mn_kg": 20.3801
+   },
+   "ensemble_weights": {
+    "seasonal_mean_3yr": 0.3333333333333333,
+    "ets": 0.3333333333333333,
+    "xgboost": 0.3333333333333333
+   },
+   "xgboost_inputs": {
+    "feature_names": [
+     "target_lag_1",
+     "target_lag_12",
+     "target_rolling_std_6",
+     "target_change_1",
+     "target_pct_change_1",
+     "target_month",
+     "target_month_sin",
+     "target_month_cos"
+    ],
+    "raw_feature_values": [
+     20.356001,
+     21.490743,
+     1.5181018729796434,
+     -0.3739999999999988,
+     -0.018372960386472705,
+     12.0,
+     -2.4492935982947064e-16,
+     1.0
+    ],
+    "transformed_feature_names": [
+     "target_lag_1",
+     "target_lag_12",
+     "target_rolling_std_6",
+     "target_change_1",
+     "target_pct_change_1",
+     "target_month",
+     "target_month_sin",
+     "target_month_cos",
+     "missing_target_lag_1",
+     "missing_target_lag_12",
+     "missing_target_rolling_std_6",
+     "missing_target_change_1",
+     "missing_target_pct_change_1"
+    ],
+    "transformed_feature_values": [
+     20.356001,
+     21.490743,
+     1.5181018729796434,
+     -0.3739999999999988,
+     -0.018372960386472705,
+     12.0,
+     -2.4492935982947064e-16,
+     1.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "preprocessing_version": "median-imputer-add-indicator/2"
+   }
+  }
+ }
+}

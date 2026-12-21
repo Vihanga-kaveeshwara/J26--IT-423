@@ -19,123 +19,111 @@ import pandas as pd
 from fastapi import APIRouter, HTTPException, status
 from pydantic import BaseModel, Field, field_validator
 
+from app.services.m1_registry import (
+    LoadedModel,
+    ModelIntegrityError,
+    ModelRegistry,
+    ModelVersionNotFound,
+    PredictionRecord,
+    PredictionStore,
+    compute_prediction_id,
+    effective_appended_actuals,
+)
+from training.m1_backtest import (
+    PREDICTIONS_FILE,
+    bias_summary,
+    coverage_summary,
+    load_predictions,
+    resolve_backtest_dir,
+)
+from training.m1_explain import (
+    ets_decomposition,
+    merged_history,
+    seasonal_mean_terms,
+    weighted_component_contributions,
+    xgboost_tree_shap,
+)
 from training.m1_train import (
-    METADATA_FILE,
-    MODEL_FILE,
+    InsufficientHistoryError,
+    MissingForecastOriginError,
     SELECTED_FEATURES,
     predict_direct_12m,
 )
 
 router = APIRouter(prefix="/api/ml", tags=["M1 Demand Forecasting"])
 
-# Global cache for model and metadata
-_MODEL_BUNDLE: dict[str, Any] | None = None
-_METADATA: dict[str, Any] | None = None
+# Model registry (loads versioned artifacts by version string only) and bounded in-memory prediction store.
+# NOTE: the store is per-process and is lost on restart; see docs/m1-m3-integration.md.
+_REGISTRY = ModelRegistry()
+_STORE = PredictionStore()
 
 MONTH_REGEX = r"^\d{4}-(0[1-9]|1[0-2])$"
-BACKTEST_PREDS_PATH = Path(__file__).resolve().parent.parent.parent / "training" / "reports" / "backtest_cleaned_v2" / "backtest_predictions.csv"
+
+
+
+def get_loaded_model(version: str | None = None) -> LoadedModel:
+    """Resolve a model version through the registry, mapping failures to HTTP errors."""
+    try:
+        return _REGISTRY.load(version)
+    except ModelVersionNotFound as exc:
+        # Unknown explicit version is a client error; a missing default model is a service problem (as before).
+        code = status.HTTP_422_UNPROCESSABLE_ENTITY if version else status.HTTP_503_SERVICE_UNAVAILABLE
+        raise HTTPException(status_code=code, detail=str(exc))
+    except ModelIntegrityError as exc:
+        raise HTTPException(status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail=str(exc))
 
 
 def get_model_bundle() -> dict[str, Any]:
-    global _MODEL_BUNDLE
-    if _MODEL_BUNDLE is None:
-        if not MODEL_FILE.exists():
-            raise HTTPException(
-                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-                detail=f"Champion model bundle not found at {MODEL_FILE}. Run m1_train.py first.",
-            )
-        _MODEL_BUNDLE = joblib.load(MODEL_FILE)
-    return _MODEL_BUNDLE
+    return get_loaded_model().bundle
 
 
 def get_metadata() -> dict[str, Any]:
-    global _METADATA
-    if _METADATA is None:
-        if not METADATA_FILE.exists():
-            raise HTTPException(
-                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-                detail=f"Model metadata not found at {METADATA_FILE}.",
-            )
-        with open(METADATA_FILE, "r", encoding="utf-8") as f:
-            _METADATA = json.load(f)
-    return _METADATA
+    return get_loaded_model().metadata
 
 
-def get_backtest_bias_summary() -> dict[str, float]:
-    """Compute backtest bias statistics dynamically from the verified predictions file."""
-    if not BACKTEST_PREDS_PATH.exists():
-        return {
-            "pooled_bias": 0.75,
-            "test_2324_bias": 1.77,
-            "share_below_pooled": 63.8,
-            "share_below_test": 78.3,
-        }
-    df = pd.read_csv(BACKTEST_PREDS_PATH)
-    err = df["combo_mean_xgb"] - df["actual"]
-    pooled_bias = float(np.mean(err))
-
-    sub_test = df[df["forecast_year"] >= 2023]
-    err_test = sub_test["combo_mean_xgb"] - sub_test["actual"]
-    test_2324_bias = float(np.mean(err_test))
-
-    share_below_pooled = float(np.mean(df["actual"] < df["combo_mean_xgb"]) * 100)
-    share_below_test = float(np.mean(sub_test["actual"] < sub_test["combo_mean_xgb"]) * 100)
-
-    return {
-        "pooled_bias": round(pooled_bias, 2),
-        "test_2324_bias": round(test_2324_bias, 2),
-        "share_below_pooled": round(share_below_pooled, 1),
-        "share_below_test": round(share_below_test, 1),
-    }
+def _backtest_frame(version: str | None = None) -> tuple[pd.DataFrame, Path]:
+    """Backtest predictions that belong to the given model version (never another version's results)."""
+    loaded = get_loaded_model(version)
+    bt_dir = resolve_backtest_dir(loaded.metadata)
+    if bt_dir is None or not (bt_dir / PREDICTIONS_FILE).exists():
+        raise HTTPException(
+            status_code=404,
+            detail=f"No stored backtest results exist for model version {loaded.version}.",
+        )
+    return load_predictions(bt_dir), bt_dir
 
 
-def get_backtest_coverage_summary() -> dict[str, Any]:
-    """Compute observed coverage statistics dynamically from the verified evaluation CSVs."""
-    out = {
-        "n_origins": 81,
-        "n_test_origins": 23,
-        "nominal_80_overall_pct": 67.9,
-        "nominal_80_test_phase_pct": 60.9,
-        "nominal_90_overall_pct": 79.0,
-        "nominal_90_test_phase_pct": 78.3,
-        "nominal_50_overall_pct": 51.9,
-        "nominal_50_test_phase_pct": 39.1,
-    }
-    eval_path = BACKTEST_PREDS_PATH.parent / "prediction_intervals_evaluation.csv"
-    if eval_path.exists():
-        df = pd.read_csv(eval_path)
-        sub = df[df["model"] == "combo_mean_xgb"]
-        if len(sub) > 0:
-            out["n_origins"] = int(len(sub))
-            out["nominal_80_overall_pct"] = round(float(sub["covered_80"].mean() * 100), 1)
-            out["nominal_50_overall_pct"] = round(float(sub["covered_50"].mean() * 100), 1)
-
-            sub_test = sub[sub["forecast_year"] >= 2023]
-            out["n_test_origins"] = int(len(sub_test))
-            out["nominal_80_test_phase_pct"] = round(float(sub_test["covered_80"].mean() * 100), 1)
-            out["nominal_50_test_phase_pct"] = round(float(sub_test["covered_50"].mean() * 100), 1)
-
-    comp_path = BACKTEST_PREDS_PATH.parent / "interval_calibration_comparison.csv"
-    if comp_path.exists():
-        df_comp = pd.read_csv(comp_path)
-        sub_comp = df_comp[(df_comp["model"] == "combo_mean_xgb") & (df_comp["variant"] == "a_expanding")]
-        row_overall = sub_comp[sub_comp["split"] == "overall_2018_2024"]
-        if len(row_overall) > 0:
-            out["nominal_90_overall_pct"] = round(float(row_overall["cov_90_pct"].iloc[0]), 1)
-        row_test = sub_comp[sub_comp["split"] == "test_2023_2024"]
-        if len(row_test) > 0:
-            out["nominal_90_test_phase_pct"] = round(float(row_test["cov_90_pct"].iloc[0]), 1)
-
-    return out
+def get_backtest_bias_summary(version: str | None = None) -> dict[str, float]:
+    """Backtest bias statistics computed from the version-specific stored predictions."""
+    df, _ = _backtest_frame(version)
+    return bias_summary(df)
 
 
-def get_coverage_disclaimer() -> str:
-    """Generate disclaimer string dynamically from predictions so numbers never drift."""
-    b = get_backtest_bias_summary()
+def get_backtest_coverage_summary(version: str | None = None) -> dict[str, Any]:
+    """Observed interval coverage computed from the version-specific stored predictions."""
+    df, _ = _backtest_frame(version)
+    return coverage_summary(df)
+
+
+def get_coverage_disclaimer(version: str | None = None) -> str:
+    """Disclaimer generated from the version's own backtest so numbers never drift or leak across versions."""
+    try:
+        b = get_backtest_bias_summary(version)
+        c = get_backtest_coverage_summary(version)
+    except HTTPException as exc:
+        if exc.status_code != 404:
+            raise
+        return (
+            "No backtest has been stored for this model version, so its interval coverage and bias are not "
+            "documented here; the interval quantiles shown were not evaluated against this version's own backtest "
+            "and realized coverage may differ from nominal targets."
+        )
     return (
         "Empirical prediction intervals were calibrated on historical backtests (2018–2024). "
-        "Observed backtest coverage: nominal 80% achieved ~68% overall (~61% during 2023–2024 test phase); "
-        "nominal 90% achieved ~78% in 2023–2024; nominal 50% achieved ~52% overall (~39% in 2023–2024). "
+        f"Observed backtest coverage: nominal 80% achieved ~{c['nominal_80_overall_pct']:.0f}% overall "
+        f"(~{c['nominal_80_test_phase_pct']:.0f}% during 2023–2024 test phase); "
+        f"nominal 90% achieved ~{c['nominal_90_test_phase_pct']:.0f}% in 2023–2024; "
+        f"nominal 50% achieved ~{c['nominal_50_overall_pct']:.0f}% overall (~{c['nominal_50_test_phase_pct']:.0f}% in 2023–2024). "
         f"Systemic over-forecast bias: point forecasts show a mean bias of +{b['pooled_bias']:.2f} mn kg overall "
         f"(+{b['test_2324_bias']:.2f} mn kg during 2023–2024), "
         f"with {b['share_below_pooled']:.1f}% of historical actuals falling below the point forecast "
@@ -178,6 +166,10 @@ class PredictDemandRequest(BaseModel):
         default=False,
         description="Must be set to True to override observations that already exist in historical dataset",
     )
+    model_version: str | None = Field(
+        default=None,
+        description="Optional explicit model version; defaults to the configured default model (baseline 1.0.0).",
+    )
 
     @field_validator("target_months")
     @classmethod
@@ -206,6 +198,20 @@ class ComponentForecasts(BaseModel):
     xgboost_mn_kg: float
 
 
+class XGBoostInputs(BaseModel):
+    """Exact inputs of the XGBoost component, from the same fitted pipeline used for prediction."""
+    feature_names: list[str]
+    raw_feature_values: list[float | None]
+    transformed_feature_names: list[str]
+    transformed_feature_values: list[float]
+    preprocessing_version: str
+
+
+class SeasonalTerm(BaseModel):
+    month: str
+    value_mn_kg: float
+
+
 class MonthForecast(BaseModel):
     target_month: str
     forecast_origin_month: str
@@ -216,6 +222,12 @@ class MonthForecast(BaseModel):
     interval_50: IntervalInfo
     interval_80: IntervalInfo
     component_forecasts: ComponentForecasts
+    # Additive, optional fields (backward compatible)
+    ensemble_weights: dict[str, float] | None = None
+    xgboost_inputs: XGBoostInputs | None = None
+    prediction_id: str | None = None
+    seasonal_mean_terms_used: list[SeasonalTerm] | None = None
+    seasonal_mean_terms_missing: list[str] | None = None
 
 
 class OverrideInfo(BaseModel):
@@ -232,6 +244,9 @@ class PredictDemandResponse(BaseModel):
     warnings: list[str] = Field(default_factory=list)
     overrides_applied: list[OverrideInfo] = Field(default_factory=list)
     predictions: list[MonthForecast]
+    # Additive, optional fields (backward compatible)
+    dataset_cutoff: str | None = None
+    model_artifact_sha256: str | None = None
 
 
 # -----------------------------------------------------------------------------
@@ -239,9 +254,9 @@ class PredictDemandResponse(BaseModel):
 # -----------------------------------------------------------------------------
 
 @router.get("/model")
-def get_model_info() -> dict[str, Any]:
-    """Retrieve M1 champion model metadata, architecture, features, and training info."""
-    meta = get_metadata()
+def get_model_info(model_version: str | None = None) -> dict[str, Any]:
+    """Retrieve M1 model metadata, architecture, features, and training info (default: the served default version)."""
+    meta = get_loaded_model(model_version).metadata
     return {
         "success": True,
         "model_name": meta.get("model_name"),
@@ -258,16 +273,22 @@ def get_model_info() -> dict[str, Any]:
 
 
 @router.get("/metrics")
-def get_metrics_info() -> dict[str, Any]:
-    """Retrieve M1 backtest evaluation benchmarks, empirical coverage, bias, and operational limitations."""
-    meta = get_metadata()
-    b = get_backtest_bias_summary()
-    cov = get_backtest_coverage_summary()
+def get_metrics_info(model_version: str | None = None) -> dict[str, Any]:
+    """Backtest benchmarks, empirical coverage, bias and limitations of ONE model version (default: served default).
+
+    Every number is derived from that version's own stored backtest predictions.
+    """
+    loaded = get_loaded_model(model_version)
+    meta = loaded.metadata
+    df, bt_dir = _backtest_frame(model_version)
+    b = bias_summary(df)
+    cov = coverage_summary(df)
     cal = meta.get("interval_calibration", {})
     quantiles = cal.get("empirical_signed_error_quantiles", {})
     return {
         "success": True,
         "model_version": meta.get("model_version"),
+        "backtest_source": str(bt_dir.name),
         "backtest_metrics": meta.get("backtest_metrics"),
         "interval_calibration": cal,
         "observed_backtest_coverage": {
@@ -281,9 +302,9 @@ def get_metrics_info() -> dict[str, Any]:
             "nominal_50_test_phase_pct": cov["nominal_50_test_phase_pct"],
         },
         "bias_and_asymmetry": {
-            "n_pooled_origins": 152,
+            "n_pooled_origins": b["n_origins"],
             "n_test_origins": cov["n_test_origins"],
-            "n_fixed_offset_errors": 152,
+            "n_fixed_offset_errors": b["n_origins"],
             "pooled_bias_mn_kg": b["pooled_bias"],
             "test_phase_2023_2024_bias_mn_kg": b["test_2324_bias"],
             "share_actuals_below_point_forecast_pooled_pct": b["share_below_pooled"],
@@ -319,7 +340,8 @@ def predict_demand(payload: PredictDemandRequest) -> PredictDemandResponse:
     - With baseline data through 2024-12, target months up to 2025-12 are forecastable.
     - When new actuals are appended up to date_end, target months up to date_end + 12 months become forecastable.
     """
-    bundle = get_model_bundle()
+    loaded = get_loaded_model(payload.model_version)
+    bundle = loaded.bundle
     # Guarantee strict immutability: always work on a fresh copy of historical series
     base_history = bundle["history_series"].copy()
     latest_base_date = base_history.index[-1]
@@ -441,6 +463,8 @@ def predict_demand(payload: PredictDemandRequest) -> PredictDemandResponse:
 
         try:
             pred_res = predict_direct_12m(bundle, tgt_str, recent_series)
+        except (MissingForecastOriginError, InsufficientHistoryError) as exc:
+            raise HTTPException(status_code=422, detail=str(exc))
         except Exception as exc:
             raise HTTPException(
                 status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
@@ -455,14 +479,155 @@ def predict_demand(payload: PredictDemandRequest) -> PredictDemandResponse:
                 uses_appended = True
 
         pred_res["uses_appended_data"] = uses_appended
+
+        # Content-addressed prediction ID + bounded in-memory record for later explanation
+        appended = effective_appended_actuals(base_history, recent_series, origin_dt)
+        pid = compute_prediction_id(loaded, tgt_str, appended)
+        _STORE.put(PredictionRecord(
+            prediction_id=pid,
+            model_version=loaded.version,
+            model_artifact_sha256=loaded.artifact_sha256,
+            target_month=tgt_str,
+            appended_actuals=tuple((d, float(v)) for d, v in appended),
+            point_forecast_mn_kg=pred_res["point_forecast_mn_kg"],
+            component_forecasts=dict(pred_res["component_forecasts"]),
+            transformed_feature_values=tuple(pred_res["xgboost_inputs"]["transformed_feature_values"]),
+        ))
+        pred_res["prediction_id"] = pid
+        if len(pred_res["seasonal_mean_terms_used"]) < 3:
+            n_used = len(pred_res["seasonal_mean_terms_used"])
+            warnings_list.append(
+                f"Seasonal mean for {tgt_str} used {n_used} of 3 terms (missing months: "
+                f"{', '.join(pred_res['seasonal_mean_terms_missing'])}). "
+                + ("The mean of the available terms is used; no values are interpolated."
+                   if n_used else "No same-month history exists; the seasonal component falls back to the last observed origin value.")
+            )
         predictions.append(MonthForecast(**pred_res))
 
     return PredictDemandResponse(
         success=True,
-        model_version=bundle.get("version", "1.0.0"),
+        model_version=loaded.version,
         latest_actual_month=effective_end_dt.strftime("%Y-%m"),
-        disclaimer=get_coverage_disclaimer(),
+        disclaimer=get_coverage_disclaimer(loaded.version),
         warnings=warnings_list,
         overrides_applied=overrides_list,
         predictions=predictions,
+        dataset_cutoff=loaded.dataset_cutoff or None,
+        model_artifact_sha256=loaded.artifact_sha256,
     )
+
+
+# -----------------------------------------------------------------------------
+# Explanation endpoint
+# -----------------------------------------------------------------------------
+
+PREDICTION_ID_REGEX = r"^pred_[0-9a-f]{32}$"
+
+
+class ExplainDemandRequest(BaseModel):
+    prediction_id: str = Field(..., pattern=PREDICTION_ID_REGEX)
+    model_version: str | None = Field(
+        default=None, description="Optional guard: 409 if it differs from the version that produced the prediction.",
+    )
+    model_artifact_sha256: str | None = Field(
+        default=None, description="Optional guard: 409 if it differs from the artifact that produced the prediction.",
+    )
+
+
+def _series_from_record(rec: PredictionRecord) -> pd.Series | None:
+    if not rec.appended_actuals:
+        return None
+    return pd.Series({pd.Timestamp(f"{d}-01"): v for d, v in rec.appended_actuals})
+
+
+@router.post("/explain-demand")
+def explain_demand(payload: ExplainDemandRequest) -> dict[str, Any]:
+    """Explain a stored prediction, component by component, with the exact model that produced it.
+
+    Scopes (never conflated):
+    - weighted_component_contributions: exact split of the ensemble forecast (NOT feature-level SHAP).
+    - components.xgboost: TreeSHAP over the 13 transformed inputs; explains the XGBoost component only.
+    - components.seasonal_mean_3yr: exact arithmetic terms.
+    - components.ets: state decomposition (level + h*trend + seasonal), or descriptive states if not exact.
+    """
+    rec = _STORE.get(payload.prediction_id)
+    if rec is None:
+        raise HTTPException(
+            status_code=404,
+            detail=(
+                f"Prediction '{payload.prediction_id}' not found. Records are kept in a bounded in-memory store and are "
+                "lost on service restart or LRU eviction. Re-run /predict-demand with the original request to regenerate it "
+                "(identical inputs yield the identical prediction_id)."
+            ),
+        )
+    if payload.model_version is not None and payload.model_version != rec.model_version:
+        raise HTTPException(status_code=409, detail=(
+            f"Model version mismatch: prediction was made with {rec.model_version}, request expects {payload.model_version}."))
+    if payload.model_artifact_sha256 is not None and payload.model_artifact_sha256 != rec.model_artifact_sha256:
+        raise HTTPException(status_code=409, detail="Model artifact fingerprint mismatch for this prediction.")
+
+    # Always the version that produced the prediction - never silently the latest/default.
+    try:
+        loaded = _REGISTRY.load(rec.model_version)
+    except (ModelVersionNotFound, ModelIntegrityError) as exc:
+        raise HTTPException(status_code=409, detail=(
+            f"The model artifact that produced this prediction (version {rec.model_version}) is no longer available: {exc}"))
+    if loaded.artifact_sha256 != rec.model_artifact_sha256:
+        raise HTTPException(status_code=409, detail=(
+            f"Artifact fingerprint changed since the prediction was made (version {rec.model_version}); refusing to explain."))
+
+    bundle = loaded.bundle
+    recent = _series_from_record(rec)
+    pred = predict_direct_12m(bundle, rec.target_month, recent)
+    # Consistency: the recomputed prediction must equal what was returned to the caller.
+    if (pred["point_forecast_mn_kg"] != rec.point_forecast_mn_kg
+            or pred["component_forecasts"] != rec.component_forecasts
+            or tuple(pred["xgboost_inputs"]["transformed_feature_values"]) != rec.transformed_feature_values):
+        raise HTTPException(status_code=409, detail="Recomputed prediction differs from the stored prediction; refusing to explain.")
+
+    target_date = pd.Timestamp(f"{rec.target_month}-01")
+    origin_date = target_date - pd.DateOffset(months=12)
+    history = merged_history(bundle, recent)
+    origin_history = history.loc[:origin_date]
+
+    seasonal = seasonal_mean_terms(history, target_date, origin_history)
+    ets = ets_decomposition(origin_history, seasonal["prediction_mn_kg"], bundle.get("ets_spec", "legacy"))
+    xin = pred["xgboost_inputs"]
+    xgb = xgboost_tree_shap(
+        loaded.tree_explainer(), bundle["xgb_pipeline"],
+        xin["transformed_feature_names"], xin["transformed_feature_values"],
+        pred["component_forecasts"]["xgboost_mn_kg"],
+    )
+    xgb["raw_feature_names"] = xin["feature_names"]
+    xgb["raw_feature_values"] = xin["raw_feature_values"]
+    xgb["preprocessing_version"] = xin["preprocessing_version"]
+
+    weights = loaded.ensemble_weights
+    unrounded = {
+        "seasonal_mean_3yr": seasonal["prediction_mn_kg"],
+        "ets": ets["prediction_mn_kg"],
+        "xgboost": xgb["prediction_mn_kg"],
+    }
+    contrib = weighted_component_contributions(weights, unrounded)
+    contrib["ensemble_forecast_mn_kg"] = pred["point_forecast_mn_kg"]
+    contrib["abs_difference_vs_ensemble_forecast"] = abs(
+        contrib["sum_contributions_mn_kg"] - pred["point_forecast_mn_kg"])
+    contrib["note"] = "Differences up to ~1e-4 come from rounding of the returned forecast to 4 decimals."
+
+    return {
+        "success": True,
+        "prediction_id": rec.prediction_id,
+        "model_version": loaded.version,
+        "model_artifact_sha256": loaded.artifact_sha256,
+        "dataset_cutoff": loaded.dataset_cutoff,
+        "target_month": rec.target_month,
+        "forecast_origin_month": pred["forecast_origin_month"],
+        "point_forecast_mn_kg": pred["point_forecast_mn_kg"],
+        "ensemble_weights": weights,
+        "weighted_component_contributions": contrib,
+        "components": {
+            "xgboost": xgb,
+            "seasonal_mean_3yr": seasonal,
+            "ets": ets,
+        },
+    }

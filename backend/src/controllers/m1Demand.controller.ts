@@ -6,6 +6,7 @@
  * - GET /api/demand-forecast: Generate forecasts for a month range (from, to) up to 12 months
  * - GET /api/demand-forecast/model: Model metadata and training configuration
  * - GET /api/demand-forecast/metrics: Backtest validation and calibration metrics
+ * - POST /api/demand-forecast/explain: Component-level explanation of a stored prediction
  */
 
 import { Request, Response } from 'express';
@@ -13,10 +14,14 @@ import {
   predictDemand,
   getModelInfo,
   getMetrics,
+  explainDemand,
   M1ServiceError,
 } from '../services/m1DemandService';
 
 const MONTH_REGEX = /^\d{4}-(0[1-9]|1[0-2])$/;
+const PREDICTION_ID_REGEX = /^pred_[0-9a-f]{32}$/;
+const MODEL_VERSION_REGEX = /^\d+\.\d+\.\d+$/;
+const SHA256_REGEX = /^[0-9a-f]{64}$/;
 
 /**
  * Generate a list of YYYY-MM string months inclusive from start to end.
@@ -171,6 +176,65 @@ export async function getDemandMetrics(_req: Request, res: Response): Promise<vo
     res.status(500).json({
       success: false,
       error: error?.message || 'Internal server error while fetching metrics',
+    });
+  }
+}
+
+/**
+ * POST /api/demand-forecast/explain
+ * Body: { prediction_id: "pred_<32 hex>", model_version?: "x.y.z", model_artifact_sha256?: "<64 hex>" }
+ *
+ * Proxies to the ML service component-level explanation. The prediction_id comes from a prior forecast
+ * response. Records live in the ML service's in-memory store (lost on restart): 404 means "re-run the forecast".
+ * 409 means the model version/artifact does not match the one that produced the prediction.
+ */
+export async function getDemandExplanation(req: Request, res: Response): Promise<void> {
+  try {
+    const body = (req.body ?? {}) as Record<string, unknown>;
+    const predictionId = typeof body.prediction_id === 'string' ? body.prediction_id.trim() : '';
+
+    if (!PREDICTION_ID_REGEX.test(predictionId)) {
+      res.status(400).json({
+        success: false,
+        error: `Invalid "prediction_id". Expected "pred_" followed by 32 lowercase hex characters.`,
+      });
+      return;
+    }
+
+    const payload: { prediction_id: string; model_version?: string; model_artifact_sha256?: string } = {
+      prediction_id: predictionId,
+    };
+
+    if (body.model_version !== undefined && body.model_version !== null) {
+      if (typeof body.model_version !== 'string' || !MODEL_VERSION_REGEX.test(body.model_version)) {
+        res.status(400).json({ success: false, error: 'Invalid "model_version". Expected MAJOR.MINOR.PATCH (e.g. 1.0.0).' });
+        return;
+      }
+      payload.model_version = body.model_version;
+    }
+
+    if (body.model_artifact_sha256 !== undefined && body.model_artifact_sha256 !== null) {
+      if (typeof body.model_artifact_sha256 !== 'string' || !SHA256_REGEX.test(body.model_artifact_sha256)) {
+        res.status(400).json({ success: false, error: 'Invalid "model_artifact_sha256". Expected 64 lowercase hex characters.' });
+        return;
+      }
+      payload.model_artifact_sha256 = body.model_artifact_sha256;
+    }
+
+    const explanation = await explainDemand(payload);
+    res.json(explanation);
+  } catch (error: any) {
+    if (error instanceof M1ServiceError) {
+      res.status(error.statusCode).json({
+        success: false,
+        error: error.message,
+        detail: error.detail,
+      });
+      return;
+    }
+    res.status(500).json({
+      success: false,
+      error: error?.message || 'Internal server error while explaining demand forecast',
     });
   }
 }

@@ -1,0 +1,413 @@
+{
+ "_note": "Golden outputs of predict_direct_12m captured from unmodified v1 baseline before the contract change.",
+ "predictions": {
+  "2025-01": {
+   "target_month": "2025-01",
+   "forecast_origin_month": "2024-01",
+   "data_cutoff_used": "2024-01-01",
+   "horizon_months": 12,
+   "point_forecast_mn_kg": 19.6102,
+   "interval_50": {
+    "lower_mn_kg": 17.6434,
+    "upper_mn_kg": 20.1728,
+    "width_mn_kg": 2.5294,
+    "nominal_coverage_pct": 50
+   },
+   "interval_80": {
+    "lower_mn_kg": 16.3599,
+    "upper_mn_kg": 21.4682,
+    "width_mn_kg": 5.1083,
+    "nominal_coverage_pct": 80
+   },
+   "component_forecasts": {
+    "seasonal_mean_3yr_mn_kg": 19.7733,
+    "ets_mn_kg": 19.1066,
+    "xgboost_mn_kg": 19.9507
+   }
+  },
+  "2025-02": {
+   "target_month": "2025-02",
+   "forecast_origin_month": "2024-02",
+   "data_cutoff_used": "2024-02-01",
+   "horizon_months": 12,
+   "point_forecast_mn_kg": 18.301,
+   "interval_50": {
+    "lower_mn_kg": 16.3342,
+    "upper_mn_kg": 18.8636,
+    "width_mn_kg": 2.5294,
+    "nominal_coverage_pct": 50
+   },
+   "interval_80": {
+    "lower_mn_kg": 15.0507,
+    "upper_mn_kg": 20.159,
+    "width_mn_kg": 5.1083,
+    "nominal_coverage_pct": 80
+   },
+   "component_forecasts": {
+    "seasonal_mean_3yr_mn_kg": 17.9226,
+    "ets_mn_kg": 17.4947,
+    "xgboost_mn_kg": 19.4859
+   }
+  },
+  "2025-03": {
+   "target_month": "2025-03",
+   "forecast_origin_month": "2024-03",
+   "data_cutoff_used": "2024-03-01",
+   "horizon_months": 12,
+   "point_forecast_mn_kg": 20.1765,
+   "interval_50": {
+    "lower_mn_kg": 18.2096,
+    "upper_mn_kg": 20.739,
+    "width_mn_kg": 2.5294,
+    "nominal_coverage_pct": 50
+   },
+   "interval_80": {
+    "lower_mn_kg": 16.9261,
+    "upper_mn_kg": 22.0344,
+    "width_mn_kg": 5.1083,
+    "nominal_coverage_pct": 80
+   },
+   "component_forecasts": {
+    "seasonal_mean_3yr_mn_kg": 20.0591,
+    "ets_mn_kg": 19.1149,
+    "xgboost_mn_kg": 21.3554
+   }
+  },
+  "2025-04": {
+   "target_month": "2025-04",
+   "forecast_origin_month": "2024-04",
+   "data_cutoff_used": "2024-04-01",
+   "horizon_months": 12,
+   "point_forecast_mn_kg": 16.2708,
+   "interval_50": {
+    "lower_mn_kg": 14.304,
+    "upper_mn_kg": 16.8334,
+    "width_mn_kg": 2.5294,
+    "nominal_coverage_pct": 50
+   },
+   "interval_80": {
+    "lower_mn_kg": 13.0205,
+    "upper_mn_kg": 18.1288,
+    "width_mn_kg": 5.1083,
+    "nominal_coverage_pct": 80
+   },
+   "component_forecasts": {
+    "seasonal_mean_3yr_mn_kg": 16.1165,
+    "ets_mn_kg": 16.5931,
+    "xgboost_mn_kg": 16.1028
+   }
+  },
+  "2025-05": {
+   "target_month": "2025-05",
+   "forecast_origin_month": "2024-05",
+   "data_cutoff_used": "2024-05-01",
+   "horizon_months": 12,
+   "point_forecast_mn_kg": 19.6561,
+   "interval_50": {
+    "lower_mn_kg": 17.6892,
+    "upper_mn_kg": 20.2186,
+    "width_mn_kg": 2.5294,
+    "nominal_coverage_pct": 50
+   },
+   "interval_80": {
+    "lower_mn_kg": 16.4057,
+    "upper_mn_kg": 21.514,
+    "width_mn_kg": 5.1083,
+    "nominal_coverage_pct": 80
+   },
+   "component_forecasts": {
+    "seasonal_mean_3yr_mn_kg": 19.2686,
+    "ets_mn_kg": 18.9239,
+    "xgboost_mn_kg": 20.7756
+   }
+  },
+  "2025-06": {
+   "target_month": "2025-06",
+   "forecast_origin_month": "2024-06",
+   "data_cutoff_used": "2024-06-01",
+   "horizon_months": 12,
+   "point_forecast_mn_kg": 20.6232,
+   "interval_50": {
+    "lower_mn_kg": 18.6564,
+    "upper_mn_kg": 21.1858,
+    "width_mn_kg": 2.5294,
+    "nominal_coverage_pct": 50
+   },
+   "interval_80": {
+    "lower_mn_kg": 17.3729,
+    "upper_mn_kg": 22.4811,
+    "width_mn_kg": 5.1083,
+    "nominal_coverage_pct": 80
+   },
+   "component_forecasts": {
+    "seasonal_mean_3yr_mn_kg": 20.8123,
+    "ets_mn_kg": 20.1617,
+    "xgboost_mn_kg": 20.8956
+   }
+  },
+  "2025-07": {
+   "target_month": "2025-07",
+   "forecast_origin_month": "2024-07",
+   "data_cutoff_used": "2024-07-01",
+   "horizon_months": 12,
+   "point_forecast_mn_kg": 20.7406,
+   "interval_50": {
+    "lower_mn_kg": 18.7738,
+    "upper_mn_kg": 21.3032,
+    "width_mn_kg": 2.5294,
+    "nominal_coverage_pct": 50
+   },
+   "interval_80": {
+    "lower_mn_kg": 17.4903,
+    "upper_mn_kg": 22.5986,
+    "width_mn_kg": 5.1083,
+    "nominal_coverage_pct": 80
+   },
+   "component_forecasts": {
+    "seasonal_mean_3yr_mn_kg": 20.8075,
+    "ets_mn_kg": 21.2414,
+    "xgboost_mn_kg": 20.1731
+   }
+  },
+  "2025-08": {
+   "target_month": "2025-08",
+   "forecast_origin_month": "2024-08",
+   "data_cutoff_used": "2024-08-01",
+   "horizon_months": 12,
+   "point_forecast_mn_kg": 20.638,
+   "interval_50": {
+    "lower_mn_kg": 18.6711,
+    "upper_mn_kg": 21.2005,
+    "width_mn_kg": 2.5294,
+    "nominal_coverage_pct": 50
+   },
+   "interval_80": {
+    "lower_mn_kg": 17.3876,
+    "upper_mn_kg": 22.4959,
+    "width_mn_kg": 5.1083,
+    "nominal_coverage_pct": 80
+   },
+   "component_forecasts": {
+    "seasonal_mean_3yr_mn_kg": 19.9481,
+    "ets_mn_kg": 21.067,
+    "xgboost_mn_kg": 20.8989
+   }
+  },
+  "2025-09": {
+   "target_month": "2025-09",
+   "forecast_origin_month": "2024-09",
+   "data_cutoff_used": "2024-09-01",
+   "horizon_months": 12,
+   "point_forecast_mn_kg": 20.8737,
+   "interval_50": {
+    "lower_mn_kg": 18.9069,
+    "upper_mn_kg": 21.4363,
+    "width_mn_kg": 2.5294,
+    "nominal_coverage_pct": 50
+   },
+   "interval_80": {
+    "lower_mn_kg": 17.6234,
+    "upper_mn_kg": 22.7317,
+    "width_mn_kg": 5.1083,
+    "nominal_coverage_pct": 80
+   },
+   "component_forecasts": {
+    "seasonal_mean_3yr_mn_kg": 20.1482,
+    "ets_mn_kg": 20.0978,
+    "xgboost_mn_kg": 22.3751
+   }
+  },
+  "2025-10": {
+   "target_month": "2025-10",
+   "forecast_origin_month": "2024-10",
+   "data_cutoff_used": "2024-10-01",
+   "horizon_months": 12,
+   "point_forecast_mn_kg": 20.163,
+   "interval_50": {
+    "lower_mn_kg": 18.1961,
+    "upper_mn_kg": 20.7255,
+    "width_mn_kg": 2.5294,
+    "nominal_coverage_pct": 50
+   },
+   "interval_80": {
+    "lower_mn_kg": 16.9126,
+    "upper_mn_kg": 22.0209,
+    "width_mn_kg": 5.1083,
+    "nominal_coverage_pct": 80
+   },
+   "component_forecasts": {
+    "seasonal_mean_3yr_mn_kg": 20.0121,
+    "ets_mn_kg": 19.101,
+    "xgboost_mn_kg": 21.3757
+   }
+  },
+  "2025-11": {
+   "target_month": "2025-11",
+   "forecast_origin_month": "2024-11",
+   "data_cutoff_used": "2024-11-01",
+   "horizon_months": 12,
+   "point_forecast_mn_kg": 19.5646,
+   "interval_50": {
+    "lower_mn_kg": 17.5978,
+    "upper_mn_kg": 20.1272,
+    "width_mn_kg": 2.5294,
+    "nominal_coverage_pct": 50
+   },
+   "interval_80": {
+    "lower_mn_kg": 16.3143,
+    "upper_mn_kg": 21.4225,
+    "width_mn_kg": 5.1083,
+    "nominal_coverage_pct": 80
+   },
+   "component_forecasts": {
+    "seasonal_mean_3yr_mn_kg": 19.4402,
+    "ets_mn_kg": 18.5805,
+    "xgboost_mn_kg": 20.673
+   }
+  },
+  "2025-12": {
+   "target_month": "2025-12",
+   "forecast_origin_month": "2024-12",
+   "data_cutoff_used": "2024-12-01",
+   "horizon_months": 12,
+   "point_forecast_mn_kg": 20.0462,
+   "interval_50": {
+    "lower_mn_kg": 18.0794,
+    "upper_mn_kg": 20.6088,
+    "width_mn_kg": 2.5294,
+    "nominal_coverage_pct": 50
+   },
+   "interval_80": {
+    "lower_mn_kg": 16.7959,
+    "upper_mn_kg": 21.9042,
+    "width_mn_kg": 5.1083,
+    "nominal_coverage_pct": 80
+   },
+   "component_forecasts": {
+    "seasonal_mean_3yr_mn_kg": 20.3118,
+    "ets_mn_kg": 19.1858,
+    "xgboost_mn_kg": 20.641
+   }
+  },
+  "2024-01": {
+   "target_month": "2024-01",
+   "forecast_origin_month": "2023-01",
+   "data_cutoff_used": "2023-01-01",
+   "horizon_months": 12,
+   "point_forecast_mn_kg": 19.4351,
+   "interval_50": {
+    "lower_mn_kg": 17.4683,
+    "upper_mn_kg": 19.9977,
+    "width_mn_kg": 2.5294,
+    "nominal_coverage_pct": 50
+   },
+   "interval_80": {
+    "lower_mn_kg": 16.1848,
+    "upper_mn_kg": 21.2931,
+    "width_mn_kg": 5.1083,
+    "nominal_coverage_pct": 80
+   },
+   "component_forecasts": {
+    "seasonal_mean_3yr_mn_kg": 20.555,
+    "ets_mn_kg": 18.6037,
+    "xgboost_mn_kg": 19.1467
+   }
+  },
+  "2024-06": {
+   "target_month": "2024-06",
+   "forecast_origin_month": "2023-06",
+   "data_cutoff_used": "2023-06-01",
+   "horizon_months": 12,
+   "point_forecast_mn_kg": 20.8519,
+   "interval_50": {
+    "lower_mn_kg": 18.8851,
+    "upper_mn_kg": 21.4145,
+    "width_mn_kg": 2.5294,
+    "nominal_coverage_pct": 50
+   },
+   "interval_80": {
+    "lower_mn_kg": 17.6016,
+    "upper_mn_kg": 22.7099,
+    "width_mn_kg": 5.1083,
+    "nominal_coverage_pct": 80
+   },
+   "component_forecasts": {
+    "seasonal_mean_3yr_mn_kg": 22.256,
+    "ets_mn_kg": 18.9294,
+    "xgboost_mn_kg": 21.3704
+   }
+  },
+  "2024-12": {
+   "target_month": "2024-12",
+   "forecast_origin_month": "2023-12",
+   "data_cutoff_used": "2023-12-01",
+   "horizon_months": 12,
+   "point_forecast_mn_kg": 20.7104,
+   "interval_50": {
+    "lower_mn_kg": 18.7436,
+    "upper_mn_kg": 21.273,
+    "width_mn_kg": 2.5294,
+    "nominal_coverage_pct": 50
+   },
+   "interval_80": {
+    "lower_mn_kg": 17.4601,
+    "upper_mn_kg": 22.5683,
+    "width_mn_kg": 5.1083,
+    "nominal_coverage_pct": 80
+   },
+   "component_forecasts": {
+    "seasonal_mean_3yr_mn_kg": 21.3162,
+    "ets_mn_kg": 20.4348,
+    "xgboost_mn_kg": 20.3801
+   }
+  },
+  "2020-03": {
+   "target_month": "2020-03",
+   "forecast_origin_month": "2019-03",
+   "data_cutoff_used": "2019-03-01",
+   "horizon_months": 12,
+   "point_forecast_mn_kg": 23.7816,
+   "interval_50": {
+    "lower_mn_kg": 21.8148,
+    "upper_mn_kg": 24.3442,
+    "width_mn_kg": 2.5294,
+    "nominal_coverage_pct": 50
+   },
+   "interval_80": {
+    "lower_mn_kg": 20.5313,
+    "upper_mn_kg": 25.6396,
+    "width_mn_kg": 5.1083,
+    "nominal_coverage_pct": 80
+   },
+   "component_forecasts": {
+    "seasonal_mean_3yr_mn_kg": 24.1503,
+    "ets_mn_kg": 23.8634,
+    "xgboost_mn_kg": 23.3312
+   }
+  },
+  "2020-09": {
+   "target_month": "2020-09",
+   "forecast_origin_month": "2019-09",
+   "data_cutoff_used": "2019-09-01",
+   "horizon_months": 12,
+   "point_forecast_mn_kg": 22.9994,
+   "interval_50": {
+    "lower_mn_kg": 21.0326,
+    "upper_mn_kg": 23.562,
+    "width_mn_kg": 2.5294,
+    "nominal_coverage_pct": 50
+   },
+   "interval_80": {
+    "lower_mn_kg": 19.7491,
+    "upper_mn_kg": 24.8574,
+    "width_mn_kg": 5.1083,
+    "nominal_coverage_pct": 80
+   },
+   "component_forecasts": {
+    "seasonal_mean_3yr_mn_kg": 23.3182,
+    "ets_mn_kg": 23.5694,
+    "xgboost_mn_kg": 22.1106
+   }
+  }
+ }
+}

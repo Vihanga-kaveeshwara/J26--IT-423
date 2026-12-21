@@ -16,6 +16,14 @@ export interface ComponentForecasts {
   xgboost_mn_kg: number;
 }
 
+export interface XGBoostInputs {
+  feature_names: string[];
+  raw_feature_values: (number | null)[];
+  transformed_feature_names: string[];
+  transformed_feature_values: number[];
+  preprocessing_version: string;
+}
+
 export interface MonthForecast {
   target_month: string; // YYYY-MM
   forecast_origin_month: string;
@@ -27,6 +35,13 @@ export interface MonthForecast {
   interval_80: IntervalInfo;
   interval_90?: IntervalInfo;
   component_forecasts: ComponentForecasts;
+  // Additive optional fields (M3 integration)
+  ensemble_weights?: Record<string, number>;
+  xgboost_inputs?: XGBoostInputs;
+  prediction_id?: string;
+  /** Same-month terms actually averaged by the seasonal-mean component (fewer than 3 => a warning is also returned). */
+  seasonal_mean_terms_used?: { month: string; value_mn_kg: number }[];
+  seasonal_mean_terms_missing?: string[];
 }
 
 export interface OverrideInfo {
@@ -50,6 +65,8 @@ export interface PredictDemandResponse {
   warnings: string[];
   overrides_applied: OverrideInfo[];
   predictions: MonthForecast[];
+  dataset_cutoff?: string;
+  model_artifact_sha256?: string;
   meta?: ForecastMeta;
 }
 
@@ -75,6 +92,7 @@ export interface AsymmetryOffsetPair {
 export interface MetricsResponse {
   success: boolean;
   model_version: string;
+  backtest_source?: string;
   backtest_metrics: {
     evaluation_protocol: string;
     n_origins: number;

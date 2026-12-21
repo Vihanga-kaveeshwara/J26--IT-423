@@ -165,7 +165,18 @@ const mockMetricsResponse = {
   ],
 };
 
-let mockMode: 'normal' | '422_error' | 'offline' = 'normal';
+const VALID_PID = 'pred_' + 'a'.repeat(32);
+const mockExplainResponse = {
+  success: true,
+  prediction_id: VALID_PID,
+  model_version: '1.0.0',
+  model_artifact_sha256: 'b'.repeat(64),
+  weighted_component_contributions: { scope: 'Exact component-level split ... NOT feature-level SHAP', components: [] },
+  components: { xgboost: { shap_values: [] }, seasonal_mean_3yr: {}, ets: {} },
+};
+let lastExplainBody: any = null;
+
+let mockMode: 'normal' | '422_error' | '422_missing_origin' | '422_insufficient_history' | 'offline' = 'normal';
 
 async function runTestSuite() {
   console.log('===============================================================');
@@ -176,6 +187,28 @@ async function runTestSuite() {
   const mockMlServer = http.createServer((req, res) => {
     if (mockMode === 'offline') {
       req.socket.destroy();
+      return;
+    }
+
+    if (mockMode === '422_missing_origin') {
+      res.writeHead(422, { 'Content-Type': 'application/json' });
+      res.end(
+        JSON.stringify({
+          detail:
+            'Target month 2023-11 requires forecast origin 2022-11, but no actual value exists for 2022-11 in the historical data (the source series has a missing month there).',
+        })
+      );
+      return;
+    }
+
+    if (mockMode === '422_insufficient_history') {
+      res.writeHead(422, { 'Content-Type': 'application/json' });
+      res.end(
+        JSON.stringify({
+          detail:
+            'Insufficient history to forecast target 2002-12: the forecast origin 2001-12 has only 24 observed monthly values up to that month, but at least 36 are required.',
+        })
+      );
       return;
     }
 
@@ -198,6 +231,25 @@ async function runTestSuite() {
     if (req.method === 'POST' && req.url === '/api/ml/predict-demand') {
       res.writeHead(200, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify(mockPredictDemandResponse));
+      return;
+    }
+
+    if (req.method === 'POST' && req.url === '/api/ml/explain-demand') {
+      let raw = '';
+      req.on('data', (c) => (raw += c));
+      req.on('end', () => {
+        lastExplainBody = JSON.parse(raw || '{}');
+        if (lastExplainBody.prediction_id === 'pred_' + '0'.repeat(32)) {
+          res.writeHead(404, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ detail: 'Prediction not found. Re-run /predict-demand.' }));
+        } else if (lastExplainBody.model_version === '9.9.9') {
+          res.writeHead(409, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ detail: 'Model version mismatch' }));
+        } else {
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify(mockExplainResponse));
+        }
+      });
       return;
     }
 
@@ -372,6 +424,49 @@ async function runTestSuite() {
     });
 
     // ------------------------------------------------------------------------
+    // Group 2b: Explanation proxy
+    // ------------------------------------------------------------------------
+    console.log('\n--- 2b. Explanation Proxy Tests ---');
+    const explainUrl = `${backendBaseUrl}/api/demand-forecast/explain`;
+
+    async function expectStatus(body: any, status: number): Promise<any> {
+      try {
+        const r = await axios.post(explainUrl, body);
+        if (r.status !== status) throw new Error(`Expected ${status}, got ${r.status}`);
+        return r;
+      } catch (err: any) {
+        if (!err.response) throw err;
+        if (err.response.status !== status) throw new Error(`Expected ${status}, got ${err.response.status}`);
+        return err.response;
+      }
+    }
+
+    await testCase('POST /explain forwards a valid request and returns the ML response unchanged', async () => {
+      lastExplainBody = null;
+      const r = await expectStatus({ prediction_id: VALID_PID, model_version: '1.0.0', model_artifact_sha256: 'b'.repeat(64) }, 200);
+      if (r.data.prediction_id !== VALID_PID || !r.data.weighted_component_contributions) throw new Error('Response not passed through');
+      if (lastExplainBody.prediction_id !== VALID_PID || lastExplainBody.model_version !== '1.0.0') {
+        throw new Error(`Payload not forwarded: ${JSON.stringify(lastExplainBody)}`);
+      }
+    });
+
+    await testCase('POST /explain rejects malformed prediction_id / model_version / sha with 400', async () => {
+      lastExplainBody = null;
+      await expectStatus({}, 400);
+      await expectStatus({ prediction_id: '../../etc/passwd' }, 400);
+      await expectStatus({ prediction_id: VALID_PID, model_version: 'latest' }, 400);
+      await expectStatus({ prediction_id: VALID_PID, model_artifact_sha256: 'xyz' }, 400);
+      if (lastExplainBody !== null) throw new Error('Invalid requests must not reach the ML service');
+    });
+
+    await testCase('POST /explain passes through 404 (expired id) and 409 (version mismatch) with ML detail', async () => {
+      const r404 = await expectStatus({ prediction_id: 'pred_' + '0'.repeat(32) }, 404);
+      if (!String(r404.data.error).includes('Re-run')) throw new Error(`404 detail lost: ${JSON.stringify(r404.data)}`);
+      const r409 = await expectStatus({ prediction_id: VALID_PID, model_version: '9.9.9' }, 409);
+      if (!String(r409.data.error).includes('mismatch')) throw new Error(`409 detail lost: ${JSON.stringify(r409.data)}`);
+    });
+
+    // ------------------------------------------------------------------------
     // Group 3: 422 Passthrough
     // ------------------------------------------------------------------------
     console.log('\n--- 3. 422 Passthrough Test ---');
@@ -387,6 +482,41 @@ async function runTestSuite() {
         }
         if (!err.response.data.detail) {
           throw new Error('Missing detail in 422 passthrough response');
+        }
+      } finally {
+        mockMode = 'normal';
+      }
+    });
+
+    await testCase('Forward 422 missing-forecast-origin message to the client (not a 500)', async () => {
+      mockMode = '422_missing_origin';
+      try {
+        await axios.get(`${backendBaseUrl}/api/demand-forecast?from=2023-11&to=2023-11`);
+        throw new Error('Expected 422');
+      } catch (err: any) {
+        if (!err.response || err.response.status !== 422) {
+          throw new Error(`Expected status 422, got ${err.response?.status}`);
+        }
+        if (!String(err.response.data.error).includes('2022-11') || err.response.data.success !== false) {
+          throw new Error(`Missing-origin message lost: ${JSON.stringify(err.response.data)}`);
+        }
+      } finally {
+        mockMode = 'normal';
+      }
+    });
+
+    await testCase('Forward 422 insufficient-history message (minimum and available months) to the client', async () => {
+      mockMode = '422_insufficient_history';
+      try {
+        await axios.get(`${backendBaseUrl}/api/demand-forecast?from=2002-12&to=2002-12`);
+        throw new Error('Expected 422');
+      } catch (err: any) {
+        if (!err.response || err.response.status !== 422) {
+          throw new Error(`Expected status 422, got ${err.response?.status}`);
+        }
+        const msg = String(err.response.data.error);
+        if (!msg.includes('at least 36') || !msg.includes('only 24') || err.response.data.success !== false) {
+          throw new Error(`Insufficient-history message lost: ${JSON.stringify(err.response.data)}`);
         }
       } finally {
         mockMode = 'normal';

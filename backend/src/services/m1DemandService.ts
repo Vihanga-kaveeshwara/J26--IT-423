@@ -5,6 +5,7 @@
  * Typed client communicating with the FastAPI M1 ML Service.
  * Endpoints handled:
  * - POST /api/ml/predict-demand
+ * - POST /api/ml/explain-demand
  * - GET  /api/ml/model
  * - GET  /api/ml/metrics
  */
@@ -35,6 +36,14 @@ export interface ComponentForecasts {
   xgboost_mn_kg: number;
 }
 
+export interface XGBoostInputs {
+  feature_names: string[];
+  raw_feature_values: (number | null)[];
+  transformed_feature_names: string[];
+  transformed_feature_values: number[];
+  preprocessing_version: string;
+}
+
 export interface MonthForecast {
   target_month: string; // YYYY-MM
   forecast_origin_month: string; // T - 12
@@ -45,6 +54,13 @@ export interface MonthForecast {
   interval_50: IntervalInfo;
   interval_80: IntervalInfo;
   component_forecasts: ComponentForecasts;
+  // Additive optional fields (M3 integration)
+  ensemble_weights?: Record<string, number>;
+  xgboost_inputs?: XGBoostInputs;
+  prediction_id?: string;
+  /** Same-month terms actually averaged by the seasonal-mean component (fewer than 3 => a warning is also returned). */
+  seasonal_mean_terms_used?: { month: string; value_mn_kg: number }[];
+  seasonal_mean_terms_missing?: string[];
 }
 
 export interface OverrideInfo {
@@ -61,6 +77,61 @@ export interface PredictDemandResponse {
   warnings: string[];
   overrides_applied: OverrideInfo[];
   predictions: MonthForecast[];
+  dataset_cutoff?: string;
+  model_artifact_sha256?: string;
+}
+
+export interface ExplainDemandRequest {
+  prediction_id: string;
+  model_version?: string;
+  model_artifact_sha256?: string;
+}
+
+export interface WeightedComponentContribution {
+  component: 'seasonal_mean_3yr' | 'ets' | 'xgboost';
+  forecast_mn_kg: number;
+  weight: number;
+  contribution_mn_kg: number;
+}
+
+/** Component-level explanation. Scopes are deliberately separate - see each `scope` field. */
+export interface ExplainDemandResponse {
+  success: boolean;
+  prediction_id: string;
+  model_version: string;
+  model_artifact_sha256: string;
+  dataset_cutoff: string;
+  target_month: string;
+  forecast_origin_month: string;
+  point_forecast_mn_kg: number;
+  ensemble_weights: Record<string, number>;
+  /** Exact split of the ensemble forecast by component. NOT feature-level SHAP. */
+  weighted_component_contributions: {
+    scope: string;
+    components: WeightedComponentContribution[];
+    sum_contributions_mn_kg: number;
+    ensemble_forecast_mn_kg: number;
+    abs_difference_vs_ensemble_forecast: number;
+    note: string;
+  };
+  components: {
+    /** TreeSHAP over the 13 transformed inputs; explains the XGBoost component ONLY. */
+    xgboost: {
+      method: string;
+      scope: string;
+      base_value_mn_kg: number;
+      prediction_mn_kg: number;
+      feature_names: string[];
+      feature_values: number[];
+      shap_values: number[];
+      raw_feature_names: string[];
+      raw_feature_values: (number | null)[];
+      preprocessing_version: string;
+      additivity: Record<string, any>;
+    };
+    seasonal_mean_3yr: Record<string, any>;
+    ets: Record<string, any>;
+  };
 }
 
 export interface ModelInfoResponse {
@@ -85,6 +156,8 @@ export interface AsymmetryOffsetPair {
 export interface MetricsResponse {
   success: boolean;
   model_version: string;
+  /** Name of the version-specific backtest directory the figures were derived from. */
+  backtest_source?: string;
   backtest_metrics: {
     evaluation_protocol: string;
     n_origins: number;
@@ -151,7 +224,7 @@ function handleAxiosError(error: any, endpoint: string): never {
       const data = axiosErr.response.data;
       const detail = data?.detail || data?.message || data;
 
-      if (status === 422 || status === 400) {
+      if (status === 422 || status === 400 || status === 404 || status === 409) {
         const errorMsg = typeof detail === 'string' ? detail : JSON.stringify(detail);
         throw new M1ServiceError(status, errorMsg, detail);
       }
@@ -216,6 +289,21 @@ export async function predictDemand(
     return response.data;
   } catch (error) {
     return handleAxiosError(error, '/api/ml/predict-demand');
+  }
+}
+
+const EXPLAIN_TIMEOUT_MS = 30000;
+
+export async function explainDemand(request: ExplainDemandRequest): Promise<ExplainDemandResponse> {
+  try {
+    const response = await axios.post<ExplainDemandResponse>(
+      `${config.mlServiceUrl}/api/ml/explain-demand`,
+      request,
+      { timeout: EXPLAIN_TIMEOUT_MS }
+    );
+    return response.data;
+  } catch (error) {
+    return handleAxiosError(error, '/api/ml/explain-demand');
   }
 }
 

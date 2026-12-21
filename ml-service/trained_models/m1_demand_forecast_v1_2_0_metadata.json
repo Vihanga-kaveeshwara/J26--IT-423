@@ -1,0 +1,126 @@
+{
+  "model_name": "m1_demand_forecast_v1_2_0",
+  "model_version": "1.2.0",
+  "model_architecture": "Ensemble Mean (Seasonal Mean 3yr, ETS(A,A,A), XGBoost)",
+  "training_date_utc": "2026-12-21T22:54:53.877742+00:00",
+  "data_cutoff_date": "2024-12-01",
+  "cleaned_data_sha256": "216a4d254de68640463b98331a50457a863806c6b50481234f2343a50fdac62c",
+  "interval_source_sha256": "147ada02afe12345436c3a98c490a9913abda2126e62a82f0e194953b6c046e4",
+  "artifact_sha256": "eadfe44daadaff1b2cabc9ffb63a873152aeb28d902b9dc8b5af55a941556244",
+  "preprocessing_version": "median-imputer-add-indicator/2",
+  "ets_spec": "legacy",
+  "feature_spec": "origin_features/2",
+  "ensemble_weights": {
+    "seasonal_mean_3yr": 0.3333333333333333,
+    "ets": 0.3333333333333333,
+    "xgboost": 0.3333333333333333
+  },
+  "features": [
+    "target_lag_1",
+    "target_lag_12",
+    "target_rolling_std_6",
+    "target_change_1",
+    "target_pct_change_1",
+    "target_month",
+    "target_month_sin",
+    "target_month_cos"
+  ],
+  "hyperparameters": {
+    "xgboost": {
+      "n_estimators": 160,
+      "max_depth": 2,
+      "learning_rate": 0.05,
+      "subsample": 0.9,
+      "colsample_bytree": 0.9,
+      "objective": "reg:squarederror",
+      "random_state": 42,
+      "n_jobs": 1
+    },
+    "ets": {
+      "error": "add",
+      "trend": "add",
+      "seasonal": "add",
+      "seasonal_periods": 12
+    },
+    "seasonal_mean_3yr": {
+      "window_years": 3,
+      "aggregation": "mean"
+    }
+  },
+  "backtest_metrics": {
+    "evaluation_protocol": "run_backtest_v2 rolling-origin direct h=12, targets 2012-2024; causal expanding-window intervals (2018+)",
+    "n_origins": 152,
+    "mae": 1.734264712050597,
+    "rmse": 2.236599057130248,
+    "mape_pct": 8.04955161545447,
+    "bias_mn_kg": 0.7476622873203896,
+    "wape_pct": 7.495172132780807,
+    "by_phase": {
+      "pre_validation": {
+        "n": 106,
+        "mae": 1.5462257453358788,
+        "rmse": 1.923026595738591,
+        "mape": 6.604386171124878,
+        "bias": 0.48594070610365336,
+        "wape_pct": 6.360163954480799
+      },
+      "validation": {
+        "n": 23,
+        "mae": 2.000177064720519,
+        "rmse": 2.776072369142828,
+        "mape": 9.754861811640298,
+        "bias": 0.9352158798489885,
+        "wape_pct": 9.227790892420215
+      },
+      "test": {
+        "n": 23,
+        "mae": 2.3349667277180695,
+        "rmse": 2.8826199296162307,
+        "mape": 13.004569119222415,
+        "bias": 1.7663038082254445,
+        "wape_pct": 12.163332286572517
+      }
+    },
+    "source_label": "v1_2_0_feature_alignment",
+    "backtest_predictions_sha256": "147ada02afe12345436c3a98c490a9913abda2126e62a82f0e194953b6c046e4"
+  },
+  "interval_calibration": {
+    "variant": "a_expanding_window_empirical_quantiles",
+    "empirical_signed_error_quantiles": {
+      "q05": -4.155325791774306,
+      "q10": -3.2503263599790975,
+      "q25": -1.9668273996460268,
+      "q75": 0.5625764783018932,
+      "q90": 1.8579453077098116,
+      "q95": 2.3473833156874213
+    },
+    "observed_backtest_coverage": {
+      "overall_2018_2024": {
+        "n": 81,
+        "cov50_pct": 51.85185185185185,
+        "avg_width50": 2.6040877197657997,
+        "cov80_pct": 67.90123456790124,
+        "avg_width80": 4.714491034088273,
+        "cov90_pct": 79.01234567901234,
+        "avg_width90": 5.685729934785174
+      },
+      "test_2023_2024": {
+        "n": 23,
+        "cov50_pct": 39.130434782608695,
+        "avg_width50": 2.539203350087989,
+        "cov80_pct": 60.86956521739131,
+        "avg_width80": 4.937683937860098,
+        "cov90_pct": 78.26086956521739,
+        "avg_width90": 6.227293108437015
+      }
+    },
+    "source": "candidate backtest (same protocol as run_backtest_v2)"
+  },
+  "known_limitations": [
+    "Direct 12-month model: forecasts for target month T are produced from origin T - 12 months (horizon = 12 months).",
+    "With historical data through 2024-12, target months up to 2025-12 are forecastable. Targets up to data_end + 12 months become available only when fresh actuals are appended or the model is updated.",
+    "Prediction intervals assume historical error distributions. During macroeconomic shocks or unprecedented supply disruptions (such as 2021-2022), realized coverage may drop below nominal targets.",
+    "Export volumes are in million kilograms (mn_kg); negative predictions are bounded at zero."
+  ],
+  "feature_definitions": "target_lag_1=y[t-1]; target_lag_12=y[t-12]; target_rolling_std_6=std(y[t-6..t-1]); target_change_1=y[t]-y[t-1]; target_pct_change_1=change/y[t-1]; calendar lookups, NaN for missing months. Training and serving share training/m1_features.origin_feature_row."
+}

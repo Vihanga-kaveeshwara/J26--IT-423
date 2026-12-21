@@ -1,0 +1,85 @@
+{
+  "default_version": "1.3.0",
+  "baseline": "1.0.0",
+  "promoted_utc": "2026-12-21T23:18:18.351589+00:00",
+  "approved_explicitly": true,
+  "gate": {
+    "candidate": "1.3.0",
+    "baseline": "1.0.0",
+    "tolerances": {
+      "overall_mae_mn_kg": 0.05,
+      "test_2023_24_mae_mn_kg": 0.1,
+      "overall_rmse_mn_kg": 0.1,
+      "coverage_pp": 5.0
+    },
+    "candidate_backtest_dir": "D:\\Research_project\\J26--IT-423\\ml-service\\training\\reports\\backtest\\m1_demand_forecast_v1_3_0",
+    "baseline_backtest_dir": "D:\\Research_project\\J26--IT-423\\ml-service\\training\\reports\\backtest_cleaned_v2",
+    "criteria": [
+      {
+        "criterion": "overall ensemble MAE",
+        "candidate": 1.7008616228981583,
+        "baseline": 1.7342647120505965,
+        "limit": 1.7842647120505966,
+        "passed": true
+      },
+      {
+        "criterion": "2023-24 ensemble MAE",
+        "candidate": 2.277292217613678,
+        "baseline": 2.334966727718069,
+        "limit": 2.434966727718069,
+        "passed": true
+      },
+      {
+        "criterion": "overall ensemble RMSE",
+        "candidate": 2.1987695226152972,
+        "baseline": 2.236599057130248,
+        "limit": 2.336599057130248,
+        "passed": true
+      },
+      {
+        "criterion": "50% interval coverage, overall_2018_2024",
+        "candidate": 48.148148148148145,
+        "baseline": 51.85185185185185,
+        "limit": 46.85185185185185,
+        "passed": true
+      },
+      {
+        "criterion": "80% interval coverage, overall_2018_2024",
+        "candidate": 66.66666666666666,
+        "baseline": 67.90123456790124,
+        "limit": 62.90123456790124,
+        "passed": true
+      },
+      {
+        "criterion": "90% interval coverage, overall_2018_2024",
+        "candidate": 75.30864197530865,
+        "baseline": 79.01234567901234,
+        "limit": 74.01234567901234,
+        "passed": true
+      },
+      {
+        "criterion": "50% interval coverage, test_2023_2024",
+        "candidate": 39.130434782608695,
+        "baseline": 39.130434782608695,
+        "limit": 34.130434782608695,
+        "passed": true
+      },
+      {
+        "criterion": "80% interval coverage, test_2023_2024",
+        "candidate": 56.52173913043478,
+        "baseline": 60.86956521739131,
+        "limit": 55.86956521739131,
+        "passed": true
+      },
+      {
+        "criterion": "90% interval coverage, test_2023_2024",
+        "candidate": 73.91304347826086,
+        "baseline": 78.26086956521739,
+        "limit": 73.26086956521739,
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "note": "Non-inferiority tolerances only; this is not evidence of statistically significant improvement."
+  }
+}

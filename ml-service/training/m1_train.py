@@ -65,6 +65,11 @@ except ImportError:  # executed as a script from inside training/
         origin_feature_row,
     )
 
+try:
+    from training import m1_drivers as _drv  # driver-aware candidate (feature spec origin_features/3); additive
+except ImportError:  # executed as a script from inside training/
+    import m1_drivers as _drv  # type: ignore[no-redef]
+
 PREPROCESSING_VERSION = PREPROCESSING_VERSION_LEGACY
 ETS_SPEC_LEGACY = "legacy"
 ETS_SPEC_STATESPACE = "statespace_nan/1"
@@ -184,10 +189,15 @@ def _ets_legacy_forecast(origin_history: pd.Series, fallback: float) -> float:
         return fallback
 
 
+class DriverNotSupportedError(ValueError):
+    """Driver values were supplied for a model version that does not use drivers."""
+
+
 def predict_direct_12m(
     bundle: dict[str, Any],
     target_month_str: str,
     recent_history: pd.Series | None = None,
+    driver_values: dict[tuple[str, pd.Timestamp], float] | None = None,
 ) -> dict[str, Any]:
     """Generate direct 12-month-ahead point forecast and intervals for target month T.
 
@@ -271,7 +281,17 @@ def predict_direct_12m(
 
     # 3. Component 3: XGBoost with 8 frozen features constructed at origin T - 12
     feature_spec = bundle.get("feature_spec", FEATURE_SPEC_LEGACY)
-    if feature_spec == FEATURE_SPEC_V2:
+    driver_info: list[dict[str, Any]] | None = None
+    if driver_values and feature_spec != _drv.FEATURE_SPEC_V3:
+        raise DriverNotSupportedError(
+            f"Model version {bundle.get('version')} does not use external drivers; driver_values cannot be applied.")
+    if feature_spec == _drv.FEATURE_SPEC_V3:
+        # Driver-aware candidate: target-history/calendar features as in origin_features/2 + lagged driver features.
+        feat_row = origin_feature_row(calendar_series(origin_history), forecast_origin_date, HORIZON)
+        _drv.validate_driver_overrides(driver_values or {}, forecast_origin_date, target_month_str)
+        drv_feats, driver_info = _drv.driver_feature_row(bundle["driver_history"], forecast_origin_date, driver_values)
+        feat_row.update(drv_feats)
+    elif feature_spec == FEATURE_SPEC_V2:
         # Same per-origin function used to build the training frame; calendar-aware, NaN for missing months.
         feat_row = origin_feature_row(calendar_series(origin_history), forecast_origin_date, HORIZON)
     else:
@@ -289,6 +309,12 @@ def predict_direct_12m(
         "transformed_feature_values": [float(v) for v in transformed],
         "preprocessing_version": bundle.get("preprocessing_version", PREPROCESSING_VERSION),
     }
+    if driver_info is not None:  # additive, driver-aware versions only
+        xgb_inputs["feature_groups"] = _drv.feature_groups(list(features))
+        xgb_inputs["feature_lags"] = _drv.feature_lag_table(list(features))
+        xgb_inputs["explanation_scope"] = (
+            "SHAP/TreeSHAP values explain the XGBoost component only. The ensemble forecast is the equal-weight mean of "
+            "seasonal mean, ETS and XGBoost; only the XGBoost term depends on the drivers.")
 
     # Champion Point Forecast: Simple Mean of the 3 components
     point_pred = float(np.mean([pred_s_mean3, pred_ets, pred_xgb]))
@@ -331,6 +357,7 @@ def predict_direct_12m(
         "xgboost_inputs": xgb_inputs,
         "seasonal_mean_terms_used": seasonal_terms_used,
         "seasonal_mean_terms_missing": seasonal_terms_missing,
+        **({"driver_inputs": driver_info} if driver_info is not None else {}),
     }
 
 

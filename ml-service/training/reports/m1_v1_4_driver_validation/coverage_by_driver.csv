@@ -1,0 +1,14 @@
+driver,column,first,last,n_months,n_missing,n_sentinel_minus999
+Rainfall,RAIN_Badulla,2000-01,2024-12,300,13,5
+Rainfall,RAIN_Nuwara_Eliya,2000-01,2024-12,300,13,1
+Rainfall,RAIN_Ratnapura,2000-01,2024-12,300,8,3
+FX,FX_USD_LKR,2000-01,2024-12,300,0,0
+Auction,AUC_High_price_mean,2000-01,2024-12,300,1,0
+Auction,AUC_Medium_price_mean,2000-01,2024-12,300,2,0
+Auction,AUC_Low_price_mean,2000-01,2024-12,300,1,0
+ENSO,ONI_anom,2000-01,2024-12,300,0,0
+ExportsWorld(CT_*),CT_World_netWgt,2000-01,2024-12,300,7,0
+GDP,GDP_Japan,2000-01,2024-12,300,0,0
+GDP,GDP_Azerbaijan,2000-01,2023-12,300,12,0
+INF,INF_Japan,2000-01,2024-12,300,0,0
+INF,INF_Azerbaijan,2000-01,2023-12,300,12,0

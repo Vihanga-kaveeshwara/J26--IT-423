@@ -38,3 +38,26 @@ the store is **per process - not shared across workers/instances** (run one work
 `train_champion_model()` defaults to the next minor version and raises `FileExistsError` rather than overwrite. Metadata records
 `artifact_sha256`, `cleaned_data_sha256`, `interval_source_sha256`. Default served version: env `M1_MODEL_VERSION`, else `1.0.0`.
 Backtest metrics inside new-version metadata are inherited, not recomputed (flagged by `backtest_metrics_note`).
+
+## Experimental driver what-if path (v1.4.0 candidate; NOT production)
+
+Production default remains **v1.3.0** (`ml-service/trained_models/default_version.json`). v1.4.0 (FX + ONI driver-aware XGBoost)
+is an un-promoted experimental candidate: in the backtest it did **not** outperform v1.3.0 (MAE 1.729 vs 1.701), and the
+monthly target is synthetic, so its outputs are for testing driver plumbing only, not real-market forecasts.
+
+Express proxy (`/api/demand-forecast`), all additions are optional and backward compatible:
+
+| Endpoint | Change |
+|---|---|
+| `GET /` | optional `?model_version=x.y.z`; omitted => unchanged (served default, payload to M1 identical to before) |
+| `POST /predict` | body `{target_months[] \| from,to, model_version?, driver_values?[{driver: fx_usd_lkr\|oni_anomaly, month: YYYY-MM, value}]}`; shape errors => 400, M1 validation errors (future month, out of range, non-driver model) => 422 passed through |
+| `GET /model`, `GET /metrics` | optional `?model_version=` |
+| `POST /explain` | unchanged request; response for driver-aware versions adds `components.xgboost.group_shap`, `feature_groups`, `feature_lags`, `driver_inputs` |
+
+`driver_values` month limits: usable iff month <= forecast origin (target - 12) - lag (FX lag 1, ONI lag 2). Each forecast's
+`driver_inputs[]` reports the value actually used and its `status`: `historical`, `user_scenario`, or
+`unavailable_defaulted_to_training_median`. Group SHAP explains the **XGBoost component only** (weight 1/3 of the ensemble),
+and is an association learned from a synthetic target, not a causal or full-ensemble explanation.
+
+Reference UI: `/demand-forecast/driver-what-if` (`frontend/src/pages/DriverWhatIfPage.tsx`). No separate M3 frontend exists in this repo;
+M3 can call the same proxy endpoints. Explicit-version requests use a 30 s proxy timeout (each forecast takes ~5 s).

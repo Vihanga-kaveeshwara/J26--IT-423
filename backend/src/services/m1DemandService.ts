@@ -42,6 +42,29 @@ export interface XGBoostInputs {
   transformed_feature_names: string[];
   transformed_feature_values: number[];
   preprocessing_version: string;
+  /** Driver-aware model versions only (e.g. 1.4.0): feature -> group (target_history | calendar | driver:<name>). */
+  feature_groups?: Record<string, string>;
+  feature_lags?: Record<string, unknown>;
+  /** States that SHAP explains the XGBoost component only, not the full ensemble. */
+  explanation_scope?: string;
+}
+
+/** Actual driver input behind one driver feature (driver-aware versions only). */
+export interface DriverFeatureInfo {
+  feature: string;
+  driver: string;
+  value: number | null;
+  /** historical | user_scenario | unavailable_defaulted_to_training_median */
+  status: string;
+  availability_limit_month: string;
+  source_values: { month: string; value: number | null; status: string }[];
+}
+
+/** Optional what-if driver value (accepted by POST /api/ml/predict-demand for driver-aware versions). */
+export interface DriverValueInput {
+  driver: 'fx_usd_lkr' | 'oni_anomaly';
+  month: string; // YYYY-MM, must be <= forecast origin - publication lag
+  value: number;
 }
 
 export interface MonthForecast {
@@ -61,6 +84,8 @@ export interface MonthForecast {
   /** Same-month terms actually averaged by the seasonal-mean component (fewer than 3 => a warning is also returned). */
   seasonal_mean_terms_used?: { month: string; value_mn_kg: number }[];
   seasonal_mean_terms_missing?: string[];
+  /** Present only for driver-aware model versions. */
+  driver_inputs?: DriverFeatureInfo[] | null;
 }
 
 export interface OverrideInfo {
@@ -128,6 +153,17 @@ export interface ExplainDemandResponse {
       raw_feature_values: (number | null)[];
       preprocessing_version: string;
       additivity: Record<string, any>;
+      /** Driver-aware versions only. */
+      feature_groups?: Record<string, string>;
+      feature_lags?: Record<string, unknown>;
+      driver_inputs?: DriverFeatureInfo[] | null;
+      /** TreeSHAP summed by feature group. Explains the XGBoost component only, not the full ensemble. */
+      group_shap?: {
+        scope: string;
+        xgboost_group_shap_mn_kg: Record<string, number>;
+        xgboost_weight_in_ensemble: number;
+        ensemble_scaled_mn_kg: Record<string, number>;
+      };
     };
     seasonal_mean_3yr: Record<string, any>;
     ets: Record<string, any>;
@@ -269,22 +305,36 @@ function handleAxiosError(error: any, endpoint: string): never {
 // Client Methods
 // ----------------------------------------------------------------------------
 
+export interface PredictDemandOptions {
+  /** Explicit model version (e.g. "1.4.0" experimental candidate). Omitted => the ML service's served default. */
+  modelVersion?: string;
+  /** Optional what-if driver values; only accepted by driver-aware versions (otherwise the ML service answers 422). */
+  driverValues?: DriverValueInput[];
+}
+
 export async function predictDemand(
   targetMonths: string[],
   recentMonthlyTotals?: MonthlyActualInput[],
-  overrideExisting: boolean = false
+  overrideExisting: boolean = false,
+  options: PredictDemandOptions = {}
 ): Promise<PredictDemandResponse> {
-  const payload = {
+  // Backward compatible: the three original keys are always sent; the new keys are added only when explicitly requested,
+  // so a request without them is byte-for-byte what v1.3.0 clients have always produced.
+  const payload: Record<string, unknown> = {
     target_months: targetMonths,
     recent_monthly_totals: recentMonthlyTotals ?? null,
     override_existing: overrideExisting,
   };
+  if (options.modelVersion) payload.model_version = options.modelVersion;
+  if (options.driverValues && options.driverValues.length > 0) payload.driver_values = options.driverValues;
 
   try {
     const response = await axios.post<PredictDemandResponse>(
       `${config.mlServiceUrl}/api/ml/predict-demand`,
       payload,
-      { timeout: DEFAULT_TIMEOUT_MS }
+      // Legacy requests keep the original timeout; explicit-version / what-if requests get the longer explain timeout
+      // because several can be in flight at once and each refits the ETS component (~5 s).
+      { timeout: options.modelVersion || options.driverValues?.length ? EXPLAIN_TIMEOUT_MS : DEFAULT_TIMEOUT_MS }
     );
     return response.data;
   } catch (error) {
@@ -307,11 +357,11 @@ export async function explainDemand(request: ExplainDemandRequest): Promise<Expl
   }
 }
 
-export async function getModelInfo(): Promise<ModelInfoResponse> {
+export async function getModelInfo(modelVersion?: string): Promise<ModelInfoResponse> {
   try {
     const response = await axios.get<ModelInfoResponse>(
       `${config.mlServiceUrl}/api/ml/model`,
-      { timeout: 5000 }
+      { timeout: 5000, ...(modelVersion ? { params: { model_version: modelVersion } } : {}) }
     );
     return response.data;
   } catch (error) {
@@ -319,11 +369,11 @@ export async function getModelInfo(): Promise<ModelInfoResponse> {
   }
 }
 
-export async function getMetrics(): Promise<MetricsResponse> {
+export async function getMetrics(modelVersion?: string): Promise<MetricsResponse> {
   try {
     const response = await axios.get<MetricsResponse>(
       `${config.mlServiceUrl}/api/ml/metrics`,
-      { timeout: 5000 }
+      { timeout: 5000, ...(modelVersion ? { params: { model_version: modelVersion } } : {}) }
     );
     return response.data;
   } catch (error) {

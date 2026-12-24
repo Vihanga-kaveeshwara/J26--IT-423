@@ -1,0 +1,20 @@
+{
+  "model_version": "1.4.0",
+  "ets_spec": "statespace",
+  "feature_mode": "origin_features/3",
+  "driver_spec": "driver_spec/1",
+  "protocol_version": "run_backtest_v2/protocol-1",
+  "n_origins": 152,
+  "dataset_sha256": "216a4d254de68640463b98331a50457a863806c6b50481234f2343a50fdac62c",
+  "driver_data": {
+    "fx_file": "fx_fed_g5_exslus_2000_2026.csv",
+    "fx_sha256": "2dd3078b66452555bb40565f183af3ad223a921c89eb5fdb42ab13e60506742c",
+    "oni_file": "oni_noaa_cpc_2000_2026.csv",
+    "oni_sha256": "b7fa4b5c9917866aecb7a2d1cf84ac3db476741b4474b561703d206cac43f423",
+    "fx_last_month": "2026-11",
+    "oni_last_centred_month": "2026-10"
+  },
+  "predictions_sha256": "e69e4bbf95b70acd2c9811e762704d427e3495babc2d5ba0fa9ee347c6cb3c7e",
+  "candidate_arm": "FX_ONI",
+  "created_utc": "2026-12-24T18:39:03.345445+00:00"
+}

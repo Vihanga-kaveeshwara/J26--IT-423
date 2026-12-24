@@ -1,0 +1,16 @@
+{
+ "dataset_candidates/m1_v1_4_0_g5_source_verification_v1\\SHA256SUMS.txt": "5b5cd7425f1163acb73577bd6b0cd185f7213eeaba02837ea32bf7da39b49a19",
+ "dataset_candidates/m1_v1_4_0_g5_source_verification_v1\\SOURCE_VERIFICATION.md": "c9d01cd7e625642cdf721744c46a3c17ad3227bb0cb8dc48a2d862aef13494e6",
+ "dataset_candidates/m1_v1_4_0_g5_source_verification_v1\\www.federalreserve.gov_releases_g5_20141103_.html": "1c6949b6229e8f59b2c723ae445aabc7b9712cd504c84360f768285c5721f372",
+ "dataset_candidates/m1_v1_4_0_g5_source_verification_v1\\www.federalreserve.gov_releases_g5_current_default.htm.html": "a1894cecb23973d5cd06c63df59da07766b3711435e060318b17a9d74a95082d",
+ "dataset_candidates/m1_v1_4_0_g5_source_verification_v1\\www.federalreserve.gov_releases_g5_default.htm.html": "c4cf0fda5d3dc24dc78e18aaeda8fdc820b661648e54f8814120aac4f5705147",
+ "experiments/m1_v1_4_0_driver_experiment_v2\\EXPERIMENT_DESIGN.md": "c01f8376eb0da7d5a5434f9c4de4a80e66c21ed16498ec972424037e04db85c3",
+ "experiments/m1_v1_4_0_driver_experiment_v2\\EXPERIMENT_REPORT.md": "046e92419da02267da5a49e639ac04e93e88ad9e0084f0774e63ece1d039377a",
+ "experiments/m1_v1_4_0_driver_experiment_v2\\analyze_v2.py": "5918baca812d7ee64744ddab636dcbc5f54ea514ee65be6c7a3258ab15381652",
+ "experiments/m1_v1_4_0_driver_experiment_v2\\outputs\\analysis_summary.json": "0ff2e04f6ae8618ae74baf8cbe2a4f07a1928e1a8966431ce912275d5be75901",
+ "experiments/m1_v1_4_0_driver_experiment_v2\\outputs\\frozen_v1_3_0_predictions_same_origins.csv": "5dd741172e7449244a3c6b505358ee4a72717795f160427e1479c6f3a927609a",
+ "experiments/m1_v1_4_0_driver_experiment_v2\\outputs\\metrics_all_arms.csv": "ca24edb750a1b9ec35fa7a2c594178307fa3f2b91fe0c4e603e54b9c75040f5e",
+ "experiments/m1_v1_4_0_driver_experiment_v2\\outputs\\predictions_all_arms.csv": "36e72bc26f2237694a48424a7308937e82e8bd30590b5459c02a7a3fe648ff8d",
+ "experiments/m1_v1_4_0_driver_experiment_v2\\outputs\\run_info.json": "975b8464a5e936624a42b4230bf4f1e47424debb2f37679a7c6d1658016721de",
+ "experiments/m1_v1_4_0_driver_experiment_v2\\run_experiment_v2.py": "3ae4fa63f71fae4e3e27873f5b305cffc6b1f98d0752671b7ee92889135a5594"
+}

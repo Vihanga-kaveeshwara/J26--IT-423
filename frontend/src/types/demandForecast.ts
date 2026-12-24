@@ -22,6 +22,58 @@ export interface XGBoostInputs {
   transformed_feature_names: string[];
   transformed_feature_values: number[];
   preprocessing_version: string;
+  /** Driver-aware versions only (e.g. experimental 1.4.0). */
+  feature_groups?: Record<string, string>;
+  feature_lags?: Record<string, unknown>;
+  explanation_scope?: string;
+}
+
+export type DriverStatus = 'historical' | 'user_scenario' | 'unavailable_defaulted_to_training_median';
+
+/** Actual driver input behind one driver feature, with its availability status. */
+export interface DriverFeatureInfo {
+  feature: string;
+  driver: string;
+  value: number | null;
+  status: DriverStatus | string;
+  availability_limit_month: string;
+  source_values: { month: string; value: number | null; status: string }[];
+}
+
+export type DriverName = 'fx_usd_lkr' | 'oni_anomaly';
+
+/** Optional what-if driver value; month must be <= forecast origin - publication lag (FX 1, ONI 2). */
+export interface DriverValueInput {
+  driver: DriverName;
+  month: string;
+  value: number;
+}
+
+export interface GroupShap {
+  scope: string;
+  xgboost_group_shap_mn_kg: Record<string, number>;
+  xgboost_weight_in_ensemble: number;
+  ensemble_scaled_mn_kg: Record<string, number>;
+}
+
+/** Subset of POST /demand-forecast/explain used by the experimental what-if page. */
+export interface ExplainResponseLite {
+  success: boolean;
+  prediction_id: string;
+  model_version: string;
+  point_forecast_mn_kg: number;
+  components: {
+    xgboost: {
+      scope: string;
+      base_value_mn_kg: number;
+      prediction_mn_kg: number;
+      feature_names: string[];
+      shap_values: number[];
+      feature_groups?: Record<string, string>;
+      driver_inputs?: DriverFeatureInfo[] | null;
+      group_shap?: GroupShap;
+    };
+  };
 }
 
 export interface MonthForecast {
@@ -42,6 +94,8 @@ export interface MonthForecast {
   /** Same-month terms actually averaged by the seasonal-mean component (fewer than 3 => a warning is also returned). */
   seasonal_mean_terms_used?: { month: string; value_mn_kg: number }[];
   seasonal_mean_terms_missing?: string[];
+  /** Present only for driver-aware model versions. */
+  driver_inputs?: DriverFeatureInfo[] | null;
 }
 
 export interface OverrideInfo {

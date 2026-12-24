@@ -1,0 +1,257 @@
+{
+  "model_name": "m1_demand_forecast_v1_4_0",
+  "model_version": "1.4.0",
+  "model_architecture": "Ensemble Mean (Seasonal Mean 3yr, calendar-aligned state-space ETS, XGBoost with lagged FX and ONI driver features)",
+  "training_date_utc": "2026-12-24T18:39:07.187341+00:00",
+  "data_cutoff_date": "2024-12-01",
+  "cleaned_data_sha256": "216a4d254de68640463b98331a50457a863806c6b50481234f2343a50fdac62c",
+  "interval_source_sha256": "e69e4bbf95b70acd2c9811e762704d427e3495babc2d5ba0fa9ee347c6cb3c7e",
+  "artifact_sha256": "98ae6ea0ff07772618e68110aa1d6160c2b7a2091dfe2b64a1345b2da3ab6928",
+  "preprocessing_version": "median-imputer-add-indicator/3",
+  "ets_spec": "statespace_nan/1",
+  "feature_spec": "origin_features/3",
+  "ensemble_weights": {
+    "seasonal_mean_3yr": 0.3333333333333333,
+    "ets": 0.3333333333333333,
+    "xgboost": 0.3333333333333333
+  },
+  "features": [
+    "target_lag_1",
+    "target_lag_12",
+    "target_rolling_std_6",
+    "target_change_1",
+    "target_pct_change_1",
+    "target_month",
+    "target_month_sin",
+    "target_month_cos",
+    "fx_logchg_3m",
+    "fx_logchg_12m",
+    "oni_latest",
+    "oni_chg_3m"
+  ],
+  "hyperparameters": {
+    "xgboost": {
+      "n_estimators": 160,
+      "max_depth": 2,
+      "learning_rate": 0.05,
+      "subsample": 0.9,
+      "colsample_bytree": 0.9,
+      "objective": "reg:squarederror",
+      "random_state": 42,
+      "n_jobs": 1
+    },
+    "ets": {
+      "implementation": "statsmodels.tsa.statespace.exponential_smoothing.ExponentialSmoothing",
+      "trend": true,
+      "damped_trend": false,
+      "seasonal": 12,
+      "initialization_method": "estimated",
+      "missing_months": "kept as NaN (Kalman filter); no values fabricated"
+    },
+    "seasonal_mean_3yr": {
+      "window_years": 3,
+      "aggregation": "mean"
+    }
+  },
+  "backtest_metrics": {
+    "evaluation_protocol": "run_backtest_v2 rolling-origin direct h=12, targets 2012-2024; causal expanding-window intervals (2018+); driver features lagged by publication delay",
+    "n_origins": 152,
+    "mae": 1.7294576461439337,
+    "rmse": 2.2368645461841985,
+    "mape_pct": 8.014120129851909,
+    "bias_mn_kg": 0.7567855028554162,
+    "wape_pct": 7.474396880782823,
+    "by_phase": {
+      "pre_validation": {
+        "n": 106,
+        "mae": 1.5412186182559455,
+        "rmse": 1.9117193817329805,
+        "mape": 6.564199663774516,
+        "bias": 0.4641063736910437,
+        "wape_pct": 6.339567900337115
+      },
+      "validation": {
+        "n": 23,
+        "mae": 1.9838062152612006,
+        "rmse": 2.7463711675835794,
+        "mape": 9.681383054087124,
+        "bias": 0.9789750812569779,
+        "wape_pct": 9.152264191206395
+      },
+      "test": {
+        "n": 23,
+        "mae": 2.3426454664234826,
+        "rmse": 2.9463883175030348,
+        "mape": 13.02909935362555,
+        "bias": 1.8834649545157454,
+        "wape_pct": 12.203332449875477
+      }
+    },
+    "source_label": "1.4.0",
+    "backtest_predictions_sha256": "e69e4bbf95b70acd2c9811e762704d427e3495babc2d5ba0fa9ee347c6cb3c7e"
+  },
+  "interval_calibration": {
+    "variant": "a_expanding_window_empirical_quantiles",
+    "empirical_signed_error_quantiles": {
+      "q05": -4.4576051954256615,
+      "q10": -3.3599792048706925,
+      "q25": -1.8404445965727536,
+      "q75": 0.5710900073358873,
+      "q90": 1.7002184684159458,
+      "q95": 2.3877413653930737
+    },
+    "observed_backtest_coverage": {
+      "overall_2018_2024": {
+        "n": 81,
+        "cov50_pct": 51.85185185185185,
+        "avg_width50": 2.520288275441981,
+        "cov80_pct": 67.90123456790124,
+        "avg_width80": 4.463409691615475,
+        "cov90_pct": 77.77777777777779,
+        "avg_width90": 5.638933820998975
+      },
+      "test_2023_2024": {
+        "n": 23,
+        "cov50_pct": 43.47826086956522,
+        "avg_width50": 2.380643549201725,
+        "cov80_pct": 60.86956521739131,
+        "avg_width80": 4.761254947710061,
+        "cov90_pct": 73.91304347826086,
+        "avg_width90": 6.309590737239484
+      }
+    },
+    "source": "candidate backtest (same protocol as run_backtest_v2)"
+  },
+  "known_limitations": [
+    "Direct 12-month model: forecasts for target month T are produced from origin T - 12 months (horizon = 12 months).",
+    "With historical data through 2024-12, target months up to 2025-12 are forecastable. Targets up to data_end + 12 months become available only when fresh actuals are appended or the model is updated.",
+    "Prediction intervals assume historical error distributions. During macroeconomic shocks or unprecedented supply disruptions (such as 2021-2022), realized coverage may drop below nominal targets.",
+    "Export volumes are in million kilograms (mn_kg); negative predictions are bounded at zero.",
+    "Evaluated on a SYNTHETIC monthly target (see reports/target_dataset_forensic_investigation); results are not real-market evidence.",
+    "FX/ONI did not show statistically reliable improvement over v1.3.0 in experiments v1/v2; this candidate is research-only.",
+    "SHAP explains the XGBoost component only, not the full ensemble.",
+    "Driver values missing at the origin are replaced by the training median (reported as unavailable_defaulted_to_training_median)."
+  ],
+  "feature_definitions": "Existing target-history/calendar features (origin_features/2) PLUS fx_logchg_3m: ln(FX[t-1]/FX[t-4]) - 3-month log change of the LKR/USD monthly average, latest month t-1; fx_logchg_12m: ln(FX[t-1]/FX[t-13]) - 12-month log change, latest month t-1; oni_latest: ONI[t-2] - latest ONI value available at the origin (2-month publication lag); oni_chg_3m: ONI[t-2] - ONI[t-5] - 3-month change of ONI. Driver value for month m usable at origin t iff m <= t - lag.",
+  "backtest_dir": "reports/backtest/m1_demand_forecast_v1_4_0",
+  "backtest_protocol_version": "run_backtest_v2/protocol-1",
+  "backtest_dataset_sha256": "216a4d254de68640463b98331a50457a863806c6b50481234f2343a50fdac62c",
+  "status": "EXPERIMENTAL CANDIDATE - NOT PROMOTED",
+  "driver_spec": "driver_spec/1",
+  "feature_groups": {
+    "target_lag_1": "target_history",
+    "target_lag_12": "target_history",
+    "target_rolling_std_6": "target_history",
+    "target_change_1": "target_history",
+    "target_pct_change_1": "target_history",
+    "target_month": "calendar",
+    "target_month_sin": "calendar",
+    "target_month_cos": "calendar",
+    "fx_logchg_3m": "driver:fx_usd_lkr",
+    "fx_logchg_12m": "driver:fx_usd_lkr",
+    "oni_latest": "driver:oni_anomaly",
+    "oni_chg_3m": "driver:oni_anomaly"
+  },
+  "feature_lags": {
+    "target_lag_1": {
+      "group": "target_history",
+      "driver": null
+    },
+    "target_lag_12": {
+      "group": "target_history",
+      "driver": null
+    },
+    "target_rolling_std_6": {
+      "group": "target_history",
+      "driver": null
+    },
+    "target_change_1": {
+      "group": "target_history",
+      "driver": null
+    },
+    "target_pct_change_1": {
+      "group": "target_history",
+      "driver": null
+    },
+    "target_month": {
+      "group": "calendar",
+      "driver": null
+    },
+    "target_month_sin": {
+      "group": "calendar",
+      "driver": null
+    },
+    "target_month_cos": {
+      "group": "calendar",
+      "driver": null
+    },
+    "fx_logchg_3m": {
+      "group": "driver:fx_usd_lkr",
+      "driver": "fx_usd_lkr",
+      "lags_months_before_origin": [
+        1,
+        4
+      ],
+      "availability_lag_months": 1,
+      "definition": "ln(FX[t-1]/FX[t-4]) - 3-month log change of the LKR/USD monthly average, latest month t-1"
+    },
+    "fx_logchg_12m": {
+      "group": "driver:fx_usd_lkr",
+      "driver": "fx_usd_lkr",
+      "lags_months_before_origin": [
+        1,
+        13
+      ],
+      "availability_lag_months": 1,
+      "definition": "ln(FX[t-1]/FX[t-13]) - 12-month log change, latest month t-1"
+    },
+    "oni_latest": {
+      "group": "driver:oni_anomaly",
+      "driver": "oni_anomaly",
+      "lags_months_before_origin": [
+        2
+      ],
+      "availability_lag_months": 2,
+      "definition": "ONI[t-2] - latest ONI value available at the origin (2-month publication lag)"
+    },
+    "oni_chg_3m": {
+      "group": "driver:oni_anomaly",
+      "driver": "oni_anomaly",
+      "lags_months_before_origin": [
+        2,
+        5
+      ],
+      "availability_lag_months": 2,
+      "definition": "ONI[t-2] - ONI[t-5] - 3-month change of ONI"
+    }
+  },
+  "drivers": {
+    "fx_usd_lkr": {
+      "lag_months": 1,
+      "unit": "LKR per USD (monthly average)",
+      "source": "Federal Reserve Board G.5 via FRED EXSLUS",
+      "note": "Monthly average of daily noon buying rates in New York; verified against federalreserve.gov (6/6 values)."
+    },
+    "oni_anomaly": {
+      "lag_months": 2,
+      "unit": "deg C (3-month running mean Nino-3.4 anomaly, centred month)",
+      "source": "NOAA CPC oni.ascii.txt (ERSSTv6)",
+      "note": "Value for centred month m is first published after month m+1 ends; 2-month lag is conservative."
+    }
+  },
+  "drivers_excluded": {
+    "rainfall": "project columns synthetic/unharmonised (-999 sentinels, cm/mm mix)",
+    "colombo_auction_price": "project columns synthetic; mixed USD/LKR rows",
+    "buyer_country_demand": "no valid independent source; CT_kg_* are Sri Lankan exports, not demand"
+  },
+  "driver_data": {
+    "fx_file": "fx_fed_g5_exslus_2000_2026.csv",
+    "fx_sha256": "2dd3078b66452555bb40565f183af3ad223a921c89eb5fdb42ab13e60506742c",
+    "oni_file": "oni_noaa_cpc_2000_2026.csv",
+    "oni_sha256": "b7fa4b5c9917866aecb7a2d1cf84ac3db476741b4474b561703d206cac43f423",
+    "fx_last_month": "2026-11",
+    "oni_last_centred_month": "2026-10"
+  },
+  "training_rows_from_origin": "2001-02",
+  "n_training_rows_final_fit": 272
+}

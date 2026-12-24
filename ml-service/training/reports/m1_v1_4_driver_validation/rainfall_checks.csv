@@ -1,0 +1,4 @@
+station,n_mm_rows,n_cm_label,n_minus999,n_nan,mean_mm,median_mm,max_mm,implied_annual_mm,pearson_vs_POWER,spearman_vs_POWER,mean_ratio_station_over_POWER
+Nuwara_Eliya,281,5,1,13,215.3,184.6,3247.0,2583,0.182,0.232,1.44
+Badulla,279,3,5,13,146.4,113.4,697.0,1757,0.442,0.533,0.95
+Ratnapura,279,10,3,8,314.8,291.9,1009.0,3777,0.232,0.315,2.03

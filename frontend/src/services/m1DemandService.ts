@@ -6,6 +6,7 @@
  * - GET /demand-forecast (?from=YYYY-MM&to=YYYY-MM)
  * - GET /demand-forecast/model
  * - GET /demand-forecast/metrics
+ * - POST /demand-forecast/predict (experimental what-if), POST /demand-forecast/explain
  */
 
 import axios, { AxiosError } from 'axios';
@@ -14,6 +15,8 @@ import {
   PredictDemandResponse,
   ModelInfoResponse,
   MetricsResponse,
+  DriverValueInput,
+  ExplainResponseLite,
 } from '../types/demandForecast';
 
 export class DemandApiError extends Error {
@@ -113,6 +116,39 @@ export async function fetchDemandModel(): Promise<ModelInfoResponse> {
 export async function fetchDemandMetrics(): Promise<MetricsResponse> {
   try {
     const response = await api.get<MetricsResponse>('/demand-forecast/metrics');
+    return response.data;
+  } catch (error) {
+    return handleApiError(error);
+  }
+}
+
+/**
+ * EXPERIMENTAL: forecast with an explicit model version and optional what-if driver values
+ * (POST /demand-forecast/predict). Never changes the production default; omit modelVersion for the served default.
+ */
+export async function fetchDriverForecast(params: {
+  targetMonths: string[];
+  modelVersion?: string;
+  driverValues?: DriverValueInput[];
+}): Promise<PredictDemandResponse> {
+  try {
+    const body: Record<string, unknown> = { target_months: params.targetMonths };
+    if (params.modelVersion) body.model_version = params.modelVersion;
+    if (params.driverValues && params.driverValues.length > 0) body.driver_values = params.driverValues;
+    const response = await api.post<PredictDemandResponse>('/demand-forecast/predict', body);
+    return response.data;
+  } catch (error) {
+    return handleApiError(error);
+  }
+}
+
+/** Component-level explanation (TreeSHAP of the XGBoost component only) for a stored prediction. */
+export async function fetchExplanation(predictionId: string, modelVersion?: string): Promise<ExplainResponseLite> {
+  try {
+    const response = await api.post<ExplainResponseLite>('/demand-forecast/explain', {
+      prediction_id: predictionId,
+      ...(modelVersion ? { model_version: modelVersion } : {}),
+    });
     return response.data;
   } catch (error) {
     return handleApiError(error);

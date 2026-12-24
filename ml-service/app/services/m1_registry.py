@@ -184,7 +184,15 @@ def effective_appended_actuals(
     return out
 
 
-def compute_prediction_id(model: LoadedModel, target_month: str, appended: list[tuple[str, str]]) -> str:
+def canonical_driver_overrides(overrides: dict[tuple[str, pd.Timestamp], float] | None) -> list[tuple[str, str, str]]:
+    """Canonical, order-independent form of what-if driver values (empty list when none)."""
+    if not overrides:
+        return []
+    return sorted((d, pd.Timestamp(m).strftime("%Y-%m"), _canon_float(v)) for (d, m), v in overrides.items())
+
+
+def compute_prediction_id(model: LoadedModel, target_month: str, appended: list[tuple[str, str]],
+                          driver_overrides: list[tuple[str, str, str]] | None = None) -> str:
     payload = {
         "id_schema": 1,
         "model_version": model.version,
@@ -197,6 +205,8 @@ def compute_prediction_id(model: LoadedModel, target_month: str, appended: list[
         "target_month": target_month,
         "appended_actuals": appended,
     }
+    if driver_overrides:  # only when what-if driver values are used: IDs of requests without them are unchanged
+        payload["driver_overrides"] = driver_overrides
     blob = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
     return "pred_" + hashlib.sha256(blob.encode("utf-8")).hexdigest()[:32]
 
@@ -215,6 +225,7 @@ class PredictionRecord:
     point_forecast_mn_kg: float
     component_forecasts: dict[str, float]
     transformed_feature_values: tuple[float, ...]
+    driver_overrides: tuple[tuple[str, str, str], ...] = ()
 
 
 class PredictionStore:

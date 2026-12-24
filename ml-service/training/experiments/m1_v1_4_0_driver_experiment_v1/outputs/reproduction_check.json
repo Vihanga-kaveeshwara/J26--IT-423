@@ -1,0 +1,8 @@
+{
+  "n_scoring_origins": 103,
+  "frozen_v1_3_0_rows_found": 103,
+  "max_abs_diff_arm_A_vs_frozen_ensemble": 3.552713678800501e-15,
+  "max_abs_diff_arm_A_vs_frozen_xgb": 3.552713678800501e-15,
+  "max_abs_diff_actual": 0.0,
+  "project_dataset_sha256": "216a4d254de68640463b98331a50457a863806c6b50481234f2343a50fdac62c"
+}

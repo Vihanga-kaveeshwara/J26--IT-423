@@ -220,3 +220,24 @@ def weighted_component_contributions(
         "components": rows,
         "sum_contributions_mn_kg": total,
     }
+
+
+def group_shap(feature_names: list[str], shap_values: list[float], feature_groups: dict[str, str], xgb_weight: float) -> dict[str, Any]:
+    """Sum TreeSHAP values by feature group (target_history / calendar / driver:<name>); missing-indicator columns
+    ``missing_<feature>`` are attributed to the group of ``<feature>``.
+
+    Scope: the values explain the XGBoost component only. Because the ensemble is the equal-weight mean of seasonal mean,
+    ETS and XGBoost and only the XGBoost term depends on the features, ``ensemble_scaled_mn_kg`` (= weight x SHAP) is the exact
+    contribution of that group to the ensemble forecast relative to the XGBoost base value - it is NOT SHAP of the whole ensemble.
+    """
+    sums: dict[str, float] = {}
+    for name, v in zip(feature_names, shap_values):
+        base_name = name[len("missing_"):] if name.startswith("missing_") else name
+        g = feature_groups.get(base_name, "other")
+        sums[g] = sums.get(g, 0.0) + float(v)
+    return {
+        "scope": "XGBoost component only (not the full ensemble)",
+        "xgboost_group_shap_mn_kg": sums,
+        "xgboost_weight_in_ensemble": float(xgb_weight),
+        "ensemble_scaled_mn_kg": {g: xgb_weight * v for g, v in sums.items()},
+    }

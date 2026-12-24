@@ -1,0 +1,31 @@
+{
+ "overlap_months": 132,
+ "level_corr": 0.999938,
+ "rel_diff_pct_mean": 0.131,
+ "rel_diff_pct_sd": 0.354,
+ "rel_diff_pct_abs_max": 1.427,
+ "share_within_0p5pct": 0.871,
+ "logchange_1m": {
+  "corr": 0.9949,
+  "mean_abs_diff_pp": 0.192,
+  "max_abs_diff_pp": 1.524
+ },
+ "logchange_3m": {
+  "corr": 0.9984,
+  "mean_abs_diff_pp": 0.275,
+  "max_abs_diff_pp": 1.662
+ },
+ "logchange_12m": {
+  "corr": 0.9997,
+  "mean_abs_diff_pp": 0.281,
+  "max_abs_diff_pp": 1.344
+ },
+ "worst_months": {
+  "2021-05": 1.43,
+  "2021-09": 1.4,
+  "2022-08": 1.26,
+  "2022-03": 1.25,
+  "2022-07": 1.05
+ },
+ "interpretation": "Levels agree to 0.13% on average (max 1.4%); 12-month log changes agree closely; the largest month-level gaps (1.0-1.4%) occur in 2021-2022, the period of FX controls and the March-2022 float. The two sources are comparable but NOT identical (different definition of monthly rate is likely: not verified). They are therefore kept as separate columns and never spliced."
+}

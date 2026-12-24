@@ -26,6 +26,7 @@ from app.services.m1_registry import (
     ModelVersionNotFound,
     PredictionRecord,
     PredictionStore,
+    canonical_driver_overrides,
     compute_prediction_id,
     effective_appended_actuals,
 )
@@ -36,14 +37,17 @@ from training.m1_backtest import (
     load_predictions,
     resolve_backtest_dir,
 )
+from training.m1_drivers import DRIVERS, DriverInputError
 from training.m1_explain import (
     ets_decomposition,
+    group_shap,
     merged_history,
     seasonal_mean_terms,
     weighted_component_contributions,
     xgboost_tree_shap,
 )
 from training.m1_train import (
+    DriverNotSupportedError,
     InsufficientHistoryError,
     MissingForecastOriginError,
     SELECTED_FEATURES,
@@ -151,6 +155,20 @@ class MonthlyActualInput(BaseModel):
         return "mn_kg"
 
 
+class DriverValueInput(BaseModel):
+    """Optional what-if value of a raw external driver for one month (never a future value: see availability lags)."""
+    driver: str = Field(..., description=f"One of {sorted(DRIVERS)}")
+    month: str = Field(..., pattern=MONTH_REGEX, description="Month of the driver value, YYYY-MM")
+    value: float = Field(..., description="fx_usd_lkr: LKR per USD (monthly average); oni_anomaly: deg C")
+
+    @field_validator("driver")
+    @classmethod
+    def validate_driver(cls, v: str) -> str:
+        if v not in DRIVERS:
+            raise ValueError(f"Unknown driver '{v}'. Supported drivers: {sorted(DRIVERS)}.")
+        return v
+
+
 class PredictDemandRequest(BaseModel):
     target_months: list[str] = Field(
         ...,
@@ -170,6 +188,20 @@ class PredictDemandRequest(BaseModel):
         default=None,
         description="Optional explicit model version; defaults to the configured default model (baseline 1.0.0).",
     )
+    driver_values: list[DriverValueInput] | None = Field(
+        default=None,
+        description=("Optional what-if driver values (only for driver-aware versions such as 1.4.0). A value for month m is "
+                     "accepted only if m <= forecast origin - publication lag of that driver; otherwise the request is rejected."),
+    )
+
+    @field_validator("driver_values")
+    @classmethod
+    def validate_driver_values(cls, v: list[DriverValueInput] | None) -> list[DriverValueInput] | None:
+        if v:
+            keys = [(x.driver, x.month) for x in v]
+            if len(keys) != len(set(keys)):
+                raise ValueError("driver_values contains duplicate (driver, month) entries.")
+        return v
 
     @field_validator("target_months")
     @classmethod
@@ -205,6 +237,26 @@ class XGBoostInputs(BaseModel):
     transformed_feature_names: list[str]
     transformed_feature_values: list[float]
     preprocessing_version: str
+    # Additive, driver-aware versions only
+    feature_groups: dict[str, str] | None = None
+    feature_lags: dict[str, Any] | None = None
+    explanation_scope: str | None = None
+
+
+class DriverSourceValue(BaseModel):
+    month: str
+    value: float | None
+    status: str
+
+
+class DriverFeatureInfo(BaseModel):
+    """Actual driver input behind one driver feature, with its availability status."""
+    feature: str
+    driver: str
+    value: float | None
+    status: str  # historical | user_scenario | unavailable_defaulted_to_training_median
+    availability_limit_month: str
+    source_values: list[DriverSourceValue]
 
 
 class SeasonalTerm(BaseModel):
@@ -228,6 +280,7 @@ class MonthForecast(BaseModel):
     prediction_id: str | None = None
     seasonal_mean_terms_used: list[SeasonalTerm] | None = None
     seasonal_mean_terms_missing: list[str] | None = None
+    driver_inputs: list[DriverFeatureInfo] | None = None
 
 
 class OverrideInfo(BaseModel):
@@ -442,6 +495,14 @@ def predict_demand(payload: PredictDemandRequest) -> PredictDemandResponse:
                     f"{min_affected_target_dt.strftime('%Y-%m')} under direct 12-month forecasting."
                 )
 
+    driver_overrides: dict[tuple[str, pd.Timestamp], float] = {
+        (d.driver, pd.Timestamp(f"{d.month}-01")): float(d.value) for d in (payload.driver_values or [])
+    }
+    if driver_overrides and bundle.get("feature_spec") != "origin_features/3":
+        raise HTTPException(status_code=422, detail=(
+            f"Model version {loaded.version} does not use external drivers, so driver_values cannot be applied. "
+            f"Use a driver-aware version (e.g. 1.4.0) or omit driver_values."))
+
     effective_end_dt = latest_base_date if recent_series is None else max(latest_base_date, recent_series.index[-1])
     max_allowed_target_dt = effective_end_dt + pd.DateOffset(months=12)
 
@@ -462,8 +523,8 @@ def predict_demand(payload: PredictDemandRequest) -> PredictDemandResponse:
             )
 
         try:
-            pred_res = predict_direct_12m(bundle, tgt_str, recent_series)
-        except (MissingForecastOriginError, InsufficientHistoryError) as exc:
+            pred_res = predict_direct_12m(bundle, tgt_str, recent_series, driver_overrides or None)
+        except (MissingForecastOriginError, InsufficientHistoryError, DriverInputError, DriverNotSupportedError) as exc:
             raise HTTPException(status_code=422, detail=str(exc))
         except Exception as exc:
             raise HTTPException(
@@ -482,7 +543,8 @@ def predict_demand(payload: PredictDemandRequest) -> PredictDemandResponse:
 
         # Content-addressed prediction ID + bounded in-memory record for later explanation
         appended = effective_appended_actuals(base_history, recent_series, origin_dt)
-        pid = compute_prediction_id(loaded, tgt_str, appended)
+        used_overrides = {k: v for k, v in driver_overrides.items()}
+        pid = compute_prediction_id(loaded, tgt_str, appended, canonical_driver_overrides(used_overrides))
         _STORE.put(PredictionRecord(
             prediction_id=pid,
             model_version=loaded.version,
@@ -492,6 +554,7 @@ def predict_demand(payload: PredictDemandRequest) -> PredictDemandResponse:
             point_forecast_mn_kg=pred_res["point_forecast_mn_kg"],
             component_forecasts=dict(pred_res["component_forecasts"]),
             transformed_feature_values=tuple(pred_res["xgboost_inputs"]["transformed_feature_values"]),
+            driver_overrides=tuple(tuple(x) for x in canonical_driver_overrides(used_overrides)),
         ))
         pred_res["prediction_id"] = pid
         if len(pred_res["seasonal_mean_terms_used"]) < 3:
@@ -502,6 +565,20 @@ def predict_demand(payload: PredictDemandRequest) -> PredictDemandResponse:
                 + ("The mean of the available terms is used; no values are interpolated."
                    if n_used else "No same-month history exists; the seasonal component falls back to the last observed origin value.")
             )
+        for di in pred_res.get("driver_inputs") or []:
+            if di["status"] == "unavailable_defaulted_to_training_median":
+                warnings_list.append(
+                    f"Driver feature {di['feature']} for target {tgt_str} is unavailable at origin {pred_res['forecast_origin_month']} "
+                    f"(no value for the required month(s) <= {di['availability_limit_month']}); the training median was used. "
+                    f"No driver value was invented.")
+        if driver_overrides:
+            used_months = {(d, sv["month"]) for di in (pred_res.get("driver_inputs") or []) for sv in di["source_values"]
+                           for d in [di["driver"]] if sv["status"] == "user_scenario"}
+            for (d, m), _v in sorted(driver_overrides.items()):
+                if (d, m.strftime("%Y-%m")) not in used_months:
+                    warnings_list.append(
+                        f"driver_values entry {d} {m.strftime('%Y-%m')} is not an input of any model feature for target {tgt_str} "
+                        f"(the model reads specific lags only); it had no effect.")
         predictions.append(MonthForecast(**pred_res))
 
     return PredictDemandResponse(
@@ -532,6 +609,12 @@ class ExplainDemandRequest(BaseModel):
     model_artifact_sha256: str | None = Field(
         default=None, description="Optional guard: 409 if it differs from the artifact that produced the prediction.",
     )
+
+
+def _overrides_from_record(rec: PredictionRecord) -> dict[tuple[str, pd.Timestamp], float] | None:
+    if not rec.driver_overrides:
+        return None
+    return {(d, pd.Timestamp(f"{m}-01")): float(v) for d, m, v in rec.driver_overrides}
 
 
 def _series_from_record(rec: PredictionRecord) -> pd.Series | None:
@@ -578,7 +661,7 @@ def explain_demand(payload: ExplainDemandRequest) -> dict[str, Any]:
 
     bundle = loaded.bundle
     recent = _series_from_record(rec)
-    pred = predict_direct_12m(bundle, rec.target_month, recent)
+    pred = predict_direct_12m(bundle, rec.target_month, recent, _overrides_from_record(rec))
     # Consistency: the recomputed prediction must equal what was returned to the caller.
     if (pred["point_forecast_mn_kg"] != rec.point_forecast_mn_kg
             or pred["component_forecasts"] != rec.component_forecasts
@@ -601,6 +684,12 @@ def explain_demand(payload: ExplainDemandRequest) -> dict[str, Any]:
     xgb["raw_feature_names"] = xin["feature_names"]
     xgb["raw_feature_values"] = xin["raw_feature_values"]
     xgb["preprocessing_version"] = xin["preprocessing_version"]
+    if xin.get("feature_groups"):
+        xgb["feature_groups"] = xin["feature_groups"]
+        xgb["feature_lags"] = xin.get("feature_lags")
+        xgb["group_shap"] = group_shap(xin["transformed_feature_names"], xgb["shap_values"], xin["feature_groups"],
+                                       float(loaded.ensemble_weights["xgboost"]))
+        xgb["driver_inputs"] = pred.get("driver_inputs")
 
     weights = loaded.ensemble_weights
     unrounded = {

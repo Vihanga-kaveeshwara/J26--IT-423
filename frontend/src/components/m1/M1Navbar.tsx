@@ -13,6 +13,7 @@ export function M1Navbar() {
 
   const links = [
     { label: 'Demand Forecast', href: '/demand-forecast', icon: TrendingUp },
+    { label: 'Driver What-if (experimental)', href: '/demand-forecast/driver-what-if', icon: BarChart3 },
     { label: 'System Health', href: '/health', icon: Activity },
   ];
 

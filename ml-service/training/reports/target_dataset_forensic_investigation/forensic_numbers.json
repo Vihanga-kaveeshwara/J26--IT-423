@@ -1,0 +1,293 @@
+{
+ "hashes": {
+  "real_csv": "05042a66e9082404c01762ee5f8e87a3245ee7f8913968c354c556f4b90eed93",
+  "synthetic_tea_board_csv(zip)": "77f0032b375fc80e9b6b530a0e83866a42fc1937326cb1091f8cb8f2e33212f1",
+  "synthetic_combined_raw_D": "f35a9cde764724e6a927c48b110a7e3b53301a0d1f808486b13f2e70bd380f03",
+  "project_raw": "cc1b3dab621543e163c350e80c896c261cbe0c4b10ef74ca8d9e1e23b9b2d6b9",
+  "project_cleaned": "216a4d254de68640463b98331a50457a863806c6b50481234f2343a50fdac62c",
+  "synthetic_zip": "3c7576668eebad4e3a6d60e44fcb95623d5df6ac5482cbce58c37e9e6ff53b49"
+ },
+ "rows": {
+  "real": 132,
+  "syn_tea_board": 302,
+  "syn_dup_months": [
+   "2007-02",
+   "2009-10"
+  ],
+  "project_raw": 302,
+  "project_raw_dup_months": [
+   "2007-02",
+   "2009-10"
+  ],
+  "project_cleaned": 300,
+  "answer_key": 300
+ },
+ "project_raw_vs_synthetic_tea_board": {
+  "TB_Bulk_Tea": {
+   "months": 300,
+   "both_present": 297,
+   "exact_equal_both_present": 297,
+   "exact_pct": 100.0,
+   "max_abs_diff_where_present": 0.0,
+   "missingness_pattern_identical_months": 300,
+   "NaN_in_project_not_in_syn": 0,
+   "NaN_in_syn_not_in_project": 0
+  },
+  "TB_Packets": {
+   "months": 300,
+   "both_present": 297,
+   "exact_equal_both_present": 297,
+   "exact_pct": 100.0,
+   "max_abs_diff_where_present": 0.0,
+   "missingness_pattern_identical_months": 300,
+   "NaN_in_project_not_in_syn": 0,
+   "NaN_in_syn_not_in_project": 0
+  },
+  "TB_Tea_Bags": {
+   "months": 300,
+   "both_present": 297,
+   "exact_equal_both_present": 297,
+   "exact_pct": 100.0,
+   "max_abs_diff_where_present": 0.0,
+   "missingness_pattern_identical_months": 300,
+   "NaN_in_project_not_in_syn": 0,
+   "NaN_in_syn_not_in_project": 0
+  },
+  "TB_Instant_Tea": {
+   "months": 300,
+   "both_present": 297,
+   "exact_equal_both_present": 297,
+   "exact_pct": 100.0,
+   "max_abs_diff_where_present": 0.0,
+   "missingness_pattern_identical_months": 300,
+   "NaN_in_project_not_in_syn": 0,
+   "NaN_in_syn_not_in_project": 0
+  },
+  "TB_Green_Tea": {
+   "months": 300,
+   "both_present": 297,
+   "exact_equal_both_present": 297,
+   "exact_pct": 100.0,
+   "max_abs_diff_where_present": 0.0,
+   "missingness_pattern_identical_months": 300,
+   "NaN_in_project_not_in_syn": 0,
+   "NaN_in_syn_not_in_project": 0
+  },
+  "TB_Total_Exports": {
+   "months": 300,
+   "both_present": 294,
+   "exact_equal_both_present": 294,
+   "exact_pct": 100.0,
+   "max_abs_diff_where_present": 0.0,
+   "missingness_pattern_identical_months": 300,
+   "NaN_in_project_not_in_syn": 0,
+   "NaN_in_syn_not_in_project": 0
+  },
+  "TB_Export_Value_Rs_Mn": {
+   "months": 300,
+   "both_present": 292,
+   "exact_equal_both_present": 292,
+   "exact_pct": 100.0,
+   "max_abs_diff_where_present": 0.0,
+   "missingness_pattern_identical_months": 300,
+   "NaN_in_project_not_in_syn": 0,
+   "NaN_in_syn_not_in_project": 0
+  }
+ },
+ "project_raw_duplicates_identical_to_syn_dups": true,
+ "unit_col_equal": {
+  "exact_pct": 100.0,
+  "unit_by_year_project": {
+   "2000": "mn_kg",
+   "2001": "mn_kg",
+   "2002": "mn_kg",
+   "2003": "mn_kg",
+   "2004": "mn_kg",
+   "2005": "mn_kg",
+   "2006": "kg",
+   "2007": "kg"
+  }
+ },
+ "project_raw_vs_synthetic_combined_D_equal_pct_by_col": {
+  "TB_Bulk_Tea": 100.0,
+  "TB_Packets": 100.0,
+  "TB_Tea_Bags": 100.0,
+  "TB_Instant_Tea": 100.0,
+  "TB_Green_Tea": 100.0,
+  "TB_Total_Exports": 100.0,
+  "TB_Quantity_Unit": 100.0,
+  "TB_Export_Value_Rs_Mn": 100.0,
+  "ONI_season": 100.0,
+  "ONI_total": 100.0,
+  "ONI_anom": 100.0,
+  "RAIN_Badulla": 100.0,
+  "RAIN_Nuwara_Eliya": 100.0,
+  "RAIN_Ratnapura": 100.0,
+  "RAIN_unit_Badulla": 100.0,
+  "RAIN_unit_Nuwara_Eliya": 100.0,
+  "RAIN_unit_Ratnapura": 100.0,
+  "FX_USD_LKR": 100.0,
+  "FX_origin": 100.0
+ },
+ "project_raw_vs_synthetic_combined_D_cols_not_100pct": {},
+ "real_vs_project_cleaned": {
+  "n": 130,
+  "exact_equal": 0,
+  "exact_pct": 0.0,
+  "mean_abs_diff_kg": 1491061.3098461542,
+  "mean_abs_pct": 6.946429393053903,
+  "max_abs_pct": 37.77239007053134,
+  "corr": 0.8085732019521953
+ },
+ "real_vs_project_raw": {
+  "n": 128,
+  "exact_equal": 0,
+  "exact_pct": 0.0,
+  "mean_abs_diff_kg": 4884666.4603906255,
+  "mean_abs_pct": 23.88155231579536,
+  "max_abs_pct": 1277.7239007053133,
+  "corr": 0.006900985845207006
+ },
+ "real_vs_synthetic_tea_board_total": {
+  "n": 128,
+  "exact_equal": 0,
+  "exact_pct": 0.0,
+  "mean_abs_diff_kg": 4884666.4603906255,
+  "mean_abs_pct": 23.88155231579536,
+  "max_abs_pct": 1277.7239007053133,
+  "corr": 0.006900985845207006
+ },
+ "real_vs_answer_key_true_total": {
+  "n": 132,
+  "exact_equal": 0,
+  "exact_pct": 0.0,
+  "mean_abs_diff_kg": 1503711.319469697,
+  "mean_abs_pct": 7.022548681082987,
+  "max_abs_pct": 37.77238434550557,
+  "corr": 0.8046676288474527
+ },
+ "real_vs_tea_board_ajax_current": {
+  "n": 132,
+  "exact_equal": 132,
+  "exact_pct": 100.0,
+  "mean_abs_diff_kg": 0.0,
+  "mean_abs_pct": 0.0,
+  "max_abs_pct": 0.0,
+  "corr": 1.0
+ },
+ "project_cleaned_vs_answer_key_true_total": {
+  "n": 297,
+  "exact_equal": 128,
+  "exact_pct": 43.098,
+  "mean_abs_diff_kg": 5838855.376616161,
+  "mean_abs_pct": 23.905701450404017,
+  "max_abs_pct": 99.9999000023995,
+  "corr": 0.14165441244353422
+ },
+ "project_cleaned_vs_synthetic_tea_board_total_2014_2024_kg": {
+  "n": 118,
+  "exact_equal": 114,
+  "exact_pct": 96.61,
+  "mean_abs_diff_kg": 3758354.6120689656,
+  "mean_abs_pct": 1.5517241379310345,
+  "max_abs_pct": 90.0,
+  "corr": 0.1608231663330553
+ },
+ "annual_2012_2013_2014": {
+  "real_csv": {
+   "2012": NaN,
+   "2013": NaN,
+   "2014": 317885225.0
+  },
+  "project_raw": {
+   "2012": 291738157.0,
+   "2013": 558899219.0,
+   "2014": 317885223.0
+  },
+  "project_cleaned": {
+   "2012": 317999999.0,
+   "2013": 317000000.0,
+   "2014": 317885223.0
+  },
+  "synthetic_tea_board": {
+   "2012": 291738157.0,
+   "2013": 558899219.0,
+   "2014": 317885223.0
+  },
+  "answer_key_true": {
+   "2012": 318000000.0,
+   "2013": 317000001.0,
+   "2014": 317885225.0
+  },
+  "tea_board_current_ajax": {
+   "2012": 306201864.0,
+   "2013": 311144884.0,
+   "2014": 317885225.0
+  }
+ },
+ "missing_months": {
+  "project_raw_TB_Total_NaN": [
+   "2003-12",
+   "2012-12",
+   "2017-01",
+   "2020-06",
+   "2022-09",
+   "2022-11"
+  ],
+  "project_cleaned_TB_Total_NaN": [
+   "2003-12",
+   "2017-01",
+   "2022-11"
+  ],
+  "project_cleaned_model_NaN": [
+   "2003-12",
+   "2017-01",
+   "2022-11"
+  ],
+  "synthetic_tea_board_all_blank": [
+   "2003-12",
+   "2017-01",
+   "2022-11"
+  ],
+  "real_csv_missing_months_2014_2024": [],
+  "real_csv_any_NaN": 0,
+  "tea_board_current_has_2017-01": true,
+  "tea_board_current_has_2022-11": true,
+  "project_raw_blank_all_TB_cols_for_missing": {
+   "2003-12": true,
+   "2017-01": true,
+   "2022-11": true
+  }
+ },
+ "category_share_sd_across_months_2014_2024_pct": {
+  "TB_Bulk_Tea": NaN,
+  "TB_Packets": NaN,
+  "TB_Tea_Bags": NaN,
+  "TB_Instant_Tea": NaN,
+  "TB_Green_Tea": NaN
+ },
+ "category_share_mean_by_period_pct": {
+  "2000-2005": {
+   "TB_Bulk_Tea": NaN,
+   "TB_Packets": NaN,
+   "TB_Tea_Bags": NaN,
+   "TB_Instant_Tea": NaN,
+   "TB_Green_Tea": NaN
+  },
+  "2014-2024": {
+   "TB_Bulk_Tea": 48.83,
+   "TB_Packets": 34.78,
+   "TB_Tea_Bags": 12.85,
+   "TB_Instant_Tea": 2.5,
+   "TB_Green_Tea": 1.05
+  }
+ },
+ "row_report_summary": {
+  "months": 300,
+  "raw_total_equals_synthetic_exact_months": 300,
+  "raw_equals_syn_combined_D_exact_months": 300,
+  "cleaned_within_1kg_of_answer_key_months": 225,
+  "cleaned_equals_real_exact_months": 0,
+  "cleaned_vs_real_months_compared": 132
+ }
+}

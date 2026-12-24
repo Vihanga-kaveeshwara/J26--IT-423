@@ -1,0 +1,83 @@
+{
+  "n_scoring_origins": 103,
+  "n_targets_considered": 107,
+  "skipped_targets": [
+    "2017-01",
+    "2018-01",
+    "2022-11",
+    "2023-11"
+  ],
+  "exclusions": {
+    "training_rows_dropped_origin_before_2001-02": 13,
+    "driver_nan_in_rows_used": {
+      "FX": 0,
+      "ONI": 0,
+      "FX_ONI": 0,
+      "T_trend": 0,
+      "T_step": 0,
+      "PL_FX_-150": 0,
+      "PL_FX_-110": 0,
+      "PL_FX_-70": 0,
+      "PL_FX_-30": 0,
+      "PL_FX_+30": 0,
+      "PL_FX_+70": 0,
+      "PL_FX_+110": 0,
+      "PL_FX_+150": 0,
+      "PL_ONI_-100": 0,
+      "PL_ONI_-50": 0,
+      "PL_ONI_+50": 0,
+      "PL_ONI_+100": 0,
+      "PL_FXONI_-110_-50": 0,
+      "PL_FXONI_-30_+50": 0,
+      "PL_FXONI_+70_-100": 0,
+      "PL_FXONI_+150_+100": 0
+    }
+  },
+  "n_train_min_max_restricted": [
+    156,
+    260
+  ],
+  "n_train_frozen_equiv_min_max": [
+    169,
+    273
+  ],
+  "A_restricted_vs_frozen_max_abs_diff_ens": 0.2485828399658203,
+  "placebo_shifts": {
+    "FX": [
+      -150,
+      -110,
+      -70,
+      -30,
+      30,
+      70,
+      110,
+      150
+    ],
+    "ONI": [
+      -100,
+      -50,
+      50,
+      100
+    ],
+    "FXONI": [
+      [
+        -110,
+        -50
+      ],
+      [
+        -30,
+        50
+      ],
+      [
+        70,
+        -100
+      ],
+      [
+        150,
+        100
+      ]
+    ]
+  },
+  "dataset_sha256": "216a4d254de68640463b98331a50457a863806c6b50481234f2343a50fdac62c",
+  "runtime_s": 502
+}

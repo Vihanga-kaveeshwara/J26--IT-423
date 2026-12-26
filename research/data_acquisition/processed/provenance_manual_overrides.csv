@@ -1,0 +1,2 @@
+variable,month,value,source_document,page,transcribed_by,date_transcribed
+# mechanism only: rows here are applied by build_provenance.py and labelled MANUALLY_TRANSCRIBED. Currently empty - no value in this project was transcribed by hand.

@@ -1,0 +1,314 @@
+{
+ "hashes": {
+  "m1_five_driver_dataset_B1.csv": "259085cdf29e5bbfe97c4718533a7f64ce32000e9da67313e76c49366e924967",
+  "m1_five_driver_common_B1.csv": "4c13770731ec505ec6d8e88eb97e520f0d965e63abafdcc782f73bd4e69af19a",
+  "m1_five_driver_dataset_B1_fixedlag6.csv": "80201a4733b2794659263721a00e2bcb4eda1b6b3da6610004d95cc662c0ed1f",
+  "m1_five_driver_common_B1_fixedlag6.csv": "1928316f12af559c5cf88da3a457f39f6d98f4ab861f4f5767e3b9ca0c1c84b2",
+  "m1_real_data_training_candidate.csv": "d2c5642011cf4af007c960337d5a808896c5be4cf166b31eb2986c42a84d7160",
+  "buyer_demand_index.csv": "7708abb7fa73949e6925154db6202dece07fee9ca7c5318159ec15505dcc7aaa",
+  "country_monthly_imports_qc.csv": "207d01de299d1d8ec738e25c59ed5cfd77425ee8fae40cfbd563327de94bdc59"
+ },
+ "drivers_present_in_common": {
+  "USD_LKR": true,
+  "ONI": true,
+  "RAINFALL": true,
+  "AUCTION_PRICE": true,
+  "BUYER_DEMAND": true,
+  "target": true
+ },
+ "common_equals_complete_F5_subset": true,
+ "n_rows_common": 54,
+ "span": [
+  "2021-05",
+  "2026-10"
+ ],
+ "months_in_span": 66,
+ "months_missing_in_span": [
+  "2022-02",
+  "2022-03",
+  "2022-04",
+  "2022-05",
+  "2022-06",
+  "2022-07",
+  "2022-12",
+  "2023-01",
+  "2023-02",
+  "2023-03",
+  "2024-08",
+  "2024-11"
+ ],
+ "target_identical_to_four_driver": true,
+ "dates_subset_of_four_driver": true,
+ "base_columns_identical_on_common_rows": true,
+ "four_driver_candidate_rows": 154,
+ "nan_in_model_features_common": 0,
+ "empty_strings_in_model_features_common": 0,
+ "zero_values_in_buyer_features": {
+  "buyer_B1_dir_log3": 0,
+  "buyer_B1_dir_logchg3": 0,
+  "buyer_B1_tot_log3": 0,
+  "buyer_B1_tot_logchg3": 0
+ },
+ "target_nan": 0,
+ "target_range_mn_kg": [
+  15.27815366,
+  26.04484396
+ ],
+ "target_provenance_counts": {
+  "ORIGINAL": 51,
+  "DERIVED": 3
+ },
+ "rows_with_derived_target_inputs": [
+  "2026-06",
+  "2026-07",
+  "2026-08",
+  "2026-09",
+  "2026-10"
+ ],
+ "buyer_rederivation_mismatches": [],
+ "timing_violations": [],
+ "origin_equals_month_minus_12": true,
+ "components_all_observed_comtrade": true,
+ "component_months_checked": 61,
+ "buyer_any_revised_true_rows": 54,
+ "buyer_staleness_months_counts": {
+  "2": 13,
+  "3": 16,
+  "4": 7,
+  "5": 5,
+  "6": 5,
+  "7": 4,
+  "8": 2,
+  "9": 2
+ },
+ "missing_months_explained": {
+  "2022-02": {
+   "reason": "no 6-month window of Turkiye+Azerbaijan data within 9 months of the origin had been released by Comtrade at the origin",
+   "origin": "2021-02",
+   "diagnostic": [
+    {
+     "candidate_source_month": "2021-02",
+     "n_window_months_released_after_origin": 6
+    },
+    {
+     "candidate_source_month": "2020-11",
+     "n_window_months_released_after_origin": 6
+    },
+    {
+     "candidate_source_month": "2020-08",
+     "n_window_months_released_after_origin": 4
+    },
+    {
+     "candidate_source_month": "2020-05",
+     "n_window_months_released_after_origin": 1
+    }
+   ]
+  },
+  "2022-03": {
+   "reason": "no 6-month window of Turkiye+Azerbaijan data within 9 months of the origin had been released by Comtrade at the origin",
+   "origin": "2021-03",
+   "diagnostic": [
+    {
+     "candidate_source_month": "2021-03",
+     "n_window_months_released_after_origin": 6
+    },
+    {
+     "candidate_source_month": "2020-12",
+     "n_window_months_released_after_origin": 6
+    },
+    {
+     "candidate_source_month": "2020-09",
+     "n_window_months_released_after_origin": 5
+    },
+    {
+     "candidate_source_month": "2020-06",
+     "n_window_months_released_after_origin": 2
+    }
+   ]
+  },
+  "2022-04": {
+   "reason": "no 6-month window of Turkiye+Azerbaijan data within 9 months of the origin had been released by Comtrade at the origin",
+   "origin": "2021-04",
+   "diagnostic": [
+    {
+     "candidate_source_month": "2021-04",
+     "n_window_months_released_after_origin": 6
+    },
+    {
+     "candidate_source_month": "2021-01",
+     "n_window_months_released_after_origin": 6
+    },
+    {
+     "candidate_source_month": "2020-10",
+     "n_window_months_released_after_origin": 6
+    },
+    {
+     "candidate_source_month": "2020-07",
+     "n_window_months_released_after_origin": 3
+    }
+   ]
+  },
+  "2022-05": {
+   "reason": "no 6-month window of Turkiye+Azerbaijan data within 9 months of the origin had been released by Comtrade at the origin",
+   "origin": "2021-05",
+   "diagnostic": [
+    {
+     "candidate_source_month": "2021-05",
+     "n_window_months_released_after_origin": 6
+    },
+    {
+     "candidate_source_month": "2021-02",
+     "n_window_months_released_after_origin": 6
+    },
+    {
+     "candidate_source_month": "2020-11",
+     "n_window_months_released_after_origin": 6
+    },
+    {
+     "candidate_source_month": "2020-08",
+     "n_window_months_released_after_origin": 4
+    }
+   ]
+  },
+  "2022-06": {
+   "reason": "no 6-month window of Turkiye+Azerbaijan data within 9 months of the origin had been released by Comtrade at the origin",
+   "origin": "2021-06",
+   "diagnostic": [
+    {
+     "candidate_source_month": "2021-06",
+     "n_window_months_released_after_origin": 6
+    },
+    {
+     "candidate_source_month": "2021-03",
+     "n_window_months_released_after_origin": 6
+    },
+    {
+     "candidate_source_month": "2020-12",
+     "n_window_months_released_after_origin": 6
+    },
+    {
+     "candidate_source_month": "2020-09",
+     "n_window_months_released_after_origin": 5
+    }
+   ]
+  },
+  "2022-07": {
+   "reason": "no 6-month window of Turkiye+Azerbaijan data within 9 months of the origin had been released by Comtrade at the origin",
+   "origin": "2021-07",
+   "diagnostic": [
+    {
+     "candidate_source_month": "2021-07",
+     "n_window_months_released_after_origin": 5
+    },
+    {
+     "candidate_source_month": "2021-04",
+     "n_window_months_released_after_origin": 4
+    },
+    {
+     "candidate_source_month": "2021-01",
+     "n_window_months_released_after_origin": 5
+    },
+    {
+     "candidate_source_month": "2020-10",
+     "n_window_months_released_after_origin": 6
+    }
+   ]
+  },
+  "2022-12": {
+   "reason": "no 6-month window of Turkiye+Azerbaijan data within 9 months of the origin had been released by Comtrade at the origin",
+   "origin": "2021-12",
+   "diagnostic": [
+    {
+     "candidate_source_month": "2021-12",
+     "n_window_months_released_after_origin": 6
+    },
+    {
+     "candidate_source_month": "2021-09",
+     "n_window_months_released_after_origin": 6
+    },
+    {
+     "candidate_source_month": "2021-06",
+     "n_window_months_released_after_origin": 4
+    },
+    {
+     "candidate_source_month": "2021-03",
+     "n_window_months_released_after_origin": 1
+    }
+   ]
+  },
+  "2023-01": {
+   "reason": "no 6-month window of Turkiye+Azerbaijan data within 9 months of the origin had been released by Comtrade at the origin",
+   "origin": "2022-01",
+   "diagnostic": [
+    {
+     "candidate_source_month": "2022-01",
+     "n_window_months_released_after_origin": 6
+    },
+    {
+     "candidate_source_month": "2021-10",
+     "n_window_months_released_after_origin": 6
+    },
+    {
+     "candidate_source_month": "2021-07",
+     "n_window_months_released_after_origin": 5
+    },
+    {
+     "candidate_source_month": "2021-04",
+     "n_window_months_released_after_origin": 2
+    }
+   ]
+  },
+  "2023-02": {
+   "reason": "no 6-month window of Turkiye+Azerbaijan data within 9 months of the origin had been released by Comtrade at the origin",
+   "origin": "2022-02",
+   "diagnostic": [
+    {
+     "candidate_source_month": "2022-02",
+     "n_window_months_released_after_origin": 6
+    },
+    {
+     "candidate_source_month": "2021-11",
+     "n_window_months_released_after_origin": 6
+    },
+    {
+     "candidate_source_month": "2021-08",
+     "n_window_months_released_after_origin": 6
+    },
+    {
+     "candidate_source_month": "2021-05",
+     "n_window_months_released_after_origin": 3
+    }
+   ]
+  },
+  "2023-03": {
+   "reason": "no 6-month window of Turkiye+Azerbaijan data within 9 months of the origin had been released by Comtrade at the origin",
+   "origin": "2022-03",
+   "diagnostic": [
+    {
+     "candidate_source_month": "2022-03",
+     "n_window_months_released_after_origin": 6
+    },
+    {
+     "candidate_source_month": "2021-12",
+     "n_window_months_released_after_origin": 6
+    },
+    {
+     "candidate_source_month": "2021-09",
+     "n_window_months_released_after_origin": 6
+    },
+    {
+     "candidate_source_month": "2021-06",
+     "n_window_months_released_after_origin": 4
+    }
+   ]
+  },
+  "2024-08": {
+   "reason": "four-driver price features missing: World Bank 2023-07 price masked as suspect (feeds price_usd_latest for 2024-08 and price_usd_logchg_3m for 2024-08/2024-11)",
+   "buyer_available": true
+  },
+  "2024-11": {
+   "reason": "four-driver price features missing: World Bank 2023-07 price masked as suspect (feeds price_usd_latest for 2024-08 and price_usd_logchg_3m for 2024-08/2024-11)",
+   "buyer_available": true
+  }
+ }
+}

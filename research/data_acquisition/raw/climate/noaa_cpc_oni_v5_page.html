@@ -1,0 +1,355 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//Dtd HTML 4.0 Transitional//EN">
+<html>
+
+<!-- 	Climate Prediction Center 90day Outlook page 		v0.1 2017.07.18
+
+	Programmer: Jonathan Hoopingarner
+
+	RZDM:	/home/www/cpc/htdocs/products/prediction/90day/index.php
+-->
+
+	
+	<head>
+		<title>Climate Prediction Center - ONI</title>
+		<meta http-equiv=Content-Type content="text/html; charset=windows-1252">
+		<meta name="DC.title" content="NOAA's Climate Prediction Center">
+		<meta name="DC.description" content="The CPC issues the official U.S. 8 to 14 day outlooks. These outlooks illustrate the probabilities of having above, normal, and below normal temperature and precipitation for the 6 to 10  day period, respectively.  The outlooks also include forecast 500 millibar heights for the 6 to 10  day period.">   <meta name="DC.date.reviewed" scheme="ISO8601" content="2005-12-12">
+		<meta name="DC.date.created" scheme="ISO8601" content="2001-01-01">
+		<meta name="DC.subject" content="Climate,Climate Prediction Center,National Weather Service,National Oceanic &amp; Atmospheric Administration,NOAA,El Nino,La Nina,ENSO,climate outlooks,El Nino Advisory,La Nina Advisory,droughts,hurricanes,Threats Assessment,Drought Assessment,Drought Monitor,CLimate Diagnostics Bulletin,6-10 day outlook,8-14 day outlook,6-10 day forecast,8-14 day forecast,MRF,UV Index,North Atlantic Oscillation,NAO,Pacific Decadal Oscillation,PDO,sea surface temperatures,SST,Palmer Drought Severity Index,African Desk,outlooks,expert assessments,monitoring,advisories,stratosphere,temperature,precipitation,snow cover,snowfall,soil moisture,OLR,ozone,degree days,CLIMATE,CLIMATE PredICTION center,EL NINO,LA NINA,CLIMATE OUTLOOKS,HURRICANES,ASSESSMENTS,SNOW,StrATOSPHERE,DROUGHT,OZONE,DEGREE DAYS">
+		<meta name="DC.format" content="text/html; charset=iso-8859-1">
+		<meta name="DC.language" scheme="DCTERMS.RFC1766" content="EN-US">
+		<meta name="DC.Distribution" content="Global">
+		<meta name="DC.robot" content="all">
+		<meta name="DC.creator" content="NOAA's Climate Prediction Center">
+		<meta name="DC.contributor" content="CPC Internet Team">
+		<meta name="subject.attribution" content="LRF_Forecasts">
+		<link rel="schema.DC" href="http://purl.org/dc/elements/1.1/">
+		<link rel="schema.DCTERMS" href="http://purl.org/dc/terms/">
+		<link rel="DC.rights" href="http://www.weather.gov/disclaimer.php">
+		<link rel="stylesheet" type="text/css" href="/main.css">
+		<link href="/favicon.ico" rel="shortcut icon">
+		<link href="/nwscwi/main.css" type="text/css" rel="STYLESHEET">
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      .breadcrumbs {
+        font-size: 0.75rem;
+        padding: 1rem;
+      }
+    </style>
+	</head>
+
+	<body leftMargin="0" background="/nwscwi/background-white.gif" topMargin="0" marginheight="0" marginwidth="0">
+
+		<table id="top-banner" cellspacing="0" cellpadding="0" width="100%" border="0" background="/nwscwi/topbanner.jpg" >
+	<tbody>
+		<tr>
+			<td align="right" height="19">
+				<a href="#contents"><img height="1" alt="skip navigation links" src="/nwscwi/skipgraphic.gif" width="1" border="0"></a>
+				<a href="https://www.weather.gov/" class="homepagelinks"><span class="nwslink">www.weather.gov</span></a>&nbsp;
+			</td>
+		</tr>
+	</tbody>
+</table>		<table id="top-logos" cellspacing="0" cellpadding="0" width="100%" border="0">
+	<tbody>
+		<tr>
+			<td rowspan="2">
+				<a href="https://www.noaa.gov/">
+				<img height="78" alt="NOAA logo - Click to go to the NOAA home page" src="/nwscwi/noaaleft.jpg" width="85" border="0"></a>
+			</td>
+			<td align="left">
+				<img height="20" alt="National Weather Service" src="/nwscwi/nws_title.jpg" width="500" border="0">
+			</td>
+			<td rowspan="2" width="100%" background="/nwscwi/ncep_bkgrnd.jpg">&nbsp;</td>
+			<td rowspan="2" align="right">
+				<a href="https://www.weather.gov/"><img height="78" alt="NWS logo - Click to go to the NWS home page" src="/nwscwi/nwsright.jpg" width="85" border="0"></a>
+			</td>
+		</tr>
+		<tr>
+			<td>
+				<img height="58" alt="Climate Prediction Center" src="/nwscwi/cpc.jpg" width="500" border="0">
+			</td>
+		</tr>
+	</tbody>
+</table>		<table id="top-nav" cellspacing="0" cellpadding="0" width="100%" background="/nwscwi/navbkgrnd.gif" border="0">
+	<tbody>
+		<tr>
+			<td align="left" width="135">
+				<img height="23" alt="" src="/nwscwi/navbarleft.jpg" width="94" border="0">
+			</td>
+			<td class="nav" align="center" width="10%">
+				<a href="/" class="menu" title="to the Climate Prediction Center home page">Home</a>
+			</td>
+			<td class="nav" align="center" width="10%">
+				<a href="/products/site_index.shtml" class="menu" title="to Climate Prediction Center site map">Site Map</a>
+			</td> 
+			<td class="nav" align="right" width="10%">
+				<a href="https://www.weather.gov/news/" class="menu" title="to National Weather Service news page">News</a>
+			</td>
+			<td class="nav" align="right" width="19%">
+				<a href="https://www.weather.gov/organization/" class="menu">Organization</a>
+			</td>
+			<td class="searchinput" align="right" width="30%">
+				<form method="get" action="https://search.usa.gov/search" style="margin-bottom:0; margin-top:0;">
+					<label for="search"><span class="yellow">Search</span> </label>
+					<input type="hidden" name="affiliate" value="weather.gov" />
+					<input type="hidden" name="v:project" value="firstgov" />
+					<input name="query" type="text" value="" size="20" maxlength="256" id="Search" />
+					<input type="submit" value="Go" />
+				</form>
+			</td>
+			<td align="right">
+				<img height="23" alt="" src="/nwscwi/navbarendcap.jpg" width="24" border="0">
+			</td>
+		</tr>
+	</tbody>
+</table>
+		<table cellSpacing="0" cellPadding="0" width="100%" border="0">
+			<tbody>
+				<tr vAlign="top">
+					<td width="136">
+
+                  <table cellspacing="0" cellpadding="0" width="137" border="0">
+        <!-- Do not remove this section. You will need this when the City,St/zip search is implemented nationwide.-->
+        <!-- <tr align="left" valign="top">
+                <td class="searchinput">
+                  <div id="Layer2" style="position:absolute; width:200px; height:115px; z-index:2; visibility: hidden">Search by city or zip code. Press enter or select the go button to submit request</div>
+                  <form method="POST" action="http://www.srh.noaa.gov/zipcity.php">
+                  <span class="yellow">Local forecast by<br>&quot;City, St&quot; or Zip Code</span><br>
+                  <input type="text" name="inputstring" size="9" value="City, St">
+                  <input type="submit" name="Go2" value="Go"></form></td>
+        </tr> -->
+<!--
+         <tr>
+          <td class="searchinput" align="left">
+           <form method="get" action="http://firstgovsearch.gov/search"
+                 style="margin-bottom:0; margin-top:0;">
+            <label for="Search">
+            <span class="yellow">Search&nbsp;the CPC</span></label>
+            <input type="hidden" name="affiliate" value="ncep.noaa.gov" />
+            <input type="hidden" name="v:sources"
+                  value="firstgov-affiliates-search" />
+            <input type="hidden" name="v:project" value="firstgov" />
+            <input type="hidden" name="query"
+                  value="site:www.cpc.ncep.noaa.gov" />
+            <input name="query" type="text" value="All CPC" size="10" maxlength="256"
+                  id="Search"/>
+            <input type="submit" value="Go"  />
+           </form>
+          </td>
+         </tr>
+-->
+
+         <tr>
+          <td class="searchinput" align="left">
+
+           <form method="get" action="https://search.usa.gov/search"
+                 style="margin-bottom:0; margin-top:0;">
+            <label for="Search">
+            <span class="yellow">Search</span></label>
+            <input type="hidden" name="affiliate" value="ncep.noaa.gov" />
+            <input type="hidden" name="v:sources"
+                  value="firstgov-affiliates-search" />
+            <input type="hidden" name="v:project" value="firstgov" />
+            <input type="hidden" name="query"
+                  value="site:www.cpc.ncep.noaa.gov" />
+            <input name="query" type="text" value="" size="10" maxlength="256"
+                  id="Search"/>
+            <input type="submit" value="Go"  />
+           </form>
+
+          </td>
+         </tr>
+
+
+
+        <tr>
+          <td class="white" id="menuitem">
+
+            <a href="/products/forecasts/" class="menu"><font color="#F0E68C">Climate Outlooks</font></a><br><br>
+
+            <a href="/products/precip/CWlink/MJO/climwx.shtml" class="menu"><span class="yellow">Climate &amp; Weather Link</span></a><br>
+            &nbsp;&nbsp;&nbsp;<a href="/products/precip/CWlink/MJO/enso.shtml"class="menu">El Ni&ntilde;o/La Ni&ntilde;a</a><br>
+            &nbsp;&nbsp;&nbsp;<a href="/products/precip/CWlink/MJO/mjo.shtml"class="menu">MJO</a><br>
+            &nbsp;&nbsp;&nbsp;<a href="/products/precip/CWlink/daily_ao_index/teleconnections.shtml" class="menu">Teleconnections</a><br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="/products/precip/CWlink/daily_ao_index/ao.shtml" class="menu">AO</a><br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="/products/precip/CWlink/pna/nao.shtml" class="menu">NAO</a><br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="/products/precip/CWlink/pna/pna.shtml" class="menu">PNA</a><br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<a href="/products/precip/CWlink/daily_ao_index/aao/aao.shtml" class="menu">AAO</a><br>
+            &nbsp;&nbsp;&nbsp;<a href="/products/precip/CWlink/MJO/block.shtml"class="menu">Blocking</a><br>
+            &nbsp;&nbsp;&nbsp;<a href="/products/precip/CWlink/stormtracks/mstrack.shtml"class="menu">Storm Tracks</a><br><br>
+
+<!--  
+            <a href="" class="menu"><font color="#F0E68C">Current Conditions</font></a><br><br>
+            <a href="" class="menu"><font color="#F0E68C">Climatology</font></a><br><br>
+            <a href="" class="menu"><font color="#F0E68C">Global Climate</font></a><br><br> 
+-->
+            <a href="/products/outreach/glossary.shtml" class="menu"><font color="#F0E68C">Climate Glossary</font></a><br><br>
+<!--            
+            <a href="" class="menu"><font color="#F0E68C">Education</font></a><br><br>          
+-->
+            <a href="/products/outreach/" class="menu"><font color="#F0E68C">Outreach</font></a><br><br>
+
+            <span class="yellow">About Us</span><br>
+            &nbsp;&nbsp;&nbsp;<a href="/information/who_we_are/mission.shtml">Our Mission</a><br>
+            &nbsp;&nbsp;&nbsp;<a href="/information/who_we_are/index.shtml">Who We Are</a><br><br>
+
+            <span class="yellow">Contact Us</span><br>
+            &nbsp;&nbsp;&nbsp;<a href="/comment-form.php">Web Team</a><br><br>
+            
+          </td>
+        </tr>
+         <TR><TD>&nbsp;</TD></TR>
+         <TR>
+          <TD class="white" id="menuitem">
+           <a href="https://www.usa.gov/"><img src="/nwscwi/usagov_logo_color_110wb.gif" alt="USA.gov is the U.S. Government's official Web portal to all Federal, state and local government Web resources and services." width="110" height="30" border="0"></a>
+          </TD>
+         </TR>
+      </table>
+
+					</td>
+					<td vAlign="top" width="100%">
+						<table cellSpacing="0" cellPadding="0" width="100%" border="0">
+							<tbody>
+
+								<tr>
+									<td>
+										<table border="0"  width="100%">
+											<tbody>
+												<tr>
+													<td>
+														<p class="breadcrumbs">
+                              <a href="/" class="homepagelinks"><strong>HOME</strong></a> &gt;
+                              <a href="/products/precip/CWlink/MJO/climwx.shtml" class="homepagelinks">Climate &amp; Weather Linkage</a> &gt;
+                              <a href="/products/precip/CWlink/MJO/enso.shtml#history" class="homepagelinks">El Ni&ntilde;o Southern Oscillation (ENSO)</a> &gt; Oceanic Ni&ntilde;o Index (ONI): Historical El Ni&ntilde;o / La Ni&ntilde;a episodes (1950&ndash;Present)
+														</p>
+													</td>
+												</tr>
+
+												<tr>
+													<td>
+														<br>
+													</td>
+												</tr>
+											</tbody>
+                    </table>
+
+                      <style>
+                        .content {
+                          width: 95%;
+                          margin: 0 2rem;
+                          max-width: 1000px;
+                        }
+                        @media (min-width: 1400px) {
+                          .content {
+                            width: 75%;
+                          }
+                        }
+                      </style>
+                      <div class="content">
+                        <table border="0"  width="95%">
+                          <tbody>
+                            <tr>
+                              <td align="center" colSpan="1">
+                                <h1 style="font-size:2rem;margin:1rem 0 0.5rem;">Cold &amp; Warm Episodes by Season<span style="color:#c00;font-size:20px;font-style:italic;"><sup>(ERSSTv5)</sup></span></h1>
+                                <h2 style="font-size:1.25rem;margin:0.5rem 0 2rem;">Oceanic Ni&ntilde;o Index (ONI): <br>Historical El Ni&ntilde;o / La Ni&ntilde;a episodes (1950&ndash;Present)</h2>
+                              </td>
+                            </tr>
+
+                            <tr>
+                              <td>
+                                <p>This page has moved. The Oceanic Ni&ntilde;o Index (ONI) table based on ERSST version 6 is available at: <br>
+                                  <a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/oni/v6/">https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/oni/v6/</a></p>
+
+                                <p>Please update your bookmarks.</p>
+
+                                <hr style="border-width:0 0 1px;width:25%;border-color:#919191;margin: 2rem auto 2rem;">
+
+                                <div style="font-size:0.9rem;">
+                                  <p><b>Note:</b> Per <a href="https://www.weather.gov/media/notification/pdf_2026/pns26-05_Relative_ONI.pdf">NWS Public Information Statement 26-05</a>, the <a href="/products/analysis_monitoring/enso/roni/">Relative Oceanic Ni&ntilde;o index (RONI)</a> is used for official monitoring and prediction of the El Ni&ntilde;o-Southern Oscillation (ENSO) phenomenon.</p>
+
+                                  <p>The older Oceanic Ni&ntilde;o Index based on version 5 of ERSST is available <a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/oni/v5/">here</a>.</p>
+                                </div>
+                              </td>
+                            </tr>
+
+                            <tr>
+                              <td>&nbsp;</td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+											
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+		<!-- -->
+	</body>
+	<footer>
+		<table width="100%">
+			<tbody>
+				<tr>
+					<td width="135">
+					</td>
+					<td>
+						<!-- 	Climate Prediction General Footer 01
+	Programmer: Jonathan Hoopingarner
+	
+	RZDM:
+-->
+
+<table cellSpacing="0" cellPadding="0" width="96%" border="0" align="center">
+	<tbody>
+		<tr>
+			<td colspan="3">
+				<hr>
+			</td>
+		</tr>
+		<tr vAlign="top">
+			<td class="gray">
+				<a href="https://www.noaa.gov/" class="homepagelinks">
+				<span class="gray">NOAA/</span></a>
+				<a href="https://www.weather.gov/" class="homepagelinks">
+				<span class="gray">National Weather Service</span></a><br>
+				<a href="https://www.weather.gov/ncep/" class="homepagelinks">
+				<span class="gray">National Centers for Environmental Prediction</span></a><br>
+				Climate Prediction Center<br>
+5830 University Research Court<br>
+Riverdale Park, MD 20737<br>				Page Author:<a href="https://www.cpc.ncep.noaa.gov/comment-form.html" class="homepagelinks">
+				<span class="gray"> Climate Prediction Center Internet Team</span></a><br>
+				Page last modified: 			</td>
+			<td>
+				<a href="https://weather.gov/disclaimer.php" class="homepagelinks">
+				<span class="gray">Disclaimer</span></a><br>
+				<a href="https://www.noaa.gov/information-technology" class="homepagelinks">
+				<span class="gray">Information Quality</span></a><br>
+				<a href="https://www.weather.gov/credits.php" class="homepagelinks">
+				<span class="gray">Credits</span></a><br>
+				<a href="https://www.weather.gov/glossary/" class="homepagelinks">
+				<span class="gray">Glossary</span></a><br>
+			</td>
+			<td align="right"><a href="https://weather.gov/privacy.php" class="homepagelinks">
+				<span class="gray">Privacy Policy</span></a><br>
+				<a href="https://www.foia.gov/" class="homepagelinks">
+				<span class="gray">Freedom of Information Act (FOIA)</span></a><br>
+				<a href="https://www.weather.gov/admin.php" class="homepagelinks">
+				<span class="gray">About Us</span></a><br>
+				<a href="https://www.weather.gov/careers.php" class="homepagelinks">
+				<span class="gray">Career Opportunities</span></a><br>
+			</td>
+		</tr>
+	</tbody>
+</table>
+<br><br>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</footer>
+</html>

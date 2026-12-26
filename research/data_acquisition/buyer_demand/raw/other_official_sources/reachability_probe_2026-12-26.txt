@@ -1,0 +1,15 @@
+https://www.trademap.org/Index.aspx -> 403 4949
+https://data.tuik.gov.tr/ -> 200 3946
+https://biruni.tuik.gov.tr/disticaretapp/disticaret_ing.zul -> 200 3010
+https://fcsc.gov.ae/en-us/Pages/Statistics/Statistics-by-Subject.aspx -> 403 5213
+http://stats.customs.gov.cn/ -> 412 2391
+https://stat.customs.gov.tr/ -> 000 0
+fail
+https://fcs.gov.ru/ -> 000 0
+fail
+https://stat.gov.az/source/trade/?lang=en -> 200 78328
+https://www.cbi.iq/ -> 200 76113
+https://ec.europa.eu/eurostat -> 200 235502
+https://wits.worldbank.org/ -> 200 98251
+https://comtradeplus.un.org/ -> 200 50854
+https://comtradedeveloper.un.org/ -> 200 5403

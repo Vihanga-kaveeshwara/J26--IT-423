@@ -1,0 +1,13 @@
+column,definition,unit,notes
+buyer_<B>_dir_log3,"ln of 3-month mean of DIRECT_QTY_KG (imports from Sri Lanka, kg) of basket <B> ending at the source month",log kg,"B1 = Turkiye+Azerbaijan, B2 = Turkiye+Russia+China; DERIVED"
+buyer_<B>_dir_logchg3,ln(mean3 DIRECT_QTY at m / mean3 at m-3),log ratio,DERIVED; needs 6 consecutive usable months
+buyer_<B>_tot_log3,ln of 3-month mean of TOTAL_QTY_KG (imports from all origins),log kg,DERIVED
+buyer_<B>_tot_logchg3,ln(mean3 TOTAL at m / mean3 at m-3),log ratio,DERIVED
+buyer_<B>_share3,sum DIRECT / sum TOTAL over the 3 months (Sri Lanka's share of basket imports),ratio,DERIVED; not in any config (diagnostic)
+buyer_<B>_source_month,latest basket month usable at origin t-12 under the availability rule,YYYY-MM,
+buyer_<B>_first_available,date the latest component of the 6-month window was first released by Comtrade,date,
+buyer_<B>_staleness_months,origin month minus source month,months,0-9 allowed
+buyer_<B>_any_revised,True if any component month was re-released after first release (our values are the latest revision),bool,vintage risk flag
+complete_F4ref,"four-driver (FX,ONI,rain,price) features all non-missing",bool,
+complete_F5,complete_F4ref and buyer features available at origin,bool,row filter for five-driver experiments
+B1_DIRECT_QTY_KG etc. (buyer_demand_index.csv),fixed-basket sums; see BUYER_DEMAND_METHODOLOGY.md,kg / USD,one row per month; blank = at least one member unusable (never zero)

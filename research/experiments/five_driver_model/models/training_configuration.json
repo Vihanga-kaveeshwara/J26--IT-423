@@ -1,0 +1,70 @@
+{
+ "family": "resid",
+ "algorithm": "ridge",
+ "hyperparameters": {
+  "alpha": 100.0
+ },
+ "nested_grid": {
+  "ridge": [
+   1000.0,
+   300.0,
+   100.0,
+   30.0,
+   10.0,
+   3.0,
+   1.0
+  ],
+  "enet": [
+   {
+    "alpha": 1.0,
+    "l1_ratio": 0.2
+   },
+   {
+    "alpha": 1.0,
+    "l1_ratio": 0.6
+   },
+   {
+    "alpha": 0.3,
+    "l1_ratio": 0.2
+   },
+   {
+    "alpha": 0.3,
+    "l1_ratio": 0.6
+   },
+   {
+    "alpha": 0.1,
+    "l1_ratio": 0.2
+   },
+   {
+    "alpha": 0.1,
+    "l1_ratio": 0.6
+   },
+   {
+    "alpha": 0.03,
+    "l1_ratio": 0.2
+   },
+   {
+    "alpha": 0.03,
+    "l1_ratio": 0.6
+   },
+   {
+    "alpha": 0.01,
+    "l1_ratio": 0.2
+   },
+   {
+    "alpha": 0.01,
+    "l1_ratio": 0.6
+   }
+  ]
+ },
+ "min_inner_train": 8,
+ "min_inner_folds": 4,
+ "baseline_alpha": 10.0,
+ "lag_rule": {
+  "y": 3,
+  "fx": 1,
+  "oni": 2,
+  "rain": 1,
+  "price": 1
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "lags_months": {
+  "y": 3,
+  "fx": 1,
+  "oni": 2,
+  "rain": 1,
+  "price": 1
+ },
+ "horizon": 12,
+ "configs": {
+  "baseline": [
+   "y_m15",
+   "y_m16",
+   "y_m17",
+   "y_roll3_mean",
+   "y_seas_mean",
+   "y_seas_n_terms",
+   "cal_sin",
+   "cal_cos"
+  ],
+  "A": [
+   "y_m15",
+   "y_m16",
+   "y_m17",
+   "y_roll3_mean",
+   "y_seas_mean",
+   "y_seas_n_terms",
+   "cal_sin",
+   "cal_cos",
+   "fx_logchg_3m",
+   "fx_logchg_12m",
+   "oni_latest",
+   "oni_chg_3m"
+  ],
+  "B": [
+   "y_m15",
+   "y_m16",
+   "y_m17",
+   "y_roll3_mean",
+   "y_seas_mean",
+   "y_seas_n_terms",
+   "cal_sin",
+   "cal_cos",
+   "fx_logchg_3m",
+   "fx_logchg_12m",
+   "oni_latest",
+   "oni_chg_3m",
+   "rain_latest",
+   "rain_3m_mean"
+  ],
+  "C": [
+   "y_m15",
+   "y_m16",
+   "y_m17",
+   "y_roll3_mean",
+   "y_seas_mean",
+   "y_seas_n_terms",
+   "cal_sin",
+   "cal_cos",
+   "fx_logchg_3m",
+   "fx_logchg_12m",
+   "oni_latest",
+   "oni_chg_3m",
+   "price_usd_latest",
+   "price_usd_logchg_3m"
+  ]
+ },
+ "rows": 154,
+ "leakage_poison_test_failures": [],
+ "complete_rows": {
+  "baseline": 154,
+  "A": 154,
+  "B": 154,
+  "C": 152
+ }
+}

@@ -1,0 +1,581 @@
+{
+ "tuned_alpha_distribution": {
+  "h12|A_F5_DIRECT_RIDGE": {
+   "100.0": 8,
+   "300.0": 14
+  },
+  "h12|B_F5_RESID_RIDGE": {
+   "100.0": 22
+  },
+  "h6|A_F5_DIRECT_RIDGE": {
+   "30.0": 22
+  },
+  "h3|A_F5_DIRECT_RIDGE": {
+   "30.0": 22
+  },
+  "h12|B_F5_RESID_ENET": {
+   "1.0": 22
+  }
+ },
+ "origins_falling_back_to_default_params": {},
+ "mean_inner_folds": {
+  "h3|A_F5_DIRECT_RIDGE": 37.5,
+  "h3|B_F5_RESID_RIDGE": 37.5,
+  "h6|A_F5_DIRECT_RIDGE": 30.545454545454547,
+  "h6|B_F5_RESID_RIDGE": 30.545454545454547,
+  "h12|A_F5_DIRECT_RIDGE": 16.545454545454547,
+  "h12|B_F5_RESID_RIDGE": 16.545454545454547
+ },
+ "lodo": [
+  {
+   "horizon": 12,
+   "model": "A_F5_DIRECT_RIDGE",
+   "dropped": "FX",
+   "label": "USD/LKR",
+   "n_features_dropped": 2,
+   "MAE_full": 1.8962798050607197,
+   "MAE_without": 1.8337608460851287,
+   "delta_MAE_without_minus_full": -0.06251895897559107,
+   "pct": -3.296926899118096,
+   "months_driver_helps": 7,
+   "months_driver_hurts": 15,
+   "n_eff": 17.196228964485353,
+   "HAC_L2_p": 0.4099833763217243,
+   "HAC_L5_p": 0.31578779575402266,
+   "block3_CI": [
+    -0.20862686319648105,
+    0.08480794286466346
+   ],
+   "RMSE_full": 2.323298490531003,
+   "RMSE_without": 2.2227953288022126
+  },
+  {
+   "horizon": 12,
+   "model": "A_F5_DIRECT_RIDGE",
+   "dropped": "ONI",
+   "label": "ONI (ENSO)",
+   "n_features_dropped": 2,
+   "MAE_full": 1.8962798050607197,
+   "MAE_without": 1.8302051826794723,
+   "delta_MAE_without_minus_full": -0.06607462238124721,
+   "pct": -3.484434217192514,
+   "months_driver_helps": 7,
+   "months_driver_hurts": 15,
+   "n_eff": 13.63773904501294,
+   "HAC_L2_p": 0.5943907378320425,
+   "HAC_L5_p": 0.5136445872286964,
+   "block3_CI": [
+    -0.2793134084555563,
+    0.19267214094462576
+   ],
+   "RMSE_full": 2.323298490531003,
+   "RMSE_without": 2.140176818657221
+  },
+  {
+   "horizon": 12,
+   "model": "A_F5_DIRECT_RIDGE",
+   "dropped": "RAIN",
+   "label": "Rainfall",
+   "n_features_dropped": 2,
+   "MAE_full": 1.8962798050607197,
+   "MAE_without": 1.8564894483350884,
+   "delta_MAE_without_minus_full": -0.03979035672563116,
+   "pct": -2.098337841253182,
+   "months_driver_helps": 10,
+   "months_driver_hurts": 12,
+   "n_eff": 9.099883197694096,
+   "HAC_L2_p": 0.27224524334853023,
+   "HAC_L5_p": 0.15448240674515562,
+   "block3_CI": [
+    -0.07600799970766708,
+    0.026988887312410267
+   ],
+   "RMSE_full": 2.323298490531003,
+   "RMSE_without": 2.2751475977968205
+  },
+  {
+   "horizon": 12,
+   "model": "A_F5_DIRECT_RIDGE",
+   "dropped": "PRICE",
+   "label": "Tea auction price",
+   "n_features_dropped": 2,
+   "MAE_full": 1.8962798050607197,
+   "MAE_without": 1.9145989582747054,
+   "delta_MAE_without_minus_full": 0.018319153213985164,
+   "pct": 0.966057496636082,
+   "months_driver_helps": 16,
+   "months_driver_hurts": 6,
+   "n_eff": 21.347697175040324,
+   "HAC_L2_p": 0.03339359877958001,
+   "HAC_L5_p": 0.008451255311120754,
+   "block3_CI": [
+    0.004736844779016702,
+    0.03644009674301451
+   ],
+   "RMSE_full": 2.323298490531003,
+   "RMSE_without": 2.3403070095414065
+  },
+  {
+   "horizon": 12,
+   "model": "A_F5_DIRECT_RIDGE",
+   "dropped": "BUY",
+   "label": "Buyer Demand (B1)",
+   "n_features_dropped": 2,
+   "MAE_full": 1.8962798050607197,
+   "MAE_without": 2.2560010812311746,
+   "delta_MAE_without_minus_full": 0.3597212761704545,
+   "pct": 18.969841645227884,
+   "months_driver_helps": 16,
+   "months_driver_hurts": 6,
+   "n_eff": 13.110478106823065,
+   "HAC_L2_p": 0.045608511947431804,
+   "HAC_L5_p": 0.04696013560121166,
+   "block3_CI": [
+    0.06573866691763096,
+    0.7102863416458036
+   ],
+   "RMSE_full": 2.323298490531003,
+   "RMSE_without": 2.6151002989468237
+  },
+  {
+   "horizon": 12,
+   "model": "B_F5_RESID_RIDGE",
+   "dropped": "FX",
+   "label": "USD/LKR",
+   "n_features_dropped": 2,
+   "MAE_full": 1.2813616550448448,
+   "MAE_without": 1.3326190911103017,
+   "delta_MAE_without_minus_full": 0.05125743606545674,
+   "pct": 4.000231774039067,
+   "months_driver_helps": 15,
+   "months_driver_hurts": 7,
+   "n_eff": 18.57496881240628,
+   "HAC_L2_p": 0.2596128191632111,
+   "HAC_L5_p": 0.13112506079602668,
+   "block3_CI": [
+    -0.012265261288688323,
+    0.15194891698773647
+   ],
+   "RMSE_full": 1.6561089234809376,
+   "RMSE_without": 1.700710944761527
+  },
+  {
+   "horizon": 12,
+   "model": "B_F5_RESID_RIDGE",
+   "dropped": "ONI",
+   "label": "ONI (ENSO)",
+   "n_features_dropped": 2,
+   "MAE_full": 1.2813616550448448,
+   "MAE_without": 1.4286305713046519,
+   "delta_MAE_without_minus_full": 0.14726891625980704,
+   "pct": 11.493157742000088,
+   "months_driver_helps": 13,
+   "months_driver_hurts": 9,
+   "n_eff": 22.0,
+   "HAC_L2_p": 0.1278275648361857,
+   "HAC_L5_p": 0.09870248455590529,
+   "block3_CI": [
+    -0.02096803877599252,
+    0.3389708348917439
+   ],
+   "RMSE_full": 1.6561089234809376,
+   "RMSE_without": 1.846898039401915
+  },
+  {
+   "horizon": 12,
+   "model": "B_F5_RESID_RIDGE",
+   "dropped": "RAIN",
+   "label": "Rainfall",
+   "n_features_dropped": 2,
+   "MAE_full": 1.2813616550448448,
+   "MAE_without": 1.2944589658763053,
+   "delta_MAE_without_minus_full": 0.013097310831460386,
+   "pct": 1.0221400632596587,
+   "months_driver_helps": 10,
+   "months_driver_hurts": 12,
+   "n_eff": 13.064000973810517,
+   "HAC_L2_p": 0.6906344003461774,
+   "HAC_L5_p": 0.7079793089693825,
+   "block3_CI": [
+    -0.050795634332664916,
+    0.05821614386312701
+   ],
+   "RMSE_full": 1.6561089234809376,
+   "RMSE_without": 1.6477372375065966
+  },
+  {
+   "horizon": 12,
+   "model": "B_F5_RESID_RIDGE",
+   "dropped": "PRICE",
+   "label": "Tea auction price",
+   "n_features_dropped": 2,
+   "MAE_full": 1.2813616550448448,
+   "MAE_without": 1.3561812398000666,
+   "delta_MAE_without_minus_full": 0.07481958475522156,
+   "pct": 5.839068498784057,
+   "months_driver_helps": 15,
+   "months_driver_hurts": 7,
+   "n_eff": 12.117326338685235,
+   "HAC_L2_p": 0.29660567984922415,
+   "HAC_L5_p": 0.19478404127869284,
+   "block3_CI": [
+    -0.01980196193095909,
+    0.24028913856911635
+   ],
+   "RMSE_full": 1.6561089234809376,
+   "RMSE_without": 1.6977519786814217
+  },
+  {
+   "horizon": 12,
+   "model": "B_F5_RESID_RIDGE",
+   "dropped": "BUY",
+   "label": "Buyer Demand (B1)",
+   "n_features_dropped": 2,
+   "MAE_full": 1.2813616550448448,
+   "MAE_without": 1.504179465782615,
+   "delta_MAE_without_minus_full": 0.22281781073776996,
+   "pct": 17.389143015206887,
+   "months_driver_helps": 12,
+   "months_driver_hurts": 10,
+   "n_eff": 22.0,
+   "HAC_L2_p": 0.22150749555769825,
+   "HAC_L5_p": 0.253304345618832,
+   "block3_CI": [
+    -0.09781141542727735,
+    0.39923275318661494
+   ],
+   "RMSE_full": 1.6561089234809376,
+   "RMSE_without": 1.8581901820421067
+  },
+  {
+   "horizon": 12,
+   "model": "A_F5_DIRECT_RIDGE_A10",
+   "dropped": "FX",
+   "label": "USD/LKR",
+   "n_features_dropped": 2,
+   "MAE_full": 1.9404646210808068,
+   "MAE_without": 1.8983844351506365,
+   "delta_MAE_without_minus_full": -0.042080185930170204,
+   "pct": -2.168562388255872,
+   "months_driver_helps": 10,
+   "months_driver_hurts": 12,
+   "n_eff": 22.0,
+   "HAC_L2_p": 0.2601427840476201,
+   "HAC_L5_p": 0.28256130134623647,
+   "block3_CI": [
+    -0.09921166382156461,
+    0.03053143579708824
+   ],
+   "RMSE_full": 2.2797403639857583,
+   "RMSE_without": 2.2076513115583727
+  },
+  {
+   "horizon": 12,
+   "model": "A_F5_DIRECT_RIDGE_A10",
+   "dropped": "ONI",
+   "label": "ONI (ENSO)",
+   "n_features_dropped": 2,
+   "MAE_full": 1.9404646210808068,
+   "MAE_without": 1.783698749129023,
+   "delta_MAE_without_minus_full": -0.15676587195178357,
+   "pct": -8.078780218341088,
+   "months_driver_helps": 11,
+   "months_driver_hurts": 11,
+   "n_eff": 12.448506909620725,
+   "HAC_L2_p": 0.6105623856491044,
+   "HAC_L5_p": 0.5541355057800637,
+   "block3_CI": [
+    -0.6903799691478041,
+    0.48348247383599935
+   ],
+   "RMSE_full": 2.2797403639857583,
+   "RMSE_without": 2.0085120887785486
+  },
+  {
+   "horizon": 12,
+   "model": "A_F5_DIRECT_RIDGE_A10",
+   "dropped": "RAIN",
+   "label": "Rainfall",
+   "n_features_dropped": 2,
+   "MAE_full": 1.9404646210808068,
+   "MAE_without": 1.8469441150387291,
+   "delta_MAE_without_minus_full": -0.09352050604207726,
+   "pct": -4.819490395552168,
+   "months_driver_helps": 11,
+   "months_driver_hurts": 11,
+   "n_eff": 18.000570215445812,
+   "HAC_L2_p": 0.3271711755511682,
+   "HAC_L5_p": 0.2624362676190286,
+   "block3_CI": [
+    -0.2076999723007705,
+    0.09209994448526088
+   ],
+   "RMSE_full": 2.2797403639857583,
+   "RMSE_without": 2.160763284094541
+  },
+  {
+   "horizon": 12,
+   "model": "A_F5_DIRECT_RIDGE_A10",
+   "dropped": "PRICE",
+   "label": "Tea auction price",
+   "n_features_dropped": 2,
+   "MAE_full": 1.9404646210808068,
+   "MAE_without": 1.8149484299334413,
+   "delta_MAE_without_minus_full": -0.1255161911473652,
+   "pct": -6.468357618262308,
+   "months_driver_helps": 8,
+   "months_driver_hurts": 14,
+   "n_eff": 18.630440120318784,
+   "HAC_L2_p": 0.059296127426689424,
+   "HAC_L5_p": 0.07141783776791151,
+   "block3_CI": [
+    -0.21839012935523755,
+    -0.009436532986019529
+   ],
+   "RMSE_full": 2.2797403639857583,
+   "RMSE_without": 2.059695760933125
+  },
+  {
+   "horizon": 12,
+   "model": "A_F5_DIRECT_RIDGE_A10",
+   "dropped": "BUY",
+   "label": "Buyer Demand (B1)",
+   "n_features_dropped": 2,
+   "MAE_full": 1.9404646210808068,
+   "MAE_without": 2.316357775793932,
+   "delta_MAE_without_minus_full": 0.37589315471312496,
+   "pct": 19.371296473509457,
+   "months_driver_helps": 14,
+   "months_driver_hurts": 8,
+   "n_eff": 5.370616321289923,
+   "HAC_L2_p": 0.08684881418387083,
+   "HAC_L5_p": 0.14580209914070535,
+   "block3_CI": [
+    -0.0005282621534550706,
+    0.7862179239286543
+   ],
+   "RMSE_full": 2.2797403639857583,
+   "RMSE_without": 2.7417191525081117
+  },
+  {
+   "horizon": 6,
+   "model": "A_F5_DIRECT_RIDGE_A10",
+   "dropped": "FX",
+   "label": "USD/LKR",
+   "n_features_dropped": 2,
+   "MAE_full": 1.009662172598227,
+   "MAE_without": 1.0833446215623406,
+   "delta_MAE_without_minus_full": 0.07368244896411354,
+   "pct": 7.297732941158117,
+   "months_driver_helps": 15,
+   "months_driver_hurts": 7,
+   "n_eff": 19.46609145467051,
+   "HAC_L2_p": 0.14427958199387114,
+   "HAC_L5_p": 0.12591922679048972,
+   "block3_CI": [
+    -0.009122121557673394,
+    0.17740585060132663
+   ],
+   "RMSE_full": 1.3189099158816946,
+   "RMSE_without": 1.3734234948023945
+  },
+  {
+   "horizon": 6,
+   "model": "A_F5_DIRECT_RIDGE_A10",
+   "dropped": "ONI",
+   "label": "ONI (ENSO)",
+   "n_features_dropped": 2,
+   "MAE_full": 1.009662172598227,
+   "MAE_without": 1.3056639499143055,
+   "delta_MAE_without_minus_full": 0.29600177731607824,
+   "pct": 29.316912661425977,
+   "months_driver_helps": 15,
+   "months_driver_hurts": 7,
+   "n_eff": 22.0,
+   "HAC_L2_p": 0.005705701447485218,
+   "HAC_L5_p": 0.004888608200495388,
+   "block3_CI": [
+    0.1321764367946055,
+    0.5058262245469837
+   ],
+   "RMSE_full": 1.3189099158816946,
+   "RMSE_without": 1.5906376017007609
+  },
+  {
+   "horizon": 6,
+   "model": "A_F5_DIRECT_RIDGE_A10",
+   "dropped": "RAIN",
+   "label": "Rainfall",
+   "n_features_dropped": 2,
+   "MAE_full": 1.009662172598227,
+   "MAE_without": 0.9907084129578247,
+   "delta_MAE_without_minus_full": -0.018953759640402374,
+   "pct": -1.8772377687110406,
+   "months_driver_helps": 11,
+   "months_driver_hurts": 11,
+   "n_eff": 21.332541670085085,
+   "HAC_L2_p": 0.6309292436680757,
+   "HAC_L5_p": 0.6495880343135253,
+   "block3_CI": [
+    -0.07360489938864506,
+    0.06478745107632386
+   ],
+   "RMSE_full": 1.3189099158816946,
+   "RMSE_without": 1.2647179121988847
+  },
+  {
+   "horizon": 6,
+   "model": "A_F5_DIRECT_RIDGE_A10",
+   "dropped": "PRICE",
+   "label": "Tea auction price",
+   "n_features_dropped": 2,
+   "MAE_full": 1.009662172598227,
+   "MAE_without": 1.002552904616449,
+   "delta_MAE_without_minus_full": -0.0071092679817781335,
+   "pct": -0.7041234360086411,
+   "months_driver_helps": 12,
+   "months_driver_hurts": 10,
+   "n_eff": 22.0,
+   "HAC_L2_p": 0.8451430567415292,
+   "HAC_L5_p": 0.8465381788238124,
+   "block3_CI": [
+    -0.0314627042773144,
+    0.06973245037420614
+   ],
+   "RMSE_full": 1.3189099158816946,
+   "RMSE_without": 1.2876908783897227
+  },
+  {
+   "horizon": 6,
+   "model": "A_F5_DIRECT_RIDGE_A10",
+   "dropped": "BUY",
+   "label": "Buyer Demand (B1)",
+   "n_features_dropped": 2,
+   "MAE_full": 1.009662172598227,
+   "MAE_without": 1.1754667368082232,
+   "delta_MAE_without_minus_full": 0.16580456420999615,
+   "pct": 16.42178628751841,
+   "months_driver_helps": 13,
+   "months_driver_hurts": 9,
+   "n_eff": 22.0,
+   "HAC_L2_p": 0.25940449894101714,
+   "HAC_L5_p": 0.14334734945113564,
+   "block3_CI": [
+    -0.07187872184432458,
+    0.3739033591582488
+   ],
+   "RMSE_full": 1.3189099158816946,
+   "RMSE_without": 1.4492075280394472
+  },
+  {
+   "horizon": 6,
+   "model": "A_F5_DIRECT_RIDGE",
+   "dropped": "FX",
+   "label": "USD/LKR",
+   "n_features_dropped": 2,
+   "MAE_full": 1.19046981820811,
+   "MAE_without": 1.4459509832320794,
+   "delta_MAE_without_minus_full": 0.2554811650239694,
+   "pct": 21.460532733918324,
+   "months_driver_helps": 12,
+   "months_driver_hurts": 10,
+   "n_eff": 22.0,
+   "HAC_L2_p": 0.03308063826664774,
+   "HAC_L5_p": 0.058176305926928566,
+   "block3_CI": [
+    0.07076440463316917,
+    0.5016498179168192
+   ],
+   "RMSE_full": 1.4220169796178739,
+   "RMSE_without": 1.7642075568435946
+  },
+  {
+   "horizon": 6,
+   "model": "A_F5_DIRECT_RIDGE",
+   "dropped": "ONI",
+   "label": "ONI (ENSO)",
+   "n_features_dropped": 2,
+   "MAE_full": 1.19046981820811,
+   "MAE_without": 1.379887859098847,
+   "delta_MAE_without_minus_full": 0.18941804089073713,
+   "pct": 15.911200602787927,
+   "months_driver_helps": 17,
+   "months_driver_hurts": 5,
+   "n_eff": 22.0,
+   "HAC_L2_p": 0.014341160365669244,
+   "HAC_L5_p": 0.012385996616359808,
+   "block3_CI": [
+    0.08086510131520491,
+    0.3506442728005295
+   ],
+   "RMSE_full": 1.4220169796178739,
+   "RMSE_without": 1.604375435198485
+  },
+  {
+   "horizon": 6,
+   "model": "A_F5_DIRECT_RIDGE",
+   "dropped": "RAIN",
+   "label": "Rainfall",
+   "n_features_dropped": 2,
+   "MAE_full": 1.19046981820811,
+   "MAE_without": 1.156814176958716,
+   "delta_MAE_without_minus_full": -0.03365564124939415,
+   "pct": -2.827088997523052,
+   "months_driver_helps": 8,
+   "months_driver_hurts": 14,
+   "n_eff": 22.0,
+   "HAC_L2_p": 0.19048299771771215,
+   "HAC_L5_p": 0.26201918894119913,
+   "block3_CI": [
+    -0.06979270844790937,
+    0.01943653898398328
+   ],
+   "RMSE_full": 1.4220169796178739,
+   "RMSE_without": 1.3812011635830155
+  },
+  {
+   "horizon": 6,
+   "model": "A_F5_DIRECT_RIDGE",
+   "dropped": "PRICE",
+   "label": "Tea auction price",
+   "n_features_dropped": 2,
+   "MAE_full": 1.19046981820811,
+   "MAE_without": 1.181880864918974,
+   "delta_MAE_without_minus_full": -0.008588953289135958,
+   "pct": -0.7214759381354173,
+   "months_driver_helps": 12,
+   "months_driver_hurts": 10,
+   "n_eff": 22.0,
+   "HAC_L2_p": 0.6316914936156416,
+   "HAC_L5_p": 0.5542107308870852,
+   "block3_CI": [
+    -0.02099020716599268,
+    0.0322817019829644
+   ],
+   "RMSE_full": 1.4220169796178739,
+   "RMSE_without": 1.3909388050699356
+  },
+  {
+   "horizon": 6,
+   "model": "A_F5_DIRECT_RIDGE",
+   "dropped": "BUY",
+   "label": "Buyer Demand (B1)",
+   "n_features_dropped": 2,
+   "MAE_full": 1.19046981820811,
+   "MAE_without": 1.3042779175553962,
+   "delta_MAE_without_minus_full": 0.11380809934728621,
+   "pct": 9.559931516667065,
+   "months_driver_helps": 13,
+   "months_driver_hurts": 9,
+   "n_eff": 22.0,
+   "HAC_L2_p": 0.2508971981744169,
+   "HAC_L5_p": 0.15090564293232675,
+   "block3_CI": [
+    -0.05454974246637243,
+    0.24843546598775326
+   ],
+   "RMSE_full": 1.4220169796178739,
+   "RMSE_without": 1.4778556023732712
+  }
+ ]
+}

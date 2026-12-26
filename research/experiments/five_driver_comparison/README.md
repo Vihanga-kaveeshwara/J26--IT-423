@@ -1,0 +1,1 @@
+Run order (ml-service venv python): scripts/01_verify_dataset.py, scripts/02_run_experiment.py, scripts/03_leakage_tests.py. Outputs: metrics.json, predictions.csv, fold_results.csv, leakage_test_results.json, dataset_verification_results.json, *.md reports. No model artifacts are saved (models refit per origin).

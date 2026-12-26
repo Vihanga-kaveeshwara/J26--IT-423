@@ -1,0 +1,162 @@
+{
+ "raw_vs_processed": {
+  "records": 1069,
+  "mismatches": 0
+ },
+ "phase1_turkey_vs_new": {
+  "months_compared": 52,
+  "differences": []
+ },
+ "direct_gt_total_violations": [],
+ "index_recompute": {
+  "values_checked": 164,
+  "mismatches": 0
+ },
+ "hs_revision_changes": [
+  {
+   "reporter": "TURKIYE",
+   "from": "H4",
+   "to": "H5",
+   "at": "2017-01",
+   "mean3_before_kg": 851483,
+   "mean3_after_kg": 944088
+  },
+  {
+   "reporter": "TURKIYE",
+   "from": "H5",
+   "to": "H6",
+   "at": "2022-01",
+   "mean3_before_kg": 448074,
+   "mean3_after_kg": 279113
+  },
+  {
+   "reporter": "CHINA",
+   "from": "H4",
+   "to": "H5",
+   "at": "2017-01",
+   "mean3_before_kg": 1002800,
+   "mean3_after_kg": 1107041
+  },
+  {
+   "reporter": "CHINA",
+   "from": "H5",
+   "to": "H6",
+   "at": "2022-01",
+   "mean3_before_kg": 1260668,
+   "mean3_after_kg": 974867
+  },
+  {
+   "reporter": "AZERBAIJAN",
+   "from": "H4",
+   "to": "H5",
+   "at": "2019-01",
+   "mean3_before_kg": 598702,
+   "mean3_after_kg": 772514
+  },
+  {
+   "reporter": "AZERBAIJAN",
+   "from": "H5",
+   "to": "H6",
+   "at": "2022-05",
+   "mean3_before_kg": 1202224,
+   "mean3_after_kg": 898963
+  },
+  {
+   "reporter": "RUSSIA",
+   "from": "H4",
+   "to": "H5",
+   "at": "2017-01",
+   "mean3_before_kg": 3293757,
+   "mean3_after_kg": 2544142
+  }
+ ],
+ "importer_reported_over_mirror_annual": {
+  "TURKIYE_2014": 0.05,
+  "TURKIYE_2015": 0.073,
+  "TURKIYE_2016": 0.432,
+  "TURKIYE_2017": 0.409,
+  "TURKIYE_2019": 0.413,
+  "TURKIYE_2020": 0.406,
+  "TURKIYE_2021": 0.444,
+  "TURKIYE_2022": 0.323,
+  "TURKIYE_2023": 0.295,
+  "TURKIYE_2024": 0.551,
+  "TURKIYE_2025": 0.548,
+  "AZERBAIJAN_2014": 0.551,
+  "AZERBAIJAN_2015": 0.06,
+  "AZERBAIJAN_2017": 0.039,
+  "AZERBAIJAN_2019": 1.033,
+  "AZERBAIJAN_2020": 0.97,
+  "AZERBAIJAN_2021": 1.035,
+  "AZERBAIJAN_2022": 0.96,
+  "AZERBAIJAN_2023": 1.118,
+  "AZERBAIJAN_2024": 0.95,
+  "AZERBAIJAN_2025": 1.09,
+  "CHINA_2016": 1.543,
+  "CHINA_2017": 1.699,
+  "CHINA_2019": 1.114,
+  "CHINA_2020": 0.939,
+  "CHINA_2021": 1.085,
+  "CHINA_2022": 1.049,
+  "CHINA_2023": 0.987,
+  "CHINA_2024": 1.018,
+  "RUSSIA_2014": 1.14,
+  "RUSSIA_2015": 0.78,
+  "RUSSIA_2016": 1.083,
+  "RUSSIA_2017": 1.096,
+  "RUSSIA_2019": 1.12,
+  "RUSSIA_2020": 0.998,
+  "RUSSIA_2021": 1.088,
+  "UAE_2017": 1.081,
+  "UAE_2019": 0.907
+ },
+ "first_release_lag_months": {
+  "TURKIYE": {
+   "n": 128,
+   "median": 2.7,
+   "p90": 9.3,
+   "max": 41.7
+  },
+  "RUSSIA": {
+   "n": 96,
+   "median": 10.0,
+   "p90": 28.4,
+   "max": 39.3
+  },
+  "UAE": {
+   "n": 36,
+   "median": 16.4,
+   "p90": 30.1,
+   "max": 33.0
+  },
+  "AZERBAIJAN": {
+   "n": 105,
+   "median": 2.3,
+   "p90": 6.0,
+   "max": 66.3
+  },
+  "CHINA": {
+   "n": 108,
+   "median": 15.7,
+   "p90": 42.3,
+   "max": 52.2
+  }
+ },
+ "share_revised_after_first_release": {
+  "TURKIYE": 0.88,
+  "RUSSIA": 0.53,
+  "UAE": 0.67,
+  "AZERBAIJAN": 0.63,
+  "CHINA": 0.53
+ },
+ "descriptive_corr_with_target_asof_common_rows": {
+  "B1": {
+   "n": 54,
+   "dir_log3": 0.36,
+   "dir_logchg3": -0.07,
+   "tot_log3": 0.19,
+   "tot_logchg3": -0.06,
+   "share3": 0.45
+  }
+ }
+}

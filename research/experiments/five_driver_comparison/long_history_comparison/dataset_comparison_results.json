@@ -1,0 +1,120 @@
+{
+  "hashes": {
+    "m1_real_data_training_candidate.csv": "d2c5642011cf4af007c960337d5a808896c5be4cf166b31eb2986c42a84d7160",
+    "m1_five_driver_common_B1.csv": "4c13770731ec505ec6d8e88eb97e520f0d965e63abafdcc782f73bd4e69af19a",
+    "m1_real_data_training_candidate_ylag6.csv": "22a7ead59446dfa607b9f42f334dab130969a0671592da7258963fbb86121d3a",
+    "predictions.csv": "40910468486731a50ccc70b50536c7d71a49d7326e82db07649f243f0ef31cd5"
+  },
+  "long": {
+    "rows": 154,
+    "first": "2014-01",
+    "last": "2026-10",
+    "F4_complete_rows": 152,
+    "F4_incomplete_months": [
+      "2024-08",
+      "2024-11"
+    ],
+    "seas_n_terms": {
+      "1": 7,
+      "2": 12,
+      "3": 135
+    },
+    "target_provenance": {
+      "ORIGINAL": 151,
+      "DERIVED": 3
+    },
+    "rows_with_derived_target_inputs": [
+      "2026-06",
+      "2026-07",
+      "2026-08",
+      "2026-09",
+      "2026-10"
+    ],
+    "rows_with_masked_inputs": [
+      "2024-08",
+      "2024-11"
+    ]
+  },
+  "restricted": {
+    "rows": 54,
+    "first": "2021-05",
+    "last": "2026-10",
+    "buyer_features_missing": 0
+  },
+  "restricted_subset_of_long": true,
+  "shared_columns_compared": 31,
+  "shared_columns_that_differ_on_common_rows": {},
+  "target_identical_on_common_rows": true,
+  "missing_months_in_common54_vs_long_since_2021-05": [
+    "2022-02",
+    "2022-03",
+    "2022-04",
+    "2022-05",
+    "2022-06",
+    "2022-07",
+    "2022-12",
+    "2023-01",
+    "2023-02",
+    "2023-03",
+    "2024-08",
+    "2024-11"
+  ],
+  "sample_sizes": {
+    "long_F4_min": 118,
+    "long_F4_max": 137,
+    "restricted_min": 20,
+    "restricted_max": 39,
+    "ratio_min": 3.5128205128205128,
+    "ratio_max": 5.9,
+    "all_test_rows_in_both": true
+  },
+  "availability_audit": {
+    "long": {
+      "target_lag_k": [
+        15
+      ],
+      "fx_k": [
+        13
+      ],
+      "oni_k": [
+        14
+      ],
+      "rain_k": [
+        13
+      ],
+      "price_k": [
+        13
+      ],
+      "origin_is_month_minus_12": true
+    },
+    "restricted": {
+      "target_lag_k": [
+        15
+      ],
+      "fx_k": [
+        13
+      ],
+      "oni_k": [
+        14
+      ],
+      "rain_k": [
+        13
+      ],
+      "price_k": [
+        13
+      ],
+      "origin_is_month_minus_12": true
+    }
+  },
+  "lag6_candidate": {
+    "rows": 154,
+    "extra_cols": [
+      "y_m18",
+      "y_m19",
+      "y_m20"
+    ],
+    "target_lag_k": [
+      18
+    ]
+  }
+}

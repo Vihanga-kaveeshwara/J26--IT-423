@@ -1,0 +1,17 @@
+feature,definition,source_variable,source_months_relative_to_target_t,publication_lag_months_assumed,in_configs,notes
+y_m15,Mn kg exports of target month t-15,TEA_EXPORT_QTY_KG,t-15,3,"baseline,A,B,C",Tea Board; latest value usable with a 3-month publication lag
+y_m16,Mn kg exports of t-16,TEA_EXPORT_QTY_KG,t-16,3,"baseline,A,B,C",
+y_m17,Mn kg exports of t-17,TEA_EXPORT_QTY_KG,t-17,3,"baseline,A,B,C",
+y_roll3_mean,"mean(y_m15,y_m16,y_m17)",TEA_EXPORT_QTY_KG,t-15..t-17,3,"baseline,A,B,C",corr 0.81-0.84 with the three lags (redundant by construction)
+y_seas_mean,"mean of same-calendar-month exports at t-24,t-36,t-48 (available terms)",TEA_EXPORT_QTY_KG,"t-24,t-36,t-48",3,"baseline,A,B,C",t-12 is NOT usable (it is later than origin minus 3 months); fewer than 3 terms before 2018
+y_seas_n_terms,number of terms in y_seas_mean (1-3),TEA_EXPORT_QTY_KG,-,3,"baseline,A,B,C","7 rows have 1 term, 12 have 2"
+cal_sin,sin(2*pi*month/12) of target month,calendar,-,0,"baseline,A,B,C",known in advance
+cal_cos,cos(2*pi*month/12) of target month,calendar,-,0,"baseline,A,B,C",known in advance
+fx_logchg_3m,ln(USD_LKR[t-13]/USD_LKR[t-16]),USD_LKR (CBSL monthly average),"t-13,t-16",1,"A,B,C",same definition as v1.4.0 candidate
+fx_logchg_12m,ln(USD_LKR[t-13]/USD_LKR[t-25]),USD_LKR,"t-13,t-25",1,"A,B,C",
+oni_latest,ONI of centred month t-14,ONI (NOAA CPC),t-14,2,"A,B,C","ONI only; RONI deliberately excluded (alternative definition of the same ENSO signal)"
+oni_chg_3m,ONI[t-14]-ONI[t-17],ONI,"t-14,t-17",2,"A,B,C","overlapping 3-month means, not independent monthly observations"
+rain_latest,CHIRPS FINAL tea-district mean rainfall (mm) of month t-13,RAINFALL_MM,t-13,1,B,final product only; preliminary files not used
+rain_3m_mean,"mean rainfall t-13,t-14,t-15",RAINFALL_MM,t-13..t-15,1,B,
+price_usd_latest,World Bank Colombo auction price USD/kg of month t-13,TEA_AUCTION_PRICE_USD,t-13,1,C,2023-07 masked (NaN) -> row 2024-08 incomplete
+price_usd_logchg_3m,ln(P[t-13]/P[t-16]),TEA_AUCTION_PRICE_USD,"t-13,t-16",1,C,NaN for rows 2024-08 and 2024-11

@@ -1,0 +1,138 @@
+{
+ "feature_sets": {
+  "BASE": [
+   "y_m15",
+   "y_m16",
+   "y_m17",
+   "y_roll3_mean",
+   "y_seas_mean",
+   "y_seas_n_terms",
+   "cal_sin",
+   "cal_cos"
+  ],
+  "FX": [
+   "fx_logchg_3m",
+   "fx_logchg_12m"
+  ],
+  "ONI": [
+   "oni_latest",
+   "oni_chg_3m"
+  ],
+  "RAIN": [
+   "rain_latest",
+   "rain_3m_mean"
+  ],
+  "PRICE": [
+   "price_usd_latest",
+   "price_usd_logchg_3m"
+  ],
+  "BUY": [
+   "buyer_B1_dir_log3",
+   "buyer_B1_dir_logchg3"
+  ],
+  "DRV4": [
+   "fx_logchg_3m",
+   "fx_logchg_12m",
+   "oni_latest",
+   "oni_chg_3m",
+   "rain_latest",
+   "rain_3m_mean",
+   "price_usd_latest",
+   "price_usd_logchg_3m"
+  ],
+  "DRV5": [
+   "fx_logchg_3m",
+   "fx_logchg_12m",
+   "oni_latest",
+   "oni_chg_3m",
+   "rain_latest",
+   "rain_3m_mean",
+   "price_usd_latest",
+   "price_usd_logchg_3m",
+   "buyer_B1_dir_log3",
+   "buyer_B1_dir_logchg3"
+  ],
+  "F4": [
+   "y_m15",
+   "y_m16",
+   "y_m17",
+   "y_roll3_mean",
+   "y_seas_mean",
+   "y_seas_n_terms",
+   "cal_sin",
+   "cal_cos",
+   "fx_logchg_3m",
+   "fx_logchg_12m",
+   "oni_latest",
+   "oni_chg_3m",
+   "rain_latest",
+   "rain_3m_mean",
+   "price_usd_latest",
+   "price_usd_logchg_3m"
+  ],
+  "F5": [
+   "y_m15",
+   "y_m16",
+   "y_m17",
+   "y_roll3_mean",
+   "y_seas_mean",
+   "y_seas_n_terms",
+   "cal_sin",
+   "cal_cos",
+   "fx_logchg_3m",
+   "fx_logchg_12m",
+   "oni_latest",
+   "oni_chg_3m",
+   "rain_latest",
+   "rain_3m_mean",
+   "price_usd_latest",
+   "price_usd_logchg_3m",
+   "buyer_B1_dir_log3",
+   "buyer_B1_dir_logchg3"
+  ]
+ },
+ "model_features": [
+  "fx_logchg_3m",
+  "fx_logchg_12m",
+  "oni_latest",
+  "oni_chg_3m",
+  "rain_latest",
+  "rain_3m_mean",
+  "price_usd_latest",
+  "price_usd_logchg_3m",
+  "buyer_B1_dir_log3",
+  "buyer_B1_dir_logchg3"
+ ],
+ "baseline_features": [
+  "y_m15",
+  "y_m16",
+  "y_m17",
+  "y_roll3_mean",
+  "y_seas_mean",
+  "y_seas_n_terms",
+  "cal_sin",
+  "cal_cos"
+ ],
+ "drivers": {
+  "FX": [
+   "fx_logchg_3m",
+   "fx_logchg_12m"
+  ],
+  "ONI": [
+   "oni_latest",
+   "oni_chg_3m"
+  ],
+  "RAIN": [
+   "rain_latest",
+   "rain_3m_mean"
+  ],
+  "PRICE": [
+   "price_usd_latest",
+   "price_usd_logchg_3m"
+  ],
+  "BUY": [
+   "buyer_B1_dir_log3",
+   "buyer_B1_dir_logchg3"
+  ]
+ }
+}

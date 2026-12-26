@@ -1,0 +1,5 @@
+model,n_train,n_inner_folds,inner_MAE,params
+B_F5_RESID_RIDGE,54,41,1.712491075999315,"{""alpha"": 100.0}"
+B_F5_RESID_ENET,54,41,1.9864891728225489,"{""alpha"": 1.0, ""l1_ratio"": 0.2}"
+A_F5_DIRECT_RIDGE,54,41,2.3411512217688175,"{""alpha"": 100.0}"
+A_F5_DIRECT_ENET,54,41,2.7358454002608816,"{""alpha"": 1.0, ""l1_ratio"": 0.6}"

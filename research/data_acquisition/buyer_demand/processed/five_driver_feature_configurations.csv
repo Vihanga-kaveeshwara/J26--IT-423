@@ -1,0 +1,63 @@
+config,feature,driver
+Baseline,y_m15,target history
+Baseline,y_m16,target history
+Baseline,y_m17,target history
+Baseline,y_roll3_mean,target history
+Baseline,y_seas_mean,target history
+Baseline,y_seas_n_terms,target history
+Baseline,cal_sin,calendar
+Baseline,cal_cos,calendar
+"F4ref (4 drivers: FX,ONI,rain,price)",y_m15,target history
+"F4ref (4 drivers: FX,ONI,rain,price)",y_m16,target history
+"F4ref (4 drivers: FX,ONI,rain,price)",y_m17,target history
+"F4ref (4 drivers: FX,ONI,rain,price)",y_roll3_mean,target history
+"F4ref (4 drivers: FX,ONI,rain,price)",y_seas_mean,target history
+"F4ref (4 drivers: FX,ONI,rain,price)",y_seas_n_terms,target history
+"F4ref (4 drivers: FX,ONI,rain,price)",cal_sin,calendar
+"F4ref (4 drivers: FX,ONI,rain,price)",cal_cos,calendar
+"F4ref (4 drivers: FX,ONI,rain,price)",fx_logchg_3m,USD_LKR
+"F4ref (4 drivers: FX,ONI,rain,price)",fx_logchg_12m,USD_LKR
+"F4ref (4 drivers: FX,ONI,rain,price)",oni_latest,ONI
+"F4ref (4 drivers: FX,ONI,rain,price)",oni_chg_3m,ONI
+"F4ref (4 drivers: FX,ONI,rain,price)",rain_latest,RAINFALL_MM
+"F4ref (4 drivers: FX,ONI,rain,price)",rain_3m_mean,RAINFALL_MM
+"F4ref (4 drivers: FX,ONI,rain,price)",price_usd_latest,TEA_AUCTION_PRICE (World Bank Colombo USD)
+"F4ref (4 drivers: FX,ONI,rain,price)",price_usd_logchg_3m,TEA_AUCTION_PRICE (World Bank Colombo USD)
+F5_direct (5 drivers; buyer=direct imports from Sri Lanka),y_m15,target history
+F5_direct (5 drivers; buyer=direct imports from Sri Lanka),y_m16,target history
+F5_direct (5 drivers; buyer=direct imports from Sri Lanka),y_m17,target history
+F5_direct (5 drivers; buyer=direct imports from Sri Lanka),y_roll3_mean,target history
+F5_direct (5 drivers; buyer=direct imports from Sri Lanka),y_seas_mean,target history
+F5_direct (5 drivers; buyer=direct imports from Sri Lanka),y_seas_n_terms,target history
+F5_direct (5 drivers; buyer=direct imports from Sri Lanka),cal_sin,calendar
+F5_direct (5 drivers; buyer=direct imports from Sri Lanka),cal_cos,calendar
+F5_direct (5 drivers; buyer=direct imports from Sri Lanka),fx_logchg_3m,USD_LKR
+F5_direct (5 drivers; buyer=direct imports from Sri Lanka),fx_logchg_12m,USD_LKR
+F5_direct (5 drivers; buyer=direct imports from Sri Lanka),oni_latest,ONI
+F5_direct (5 drivers; buyer=direct imports from Sri Lanka),oni_chg_3m,ONI
+F5_direct (5 drivers; buyer=direct imports from Sri Lanka),rain_latest,RAINFALL_MM
+F5_direct (5 drivers; buyer=direct imports from Sri Lanka),rain_3m_mean,RAINFALL_MM
+F5_direct (5 drivers; buyer=direct imports from Sri Lanka),price_usd_latest,TEA_AUCTION_PRICE (World Bank Colombo USD)
+F5_direct (5 drivers; buyer=direct imports from Sri Lanka),price_usd_logchg_3m,TEA_AUCTION_PRICE (World Bank Colombo USD)
+F5_direct (5 drivers; buyer=direct imports from Sri Lanka),buyer_B_dir_log3,BUYER_DEMAND
+F5_direct (5 drivers; buyer=direct imports from Sri Lanka),buyer_B_dir_logchg3,BUYER_DEMAND
+F5 (5 drivers; buyer=direct + total market),y_m15,target history
+F5 (5 drivers; buyer=direct + total market),y_m16,target history
+F5 (5 drivers; buyer=direct + total market),y_m17,target history
+F5 (5 drivers; buyer=direct + total market),y_roll3_mean,target history
+F5 (5 drivers; buyer=direct + total market),y_seas_mean,target history
+F5 (5 drivers; buyer=direct + total market),y_seas_n_terms,target history
+F5 (5 drivers; buyer=direct + total market),cal_sin,calendar
+F5 (5 drivers; buyer=direct + total market),cal_cos,calendar
+F5 (5 drivers; buyer=direct + total market),fx_logchg_3m,USD_LKR
+F5 (5 drivers; buyer=direct + total market),fx_logchg_12m,USD_LKR
+F5 (5 drivers; buyer=direct + total market),oni_latest,ONI
+F5 (5 drivers; buyer=direct + total market),oni_chg_3m,ONI
+F5 (5 drivers; buyer=direct + total market),rain_latest,RAINFALL_MM
+F5 (5 drivers; buyer=direct + total market),rain_3m_mean,RAINFALL_MM
+F5 (5 drivers; buyer=direct + total market),price_usd_latest,TEA_AUCTION_PRICE (World Bank Colombo USD)
+F5 (5 drivers; buyer=direct + total market),price_usd_logchg_3m,TEA_AUCTION_PRICE (World Bank Colombo USD)
+F5 (5 drivers; buyer=direct + total market),buyer_B_dir_log3,BUYER_DEMAND
+F5 (5 drivers; buyer=direct + total market),buyer_B_dir_logchg3,BUYER_DEMAND
+F5 (5 drivers; buyer=direct + total market),buyer_B_tot_log3,BUYER_DEMAND
+F5 (5 drivers; buyer=direct + total market),buyer_B_tot_logchg3,BUYER_DEMAND

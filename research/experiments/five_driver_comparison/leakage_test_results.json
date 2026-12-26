@@ -1,0 +1,37 @@
+{
+ "a_corruption_test": {
+  "test_origins": 22,
+  "max_abs_prediction_difference": 0.0,
+  "passed": true,
+  "negative_controls_detected_out_of_origins": {
+   "corrupt_last_training_target": 22,
+   "extend_training_window_by_one_month": 20
+  }
+ },
+ "b_buyer_release_corruption": {
+  "rows": 54,
+  "mismatches": 0,
+  "passed": true,
+  "negative_control_rows_changed": 44
+ },
+ "c_scaler_fitted_on_training_rows_only": {
+  "origins": 22,
+  "mismatches": 0,
+  "passed": true
+ },
+ "d_static_checks": {
+  "train_test_split": false,
+  "KFold": false,
+  "shuffle": false,
+  "cross_val": false,
+  "SelectKBest": false,
+  "RFE": false,
+  "GridSearch": false
+ },
+ "d_static_checks_passed": true,
+ "d_chronology": {
+  "rows_sorted": true,
+  "train_months_all_le_t_minus_15": true
+ },
+ "all_passed": true
+}

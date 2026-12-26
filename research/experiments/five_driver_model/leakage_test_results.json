@@ -1,0 +1,84 @@
+{
+ "future_target_corruption_max_abs_pred_diff": {
+  "A_F5_DIRECT_RIDGE": 0.0,
+  "B_F5_RESID_RIDGE": 0.0,
+  "A_F5_DIRECT_ENET": 0.0,
+  "B_F5_RESID_ENET": 0.0,
+  "A_F5_DIRECT_XGB": 0.0,
+  "B_F5_RESID_XGB": 0.0,
+  "C_F4_RESID_RIDGE_LONG": 0.0,
+  "C_F4_DIRECT_RIDGE_LONG": 0.0
+ },
+ "future_driver_corruption_max_abs_pred_diff": {
+  "A_F5_DIRECT_RIDGE": 0.0,
+  "B_F5_RESID_RIDGE": 0.0,
+  "A_F5_DIRECT_ENET": 0.0,
+  "B_F5_RESID_ENET": 0.0,
+  "A_F5_DIRECT_XGB": 0.0,
+  "B_F5_RESID_XGB": 0.0,
+  "C_F4_RESID_RIDGE_LONG": 0.0,
+  "C_F4_DIRECT_RIDGE_LONG": 0.0
+ },
+ "all_future_corruption_max_abs_pred_diff": {
+  "A_F5_DIRECT_RIDGE": 0.0,
+  "B_F5_RESID_RIDGE": 0.0,
+  "A_F5_DIRECT_ENET": 0.0,
+  "B_F5_RESID_ENET": 0.0,
+  "A_F5_DIRECT_XGB": 0.0,
+  "B_F5_RESID_XGB": 0.0,
+  "C_F4_RESID_RIDGE_LONG": 0.0,
+  "C_F4_DIRECT_RIDGE_LONG": 0.0
+ },
+ "selected_hyperparameters_changed_under_future_corruption_origins": {
+  "A_F5_DIRECT_RIDGE": 0,
+  "B_F5_RESID_RIDGE": 0,
+  "A_F5_DIRECT_ENET": 0,
+  "B_F5_RESID_ENET": 0,
+  "A_F5_DIRECT_XGB": 0,
+  "B_F5_RESID_XGB": 0,
+  "C_F4_RESID_RIDGE_LONG": 0,
+  "C_F4_DIRECT_RIDGE_LONG": 0
+ },
+ "origins_tested": 22,
+ "PASS_future_target": true,
+ "PASS_future_driver": true,
+ "PASS_hyperparameter_selection_no_future": true,
+ "negative_control_wrong_target_availability_origins_with_changed_prediction": {
+  "A_F5_DIRECT_RIDGE": 22,
+  "B_F5_RESID_RIDGE": 22,
+  "A_F5_DIRECT_ENET": 22,
+  "B_F5_RESID_ENET": 22,
+  "A_F5_DIRECT_XGB": 22,
+  "B_F5_RESID_XGB": 22,
+  "C_F4_RESID_RIDGE_LONG": 22,
+  "C_F4_DIRECT_RIDGE_LONG": 22
+ },
+ "PASS_negative_control_availability": true,
+ "negative_control_corrupted_test_row_drivers_changed_prediction_origins": 22,
+ "buyer_release_poison_rows_checked": 54,
+ "buyer_release_poison_mismatches": 0,
+ "buyer_first_release_after_origin_violations": 0,
+ "negative_control_release_rule_relaxed_3_months_rows_with_changed_buyer_features": 46,
+ "PASS_buyer_release_rule": true,
+ "buyer_poisoned_rebuild_max_abs_pred_diff": 0.0,
+ "scaler_mean_equals_training_row_mean_checks": 66,
+ "scaler_mismatches": 0,
+ "PASS_scaling_training_only": true,
+ "baseline_oos_forecast_changed_by_corrupting_targets_after_its_own_cutoff_rows_checked_(2014-01..2019-06)": 0,
+ "negative_control_residual_construction": {
+  "mean_abs_residual_rolling_oos": 2.2965137000248155,
+  "mean_abs_residual_in_sample_fitted_LEAKY": 1.995534259130104,
+  "rows": 20
+ },
+ "PASS_residual_targets": true,
+ "static_scan_forbidden": {
+  "01_verify_and_build.py": [],
+  "02_run_experiments.py": [],
+  "03_driver_contribution.py": [],
+  "fd_lib.py": []
+ },
+ "rows_used_equal_complete_rows_primary": 54,
+ "no_nan_or_zero_filled_buyer_in_complete_rows": true,
+ "PASS_no_zero_fill": true,
+ "ALL_PASS": true
+}

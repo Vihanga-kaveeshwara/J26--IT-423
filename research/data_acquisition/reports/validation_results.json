@@ -1,0 +1,228 @@
+{
+ "continuity": {
+  "rows": 154,
+  "expected": 154,
+  "missing_months": [],
+  "duplicate_months": []
+ },
+ "columns": {
+  "TEA_EXPORT_QTY_KG": {
+   "n": 154,
+   "missing": 0,
+   "first": "2014-01",
+   "last": "2026-10",
+   "min": 13258752.16,
+   "max": 29829221.0,
+   "mean": 22053727.1632,
+   "negatives": 0,
+   "zeros": 0,
+   "n_robust_outliers": 0,
+   "robust_outliers": []
+  },
+  "USD_LKR": {
+   "n": 154,
+   "missing": 0,
+   "first": "2014-01",
+   "last": "2026-10",
+   "min": 130.18850000000006,
+   "max": 363.3940476190476,
+   "mean": 219.1838,
+   "negatives": 0,
+   "zeros": 0,
+   "n_robust_outliers": 0,
+   "robust_outliers": []
+  },
+  "ONI": {
+   "n": 154,
+   "missing": 0,
+   "first": "2014-01",
+   "last": "2026-10",
+   "min": -1.11,
+   "max": 2.73,
+   "mean": 0.2479,
+   "negatives": 72,
+   "zeros": 0,
+   "n_robust_outliers": 0,
+   "robust_outliers": []
+  },
+  "RONI": {
+   "n": 154,
+   "missing": 0,
+   "first": "2014-01",
+   "last": "2026-10",
+   "min": -1.46,
+   "max": 2.25,
+   "mean": -0.1318,
+   "negatives": 94,
+   "zeros": 1,
+   "n_robust_outliers": 0,
+   "robust_outliers": []
+  },
+  "RAINFALL_MM": {
+   "n": 154,
+   "missing": 0,
+   "first": "2014-01",
+   "last": "2026-10",
+   "min": 37.825,
+   "max": 684.701,
+   "mean": 259.0316,
+   "negatives": 0,
+   "zeros": 0,
+   "n_robust_outliers": 0,
+   "robust_outliers": []
+  },
+  "TEA_AUCTION_PRICE_USD": {
+   "n": 154,
+   "missing": 0,
+   "first": "2014-01",
+   "last": "2026-10",
+   "min": 2.48,
+   "max": 4.49,
+   "mean": 3.5592,
+   "negatives": 0,
+   "zeros": 0,
+   "n_robust_outliers": 0,
+   "robust_outliers": []
+  },
+  "TEA_AUCTION_PRICE_LKR_FW": {
+   "n": 130,
+   "missing": 24,
+   "first": "2015-01",
+   "last": "2026-10",
+   "min": 368.18,
+   "max": 1599.49,
+   "mean": 850.1455,
+   "negatives": 0,
+   "zeros": 0,
+   "n_robust_outliers": 0,
+   "robust_outliers": []
+  },
+  "TEA_PRICE_SUBDISTRICT_MEAN_LKR": {
+   "n": 154,
+   "missing": 0,
+   "first": "2014-01",
+   "last": "2026-10",
+   "min": 354.6,
+   "max": 1460.16,
+   "mean": 742.0025,
+   "negatives": 0,
+   "zeros": 0,
+   "n_robust_outliers": 0,
+   "robust_outliers": []
+  }
+ },
+ "target": {
+  "n": 154,
+  "basis_counts": {
+   "derived_sum_of_published_package_rows (Tea Board total row blank)": 3,
+   "published_total": 151
+  },
+  "derived_months": [
+   "2025-03",
+   "2025-04",
+   "2025-05"
+  ],
+  "subtotal_vs_published_gt_1kg": [
+   [
+    "2020-08",
+    "10.0"
+   ]
+  ],
+  "monthly_not_cumulative_check": "max monthly total 29.8 Mn kg, min 13.3 Mn kg (a cumulative series would grow monotonically within a year)",
+  "years_with_monotonic_increase_jan_to_dec": 0
+ },
+ "cross_check_fx_cbsl_vs_fed_g5": {
+  "n": 155,
+  "mean_abs_diff": 0.4703,
+  "mean_abs_pct": 0.1916,
+  "median_abs_pct": 0.0672,
+  "max_abs_pct": 1.4269,
+  "corr": 0.99995
+ },
+ "cross_check_exports_tb_exports_plus_reexports_vs_forbes_walker": {
+  "n": 108,
+  "mean_abs_diff": 4806.5396,
+  "mean_abs_pct": 0.0213,
+  "median_abs_pct": 0.0,
+  "max_abs_pct": 1.3715,
+  "corr": 0.99993
+ },
+ "cross_check_exports_tb_exports_vs_forbes_walker_total_(definitions_differ)": {
+  "n": 108,
+  "mean_abs_diff": 1033755.3809,
+  "mean_abs_pct": 4.9951,
+  "median_abs_pct": 4.0552,
+  "max_abs_pct": 12.1419,
+  "corr": 0.98948
+ },
+ "cross_check_auction_wb_colombo_usd_x_fx_vs_tea_board_subdistrict_mean_lkr": {
+  "n": 154,
+  "mean_abs_diff": 56.2113,
+  "mean_abs_pct": 6.6327,
+  "median_abs_pct": 6.5039,
+  "max_abs_pct": 17.7132,
+  "corr": 0.99698
+ },
+ "cross_check_auction_forbes_walker_lkr_vs_wb_colombo_usd_x_fx": {
+  "n": 130,
+  "mean_abs_diff": 12.2905,
+  "mean_abs_pct": 1.4432,
+  "median_abs_pct": 1.0296,
+  "max_abs_pct": 27.7329,
+  "corr": 0.99783
+ },
+ "cross_check_oni_vs_roni_(definitions_differ)": {
+  "n": 154,
+  "mean_abs_diff": 0.3796,
+  "mean_abs_pct": 3.8879,
+  "median_abs_pct": 3.8619,
+  "max_abs_pct": 7.3045,
+  "corr": 0.98627
+ },
+ "rainfall": {
+  "n": 155,
+  "months_missing": [],
+  "possibly_preliminary_months": [
+   "2024-09",
+   "2024-10",
+   "2024-11",
+   "2024-12",
+   "2025-01",
+   "2025-02",
+   "2025-03",
+   "2025-04",
+   "2025-05",
+   "2025-06",
+   "2025-07",
+   "2025-08",
+   "2025-09",
+   "2026-08",
+   "2026-09",
+   "2026-10",
+   "2026-11"
+  ],
+  "n_pixels_range": [
+   "592"
+  ]
+ },
+ "availability_lags_assumed_months": {
+  "TEA_EXPORT_QTY_KG": "target; Tea Board publishes the month after (vintage can be revised)",
+  "USD_LKR": 1,
+  "ONI/RONI": 2,
+  "RAINFALL_MM": "1-2 (CHIRPS final lags ~1-2 months)",
+  "TEA_AUCTION_PRICE_USD": 1,
+  "TEA_AUCTION_PRICE_LKR_FW": 1,
+  "TEA_PRICE_SUBDISTRICT_MEAN_LKR": 1
+ },
+ "leakage_note": "Merged file is keyed by the month each value describes. A same-month value of any driver must NOT be used to forecast that month's exports: apply the lags above relative to the forecast origin (target-12 for the M1 direct-12 design).",
+ "buyer_demand_coverage": [
+  {
+   "importer": "TURKIYE",
+   "measure": "FROM_LK",
+   "months_with_data": "52",
+   "months_no_data": "0",
+   "http_errors": "0",
+   "months_requested_total": "52"
+  }
+ ]
+}

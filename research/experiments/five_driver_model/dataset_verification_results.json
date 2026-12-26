@@ -1,0 +1,97 @@
+{
+ "hashes": {
+  "m1_five_driver_dataset_B1.csv": "259085cdf29e5bbfe97c4718533a7f64ce32000e9da67313e76c49366e924967",
+  "m1_real_data_training_candidate.csv": "d2c5642011cf4af007c960337d5a808896c5be4cf166b31eb2986c42a84d7160",
+  "observation_provenance.csv": "4a746dd1bd5cb74e698c84d44e06671989ba2516d130d7beb11e833ad4e1dfbd",
+  "buyer_demand_index.csv": "7708abb7fa73949e6925154db6202dece07fee9ca7c5318159ec15505dcc7aaa"
+ },
+ "primary": {
+  "rows": 154,
+  "first": "2014-01",
+  "last": "2026-10",
+  "complete_F5_rows": 54,
+  "complete_F4ref_rows": 152,
+  "buyer_nonnull": 56
+ },
+ "all_five_drivers_present_in_complete_rows": {
+  "FX": true,
+  "ONI": true,
+  "RAIN": true,
+  "PRICE": true,
+  "BUY": true
+ },
+ "no_nan_inf_zero_buyer_in_complete_rows": {
+  "nan": 0,
+  "inf": 0,
+  "buyer_exact_zero": 0
+ },
+ "dates_valid_continuous_unique_origin_is_month_minus_12": true,
+ "target_equals_TeaBoard_merged_series_max_abs_diff_Mnkg": 3.552713678800501e-15,
+ "four_driver_candidate_cross_check": {
+  "shared_columns": 31,
+  "differing": {}
+ },
+ "timing_violations": [],
+ "buyer_staleness_counts": {
+  "2": 13,
+  "3": 16,
+  "4": 7,
+  "5": 5,
+  "6": 5,
+  "7": 4,
+  "8": 2,
+  "9": 2
+ },
+ "buyer_any_revised_rows": 54,
+ "builder_reproduces_primary_h12": {
+  "feature_columns_compared": 18,
+  "mismatching_columns": {},
+  "complete_F5_identical": true,
+  "staleness_identical": true
+ },
+ "buyer_release_poison_test_origins_failed": 0,
+ "horizon_datasets": {
+  "12": {
+   "rows": 154,
+   "complete_BASE": 154,
+   "complete_F4": 152,
+   "complete_F5": 54,
+   "first_F5": "2021-05",
+   "last_F5": "2026-10",
+   "sha256": "b695d1ca1046e88f",
+   "months_with_buyer_but_not_F4": [
+    "2024-08",
+    "2024-11"
+   ],
+   "max_staleness": 9
+  },
+  "6": {
+   "rows": 154,
+   "complete_BASE": 154,
+   "complete_F4": 152,
+   "complete_F5": 60,
+   "first_F5": "2020-11",
+   "last_F5": "2026-10",
+   "sha256": "3cb961b72a997dd7",
+   "months_with_buyer_but_not_F4": [
+    "2024-02",
+    "2024-05"
+   ],
+   "max_staleness": 9
+  },
+  "3": {
+   "rows": 154,
+   "complete_BASE": 154,
+   "complete_F4": 152,
+   "complete_F5": 63,
+   "first_F5": "2020-08",
+   "last_F5": "2026-10",
+   "sha256": "9ce507d62a467238",
+   "months_with_buyer_but_not_F4": [
+    "2023-11",
+    "2024-02"
+   ],
+   "max_staleness": 9
+  }
+ }
+}

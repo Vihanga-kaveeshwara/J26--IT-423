@@ -1,0 +1,15 @@
+source,url,http_status,first_bytes,purpose
+ITC Trade Map,https://www.trademap.org/Index.aspx,403,,"monthly import by partner, needs registered account"
+TurkStat (TUIK) foreign-trade app,https://biruni.tuik.gov.tr/disticaretapp/disticaret_ing.zul,200,"<!doctype html> <html lang=""tr"">  <head>   <meta charset=""UTF-8"" />   <link rel=""icon"" type=""image/svg+xml"" href=""/extensions/tuik-mashup/favicon.ico"" /> ","Turkiye monthly by country/GTIP, interactive app"
+UAE FCSC,https://fcsc.gov.ae/en-us/Pages/Statistics/Statistics-by-Subject.aspx,403,,UAE trade statistics
+China Customs stats,http://stats.customs.gov.cn/,412,,China monthly trade database
+Azerbaijan State Statistics Committee,https://stat.gov.az/source/trade/?lang=en,200,"<!DOCTYPE html> <html lang=""en""> <head>     <meta charset=""utf-8"">     <meta http-equiv=""X-UA-Compatible"" content=""IE=edge"">     <meta name=""viewport"" cont",Azerbaijan trade by commodity/country
+Iraq Central Bank,https://www.cbi.iq/,200,"<!DOCTYPE html> <html>     <head>         <meta http-equiv=""Content-Type"" content=""text/html; charset=utf-8"" />         <meta name=""viewport"" content=""width=dev",Iraq trade statistics
+Iraq COSIT,https://cosit.gov.iq/en/,200,"<!DOCTYPE html><html lang=""en"" dir=""ltr""><head><meta charSet=""utf-8""/><meta name=""viewport"" content=""width=device-width, initial-scale=1, viewport-fit=cover""/><",Iraq Central Statistical Organization
+Iran Customs (IRICA),https://www.irica.gov.ir/,ERR,"URLError(gaierror(11001, 'getaddrinfo failed'))",Iran customs statistics
+Iran Trade Promotion Organization,https://www.tpo.ir/,ERR,"URLError(TimeoutError(10060, 'A connection attempt failed because the connected party did not proper",Iran trade statistics
+Russia FCS,https://customs.gov.ru/statistic,ERR,"URLError(TimeoutError(10060, 'A connection attempt failed because the connected party did not proper",Russia customs statistics
+WITS tradestats SDMX (annual only) UAE<-LKA,https://wits.worldbank.org/API/V1/SDMX/V21/datasource/tradestats-trade/reporter/are/year/2022/partner/lka/product/090240/indicator/MPRT-TRD-VL,400,,annual HS6
+WITS tradestats SDMX (annual only) IRQ<-LKA,https://wits.worldbank.org/API/V1/SDMX/V21/datasource/tradestats-trade/reporter/irq/year/2022/partner/lka/product/090240/indicator/MPRT-TRD-VL,400,,annual HS6
+UN Comtrade getDA Iraq/Iran any month (public),"https://comtradeapi.un.org/public/v1/getDA/C/M/HS?reporterCode=368,364&period=202201,202301,202401",200,"{""elapsedTime"":""0.16 secs"",""count"":0,""data"":[],""error"":""""}",monthly availability
+UN Comtrade getDA Iraq/Iran ANNUAL (public),"https://comtradeapi.un.org/public/v1/getDA/C/A/HS?reporterCode=368,364&period=2019,2020,2021,2022,2023",200,"{""elapsedTime"":""0.48 secs"",""count"":8,""data"":[{""datasetCode"":20364201901182100,""typeCode"":""C"",""freqCode"":""A"",""period"":2019,""reporterCode"":364,""reporterISO"":""IRN""",annual availability

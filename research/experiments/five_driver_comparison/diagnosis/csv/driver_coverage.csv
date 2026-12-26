@@ -1,0 +1,7 @@
+driver,first,last,n_months,n_missing_in_154,assumed_publication_lag_months
+USD/LKR,2014-01,2026-10,154,0,1
+ONI,2014-01,2026-10,154,0,2
+Rainfall,2014-01,2026-10,154,0,1
+Auction price (USD),2014-01,2026-10,154,0,1
+Buyer Demand B1 (Türkiye+Azerbaijan),2019-01,2026-08,92,62,variable 2-9 (as-of rule)
+Target (Tea Board),2014-01,2026-10,154,0,3

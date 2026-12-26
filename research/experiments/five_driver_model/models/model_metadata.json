@@ -1,0 +1,165 @@
+{
+ "status": "EXPERIMENTAL RESEARCH MODEL - NOT PRODUCTION. Production default remains v1.3.0 (ml-service/trained_models/default_version.json unchanged).",
+ "model_name": "B_F5_RESID_RIDGE",
+ "role": "B five-driver baseline-plus-residual (nested-tuned alpha)",
+ "family": "resid",
+ "algorithm": "ridge",
+ "hyperparameters": {
+  "alpha": 100.0
+ },
+ "selection_rule": "lowest nested chronological inner-validation MAE at the final training window among four pre-declared five-driver candidates; the 22-month out-of-sample test was NOT used for selection",
+ "candidates_inner_validation": [
+  {
+   "model": "A_F5_DIRECT_RIDGE",
+   "n_train": 54,
+   "n_inner_folds": 41,
+   "inner_MAE": 2.3411512217688175,
+   "params": "{\"alpha\": 100.0}"
+  },
+  {
+   "model": "A_F5_DIRECT_ENET",
+   "n_train": 54,
+   "n_inner_folds": 41,
+   "inner_MAE": 2.7358454002608816,
+   "params": "{\"alpha\": 1.0, \"l1_ratio\": 0.6}"
+  },
+  {
+   "model": "B_F5_RESID_RIDGE",
+   "n_train": 54,
+   "n_inner_folds": 41,
+   "inner_MAE": 1.712491075999315,
+   "params": "{\"alpha\": 100.0}"
+  },
+  {
+   "model": "B_F5_RESID_ENET",
+   "n_train": 54,
+   "n_inner_folds": 41,
+   "inner_MAE": 1.9864891728225489,
+   "params": "{\"alpha\": 1.0, \"l1_ratio\": 0.2}"
+  }
+ ],
+ "drivers_included": [
+  "USD/LKR",
+  "ONI (ENSO)",
+  "Rainfall",
+  "Tea auction price",
+  "Buyer Demand (B1)"
+ ],
+ "features": [
+  "fx_logchg_3m",
+  "fx_logchg_12m",
+  "oni_latest",
+  "oni_chg_3m",
+  "rain_latest",
+  "rain_3m_mean",
+  "price_usd_latest",
+  "price_usd_logchg_3m",
+  "buyer_B1_dir_log3",
+  "buyer_B1_dir_logchg3"
+ ],
+ "residual_model_features_are_drivers_only": true,
+ "baseline_stage": "Ridge(alpha=10) on 8 target-history features, long history 2014-01..2026-10 (154 rows)",
+ "horizon_months": 12,
+ "target": "monthly tea export quantity, million kg",
+ "availability_rules": {
+  "target_lag_months": 15,
+  "fx": 13,
+  "oni": 14,
+  "rain": 13,
+  "price": 13,
+  "buyer": "Comtrade first-release date <= end of origin month (origin = target - 12), staleness <= 9 months, latest revised values"
+ },
+ "training_rows": 54,
+ "training_target_months": [
+  "2021-05",
+  "2026-10"
+ ],
+ "training_origin_months": [
+  "2020-05",
+  "2025-10"
+ ],
+ "note_on_sample": "only 54 five-driver-complete months (2021-05..2026-10, with gaps); not 154",
+ "dataset_hashes": {
+  "m1_five_driver_dataset_B1.csv": "259085cdf29e5bbfe97c4718533a7f64ce32000e9da67313e76c49366e924967",
+  "m1_real_data_training_candidate.csv": "d2c5642011cf4af007c960337d5a808896c5be4cf166b31eb2986c42a84d7160",
+  "observation_provenance.csv": "4a746dd1bd5cb74e698c84d44e06671989ba2516d130d7beb11e833ad4e1dfbd",
+  "buyer_demand_index.csv": "7708abb7fa73949e6925154db6202dece07fee9ca7c5318159ec15505dcc7aaa"
+ },
+ "software": {
+  "python": "3.13.14",
+  "sklearn": "1.6.0",
+  "pandas": "2.2.3",
+  "numpy": "2.2.1",
+  "scipy": "1.18.1",
+  "joblib": "1.4.2"
+ },
+ "trained_on": "2026-12-27",
+ "outer_validation_h12_22_test_months_2025_01_to_2026_10": {
+  "n": 22,
+  "MAE": 1.2813616550448448,
+  "RMSE": 1.6561089234809374,
+  "MAPE_pct": 6.388554288944694,
+  "sMAPE_pct": 6.662981169584076,
+  "bias": -0.831167128987326,
+  "R2": 0.24770135969759388,
+  "n_train_min": 20,
+  "n_train_max": 39,
+  "role": "B five-driver baseline-plus-residual (nested-tuned alpha)",
+  "exploratory": false
+ },
+ "outer_validation_reference": {
+  "target_history_long": {
+   "n": 22,
+   "MAE": 0.98462613967332,
+   "RMSE": 1.321133954127706,
+   "MAPE_pct": 5.114395270780545,
+   "sMAPE_pct": 5.086160347609288,
+   "bias": -0.022860230028569264,
+   "R2": 0.5212528615086113,
+   "n_train_min": 118,
+   "n_train_max": 139,
+   "role": "D target-history (long history, also the baseline stage of B/C-resid)",
+   "exploratory": false
+  },
+  "seasonal_naive": {
+   "n": 22,
+   "MAE": 1.2938188713636363,
+   "RMSE": 1.7467605577993002,
+   "MAPE_pct": 6.914448666044411,
+   "sMAPE_pct": 6.594342024297293,
+   "bias": 0.7055829459090904,
+   "R2": 0.16308907686786966,
+   "n_train_min": null,
+   "n_train_max": null,
+   "role": "E seasonal naive",
+   "exploratory": false
+  },
+  "four_driver_direct_restricted": {
+   "n": 22,
+   "MAE": 2.2560010812311746,
+   "RMSE": 2.6151002989468237,
+   "MAPE_pct": 12.172109649954683,
+   "sMAPE_pct": 11.236586288883391,
+   "bias": 2.0033305104104957,
+   "R2": -0.8758114526245342,
+   "n_train_min": 20,
+   "n_train_max": 39,
+   "role": "C four-driver direct, identical rows to A",
+   "exploratory": false
+  },
+  "four_driver_residual_restricted": {
+   "n": 22,
+   "MAE": 1.504179465782615,
+   "RMSE": 1.8581901820421067,
+   "MAPE_pct": 7.821240795685045,
+   "sMAPE_pct": 7.857273345158895,
+   "bias": -0.3236006752777035,
+   "R2": 0.052906612156263466,
+   "n_train_min": 20,
+   "n_train_max": 39,
+   "role": "C four-driver baseline-plus-residual, identical rows to B",
+   "exploratory": false
+  }
+ },
+ "reproduce": "python scripts/01_verify_and_build.py; 02_run_experiments.py; 05_train_final_model.py (fits are deterministic; seeds fixed)"
+}
